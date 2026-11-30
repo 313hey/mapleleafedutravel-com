@@ -5,6 +5,7 @@ import './SchoolImmersionPage.css'
 import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
+import { highImagePriority } from './imagePriority'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
@@ -42,7 +43,7 @@ const programs: Program[] = [
     title: 'Travel to China Program',
     description:
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
-    image: '/images/travel-to-china/BJ2A0683.JPG',
+    image: '/images/travel-to-china/BJ2A0683.webp',
     href: '/programs/travel-to-china',
     overlay: 'medium',
   },
@@ -390,7 +391,7 @@ function ProgramCard({ program }: { program: Program }) {
   const content = (
     <>
       <div className="program-image">
-        <img src={program.image.startsWith('/') ? program.image : asset(program.image)} alt="" />
+        <img src={program.image.startsWith('/') ? program.image : asset(program.image)} alt="" loading="lazy" decoding="async" />
         <span className={program.overlay === 'medium' ? 'photo-overlay medium' : 'photo-overlay'} />
       </div>
       <div className="program-copy">
@@ -423,7 +424,7 @@ function TrustCard({ item }: { item: (typeof trustItems)[number] }) {
   return (
     <article className="trust-card">
       <div className="trust-icon">
-        <img src={asset(item.icon)} alt="" />
+        <img src={asset(item.icon)} alt="" loading="lazy" decoding="async" />
       </div>
       <h3>{item.title}</h3>
       <p>{item.text}</p>
@@ -439,7 +440,7 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
         <p>{item.quote}</p>
       </div>
       <footer>
-        <img src={asset(item.avatar)} alt="" />
+        <img src={asset(item.avatar)} alt="" loading="lazy" decoding="async" />
         <div>
           <strong>{item.name}</strong>
           <span>
@@ -523,9 +524,9 @@ function Hero() {
         playsInline
         aria-label="Hero video area"
       />
-      <img className="hero-fallback" src={asset('hero-exact.jpg')} alt="" />
+      <img {...highImagePriority} className="hero-fallback" src={asset('hero-exact.jpg')} alt="" />
       <div className="hero-overlay" />
-      <img className="hero-badge" src={asset('badge-30-years.png')} alt="30 Years of Experience" />
+      <img {...highImagePriority} className="hero-badge" src={asset('badge-30-years.png')} alt="30 Years of Experience" />
       <div className="hero-content">
         <p className="hero-kicker">Maple Leaf Edu-Travel</p>
         <h1>
@@ -598,7 +599,7 @@ function ProgramMoments() {
       </div>
       <div className="moments-collage" aria-label="Maple Leaf Edu-Travel program photography">
         {collagePhotos.map((photo) => (
-          <img src={asset(photo.src)} alt={photo.alt} key={photo.src} />
+          <img src={asset(photo.src)} alt={photo.alt} key={photo.src} loading="lazy" decoding="async" />
         ))}
       </div>
     </section>
@@ -637,11 +638,11 @@ function ProgramVideo() {
       <div className="program-video-frame">
         <video
           controls
-          preload="metadata"
+          preload="none"
           poster={asset('programs-in-action-poster.jpg')}
           aria-label="Maple Leaf Edu-Travel program video"
         >
-          <source src={asset('programs-in-action.mp4')} type="video/mp4" />
+          <source src={asset('programs-in-action-web.mp4')} type="video/mp4" />
         </video>
       </div>
     </section>
@@ -659,7 +660,7 @@ function ChooseCity() {
         {cityDestinations.map((destination) => (
           <article className="city-destination" key={destination.name}>
             <div className="city-image">
-              <img src={asset(destination.image)} alt="" />
+              <img src={asset(destination.image)} alt="" loading="lazy" decoding="async" />
             </div>
             <div className="city-copy">
               <h3>{destination.name}</h3>
@@ -797,7 +798,7 @@ function Testimonials() {
 function Cta() {
   return (
     <section className="cta-section" id="cta">
-      <img src={asset('cta-exact.jpg')} alt="" />
+      <img src={asset('cta-exact.jpg')} alt="" loading="lazy" decoding="async" />
       <div className="cta-tint" />
       <div className="cta-content">
         <h2>Ready to Plan Your Next Educational Journey?</h2>
@@ -818,7 +819,7 @@ function Cta() {
 function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
   return (
     <footer className="footer-section" id="footer">
-      <img className="footer-logo" src={asset('logo-footer.png')} alt="" />
+      <img className="footer-logo" src={asset('logo-footer.png')} alt="" loading="lazy" decoding="async" />
       <div className="footer-main">
         <div className="footer-about">
           <h2>Maple Leaf</h2>
@@ -846,7 +847,7 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
               target="_blank"
               rel="noreferrer"
             >
-              <img src={asset('social-youtube.svg')} alt="" />
+              <img src={asset('social-youtube.svg')} alt="" loading="lazy" decoding="async" />
             </a>
             <a
               href="https://www.facebook.com/profile.php?id=61591715675249"
@@ -854,10 +855,10 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
               target="_blank"
               rel="noreferrer"
             >
-              <img src={asset('social-facebook.svg')} alt="" />
+              <img src={asset('social-facebook.svg')} alt="" loading="lazy" decoding="async" />
             </a>
             <a href="https://www.instagram.com/mapleleafedt/" aria-label="Instagram" target="_blank" rel="noreferrer">
-              <img src={asset('social-instagram.svg')} alt="" />
+              <img src={asset('social-instagram.svg')} alt="" loading="lazy" decoding="async" />
             </a>
             <a
               href="https://api.whatsapp.com/qr/NNQ2EXDY7SMXN1?autoload=1&app_absent=0"
@@ -865,25 +866,25 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
               target="_blank"
               rel="noreferrer"
             >
-              <img className="whatsapp-icon" src={asset('social-whatsapp.svg')} alt="" />
+              <img className="whatsapp-icon" src={asset('social-whatsapp.svg')} alt="" loading="lazy" decoding="async" />
             </a>
           </div>
         </div>
         <div className="footer-col contact">
           <h3>Contact &amp; Support</h3>
           <a href="mailto:edu-travel@mapleleafedutravel.com">
-            <img src={asset('mail.svg')} alt="" /> edu-travel@mapleleafedutravel.com
+            <img src={asset('mail.svg')} alt="" loading="lazy" decoding="async" /> edu-travel@mapleleafedutravel.com
           </a>
           <a href="tel:+8675528998737">
-            <img src={asset('phone.svg')} alt="" /> +86 755 28998737
+            <img src={asset('phone.svg')} alt="" loading="lazy" decoding="async" /> +86 755 28998737
           </a>
           <div className="footer-qr-row">
             <figure>
-              <img src={asset('qr-wechat.jpg')} alt="WeChat QR code" />
+              <img src={asset('qr-wechat.jpg')} alt="WeChat QR code" loading="lazy" decoding="async" />
               <figcaption>WeChat</figcaption>
             </figure>
             <figure>
-              <img src={asset('qr-whatsapp.jpg')} alt="WhatsApp QR code" />
+              <img src={asset('qr-whatsapp.jpg')} alt="WhatsApp QR code" loading="lazy" decoding="async" />
               <figcaption>WhatsApp</figcaption>
             </figure>
           </div>
@@ -1026,13 +1027,15 @@ function ChineseLanguageProgramsPage() {
         <div className="language-overview-collage" aria-label="Chinese language learning moments">
           <img
             className="language-overview-large"
-            src={asset('language-overview-large.png')}
+            src={asset('language-overview-large.webp')}
             alt="Students practicing Chinese in a Maple Leaf classroom"
+            loading="lazy"
+            decoding="async"
           />
           <div className="language-overview-thumbs">
-            <img src={asset('language-overview-small-1.png')} alt="Students holding Mandarin learning cards" />
-            <img src={asset('language-overview-small-2.png')} alt="Student sharing a Chinese culture classroom project" />
-            <img src={asset('language-overview-small-3.png')} alt="Maple Leaf students smiling together after class" />
+          <img src={asset('language-overview-small-1.webp')} alt="Students holding Mandarin learning cards" loading="lazy" decoding="async" />
+          <img src={asset('language-overview-small-2.webp')} alt="Student sharing a Chinese culture classroom project" loading="lazy" decoding="async" />
+          <img src={asset('language-overview-small-3.webp')} alt="Maple Leaf students smiling together after class" loading="lazy" decoding="async" />
           </div>
         </div>
         <div className="language-overview-copy">
@@ -1073,14 +1076,14 @@ function ChineseLanguageProgramsPage() {
             </p>
           </div>
           <div className="language-maple-leaf-chinese-visual">
-            <img src={asset('maple-leaf-chinese-textbooks.png')} alt="Maple Leaf Chinese K–12 textbooks" />
+            <img src={asset('maple-leaf-chinese-textbooks.webp')} alt="Maple Leaf Chinese K–12 textbooks" loading="lazy" decoding="async" />
           </div>
         </div>
         <div className="language-maple-leaf-chinese-logos" aria-label="Maple Leaf Chinese curriculum logos">
-          <img src={asset('maple-leaf-chinese-logo-clec.png')} alt="Center for Language Education and Cooperation" />
-          <img src={asset('maple-leaf-chinese-logo-blcup.png')} alt="Beijing Language and Culture University Press" />
-          <img src={asset('maple-leaf-chinese-logo-cti.png')} alt="Chinese Testing International" />
-          <img src={asset('maple-leaf-chinese-logo-testing-center.jpg')} alt="MLES Chinese Learning and Testing Center" />
+          <img src={asset('maple-leaf-chinese-logo-clec.png')} alt="Center for Language Education and Cooperation" loading="lazy" decoding="async" />
+          <img src={asset('maple-leaf-chinese-logo-blcup.png')} alt="Beijing Language and Culture University Press" loading="lazy" decoding="async" />
+          <img src={asset('maple-leaf-chinese-logo-cti.png')} alt="Chinese Testing International" loading="lazy" decoding="async" />
+          <img src={asset('maple-leaf-chinese-logo-testing-center.jpg')} alt="MLES Chinese Learning and Testing Center" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -1096,7 +1099,7 @@ function ChineseLanguageProgramsPage() {
               key={location.name}
             >
               <div>
-                <img src={asset(location.image)} alt={`${location.name} campus`} />
+                <img src={asset(location.image)} alt={`${location.name} campus`} loading="lazy" decoding="async" />
               </div>
               <h3>{location.name}</h3>
             </article>
@@ -1118,7 +1121,7 @@ function ChineseLanguageProgramsPage() {
               onClick={() => setActiveFacilityIndex(index)}
             >
               <figure>
-                <img src={asset(facility.image)} alt={facility.alt} />
+                <img src={asset(facility.image)} alt={facility.alt} loading="lazy" decoding="async" />
                 <span className="language-facility-label">{facility.label}</span>
               </figure>
             </button>
@@ -1281,7 +1284,7 @@ function SchoolImmersionProgramsPage() {
         <img
           className="immersion-hero-image"
           src={asset('program-school-exact.png')}
-          fetchPriority="high"
+          {...highImagePriority}
           alt="Students taking part in a Maple Leaf school immersion program"
         />
         <div className="immersion-hero-shade" />
@@ -1518,7 +1521,7 @@ function TravelToChinaProgramPage() {
     <>
       <Nav />
       <section className="immersion-hero cultural-hero">
-        <img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.JPG" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
+        <img {...highImagePriority} className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683-960.webp" srcSet="/images/travel-to-china/BJ2A0683-960.webp 960w, /images/travel-to-china/BJ2A0683.webp 2880w" sizes="100vw" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
           <Label>Travel to China Program</Label>
@@ -1528,7 +1531,7 @@ function TravelToChinaProgramPage() {
       </section>
 
       <section className="immersion-intro" id="overview">
-        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.jpg" alt="Students exploring Chinese culture in traditional clothing" /></div>
+        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.jpg" alt="Students exploring Chinese culture in traditional clothing" loading="lazy" decoding="async" /></div>
         <div className="cultural-structure-grid">
           <article><span>01</span><h3><strong>20–50</strong> Students per Group</h3><p>Suitable for school groups of different sizes.</p></article>
           <article><span>02</span><h3><strong>1:8–1:10</strong> Student–Staff Ratio</h3><p>Close supervision and dedicated support throughout the program.</p></article>
@@ -1562,10 +1565,10 @@ function TravelToChinaProgramPage() {
       )}
 
       <section className="immersion-locations"><div className="immersion-section-heading"><Label>Featured Destinations</Label><h2>Choose Your China</h2><p>Build a focused single-city experience or connect several destinations to compare China’s diverse regional cultures.</p></div><div className="immersion-location-grid">
-        {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img src={image} alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} />)}</div> : <img src={location.image} alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
+        {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img src={image} alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} loading="lazy" decoding="async" />)}</div> : <img src={location.image} alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} loading="lazy" decoding="async" />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
       </div><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
 
-      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img src={asset('city-hong-kong.png')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
+      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img src={asset('city-hong-kong.png')} alt="A Chinese cultural travel destination" loading="lazy" decoding="async" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
 
       <section className="immersion-faq"><div className="immersion-section-heading"><Label>FAQ</Label><h2>Frequently Asked Questions</h2></div><div className="immersion-faq-list">
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
