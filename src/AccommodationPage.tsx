@@ -1,5 +1,6 @@
 import CampusPhotoGallery from './CampusPhotoGallery'
 import { accommodationCampuses } from './accommodationData'
+import { highImagePriority } from './imagePriority'
 import './AccommodationPage.css'
 
 export default function AccommodationPage() {
@@ -7,7 +8,7 @@ export default function AccommodationPage() {
     <div className="accommodation-page">
       <section className="immersion-hero accommodation-hero" aria-labelledby="accommodation-title">
         <img className="immersion-hero-image" src="/images/accommodation/shanghai-1.webp"
-          alt="Gardens and school buildings at Maple Leaf Shanghai campus" fetchPriority="high" />
+          {...highImagePriority} alt="Gardens and school buildings at Maple Leaf Shanghai campus" />
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
           <div className="section-label"><span aria-hidden="true" /><p>Accommodation & Campus Facilities</p></div>
