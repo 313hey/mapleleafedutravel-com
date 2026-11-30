@@ -5,6 +5,7 @@ import './SchoolImmersionPage.css'
 import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
+import MotionSystem from './MotionSystem'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
@@ -1613,6 +1614,7 @@ function App() {
 
   return (
     <main className={isSchoolImmersionPage ? 'site-page school-immersion-page' : 'site-page'}>
+      <MotionSystem />
       {isAccommodationPage ? (
         <>
           <Nav />
