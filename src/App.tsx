@@ -1,3 +1,5 @@
+import PastProgramsPage from './PastProgramsPage'
+import PastProgramCarousel from './PastProgramCarousel'
 import AccommodationPage from './AccommodationPage'
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
@@ -147,6 +149,7 @@ const navItems = [
       'Summer & Winter Camps',
     ],
   },
+  { label: 'PAST PROGRAMS', href: '/past-programs' },
   {
     label: 'SERVICES',
     items: ['Accommodation', 'Meals', 'Safety & Student Support', 'Teaching Team', 'Course Materials'],
@@ -837,6 +840,7 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
           <a href={schoolImmersion ? '/programs/travel-to-china/' : '#programs'}>Cultural Discovery Program</a>
           <a href={schoolImmersion ? '/programs/chinese-language/' : '#programs'}>Chinese Language Program</a>
           <a href={schoolImmersion ? '/#programs' : '#programs'}>Custom Tours</a>
+          <a href="/past-programs">Past Programs</a>
         </div>
         <div className="footer-col social-col">
           <h3>Follow Our Trails</h3>
@@ -1615,7 +1619,13 @@ function App() {
   return (
     <main className={isSchoolImmersionPage ? 'site-page school-immersion-page' : 'site-page'}>
       <MotionSystem />
-      {isAccommodationPage ? (
+      {currentPath === '/past-programs' ? (
+        <>
+          <Nav />
+          <PastProgramsPage />
+          <Footer schoolImmersion />
+        </>
+      ) : isAccommodationPage ? (
         <>
           <Nav />
           <AccommodationPage />
@@ -1636,6 +1646,7 @@ function App() {
           <ProgramMoments />
           <Programs />
           <ProgramVideo />
+          <PastProgramCarousel />
           <ChooseCity />
           <Trust />
           <JourneyMap />
