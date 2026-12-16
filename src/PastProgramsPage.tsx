@@ -5,21 +5,37 @@ import { videos, type ProgramVideo } from './pastProgramVideos'
 import { stories } from './pastProgramStories'
 import './PastProgramsPage.css'
 
+const videoBatch = 6
+
 function FeaturedVideos() {
+  const [limit, setLimit] = useState(videoBatch)
   const [active, setActive] = useState<ProgramVideo | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   if (!videos.length) return null
   return (
-    <section className="past-block films">
+    <section className="past-block films" id="videos">
       <h2>Featured Program Videos</h2>
       <div className="film-grid">
-        {videos.map(video => (
+        {videos.slice(0, limit).map(video => (
           <button key={video.youtubeId} aria-label={'Play ' + video.title} onClick={() => {
+            if (window.location.protocol === 'file:') {
+              window.open('https://www.youtube.com/watch?v=' + video.youtubeId, '_blank', 'noopener,noreferrer')
+              return
+            }
             setActive(video)
             dialog.current?.showModal()
           }}>
             <span className="immersion-video-frame">
-              <img src={'https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg'} alt="" loading="lazy" />
+              <img src={video.poster ?? 'https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg'}
+                alt="" loading="lazy" decoding="async" onError={event => {
+                  const img = event.currentTarget
+                  if (video.poster && img.getAttribute('src') === video.poster) {
+                    img.src = 'https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg'
+                  } else {
+                    img.style.display = 'none'
+                  }
+                }} />
+              {video.duration && <span className="film-duration">{video.duration}</span>}
               <span className="immersion-video-play" aria-hidden="true" />
             </span>
             <span className="past-label">{video.location}</span>
@@ -28,6 +44,13 @@ function FeaturedVideos() {
           </button>
         ))}
       </div>
+      {videos.length > videoBatch && (
+        <div className="film-more">
+          <p role="status">{Math.min(limit, videos.length)} of {videos.length} videos</p>
+          {limit < videos.length && <button className="button-primary"
+            onClick={() => setLimit(n => n + videoBatch)}>Load More Videos</button>}
+        </div>
+      )}
       <dialog ref={dialog} className="past-player" aria-label={active?.title} onClose={() => setActive(null)}>
         <button aria-label="Close video" onClick={() => { dialog.current?.close(); setActive(null) }}>×</button>
         {active && <iframe title={active.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen

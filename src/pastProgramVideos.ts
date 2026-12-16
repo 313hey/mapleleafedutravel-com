@@ -3,6 +3,8 @@ export type ProgramVideo = {
   location: string
   description: string
   youtubeId: string
+  poster?: string
+  duration?: string
 }
 
 // Only include videos cleared for this page.

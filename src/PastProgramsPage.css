@@ -28,6 +28,18 @@
   color: #efd299;
 }
 .film-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 38px; }
+.film-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(0, 0, 0, .75);
+  padding: 1px 6px;
+  color: white;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.film-more { margin-top: 32px; }
+.film-more .button-primary { margin-top: 14px; }
 .film-grid button {
   text-align: left;
   background: transparent;
@@ -96,9 +108,10 @@
   .past-hero { display: block; }
   .past-hero div { padding: 48px var(--content-inset); }
   .past-hero img { width: 100%; }
-  .film-grid { grid-template-columns: 1fr; gap: 34px; }
+  .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .film-grid { grid-template-columns: 1fr; gap: 34px; }
   .highlight-heading { display: block; }
   .highlight-controls { justify-content: flex-start; margin-top: 16px; }
   .highlight-track { margin-top: 16px; gap: 12px; }
