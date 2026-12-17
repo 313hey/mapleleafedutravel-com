@@ -4,23 +4,25 @@ import './CampusPhotoGallery.css'
 
 const CampusPhotoLightbox = lazy(() => import('./CampusPhotoLightbox'))
 
-export type CampusPhoto = CampusPhotoSlide & { thumbnail: string }
+export type CampusPhoto = CampusPhotoSlide & { thumbnail: string; thumbnailSet?: string }
 
 type Props = {
   className: string
   dialogId: string
   label: string
   photos: readonly CampusPhoto[]
+  limit?: number
+  sizes?: string
 }
 
-export default function CampusPhotoGallery({ className, dialogId, label, photos }: Props) {
+export default function CampusPhotoGallery({ className, dialogId, label, photos, limit, sizes }: Props) {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
 
   return (
     <>
       <div className={className}>
-        {photos.map((photo, index) => (
+        {photos.slice(0, limit).map((photo, index) => (
           <figure key={photo.src}>
             <button
               type="button"
@@ -32,7 +34,17 @@ export default function CampusPhotoGallery({ className, dialogId, label, photos 
                 setSelectedPhoto(index)
               }}
             >
-              <img src={photo.thumbnail} alt={photo.alt} loading="lazy" decoding="async" />
+              <img
+                src={photo.thumbnail}
+                srcSet={photo.thumbnailSet}
+                sizes={sizes}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
               <span className="campus-photo-expand" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M14 5h5v5m0-5-5 5M10 19H5v-5m0 5 5-5" />
