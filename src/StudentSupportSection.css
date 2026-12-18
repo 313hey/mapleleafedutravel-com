@@ -1,5 +1,5 @@
 .student-support {
-  --support-ivory: #fff8e8;
+  --support-ivory: #fff;
   --support-text: #e7ebe1;
   padding: clamp(54px, 6vw, 88px) clamp(24px, 6vw, 88px);
   background: var(--deep);
@@ -30,10 +30,10 @@
 .student-support-heading h2 {
   margin: 14px 0 0;
   color: var(--support-ivory);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(40px, 3.45vw, 56px);
-  font-weight: 400;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  letter-spacing: var(--display-tracking);
   line-height: 1.04;
 }
 
@@ -118,7 +118,7 @@
 .student-support-note {
   margin: clamp(26px, 3vw, 40px) 0 0;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 248, 232, .22);
+  border-top: 1px solid rgba(255, 255, 255, .22);
   font-size: 13px;
   font-style: italic;
   line-height: 1.65;

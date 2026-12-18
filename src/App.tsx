@@ -8,6 +8,7 @@ import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
+import './theme.css'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
@@ -128,19 +129,19 @@ const pastProgramCountries: Record<string, string> = {
 
 const navItems = [
   {
-    label: 'HOME',
+    label: 'Home',
     href: '/',
   },
   {
-    label: 'LOCATIONS',
+    label: 'Locations',
     items: ['Shenzhen', 'Shanghai', 'Hainan', 'Fujian', 'Wuhan', 'Chongqing', 'Dalian', 'Inner Mongolia', 'Beijing', 'Xi’an', 'Guangzhou'],
   },
   {
-    label: 'CHINESE COURSES',
+    label: 'Chinese Courses',
     items: ['Intensive Chinese Course', 'HSK Preparation', 'Customized Chinese Course', 'Corporate Chinese Training'],
   },
   {
-    label: 'PROGRAMS',
+    label: 'Programs',
     items: [
       'School Immersion Program',
       'Travel to China Program',
@@ -149,13 +150,13 @@ const navItems = [
       'Summer & Winter Camps',
     ],
   },
-  { label: 'PAST PROGRAMS', href: '/past-programs' },
+  { label: 'Past Programs', href: '/past-programs' },
   {
-    label: 'SERVICES',
+    label: 'Services',
     items: ['Accommodation', 'Meals', 'Safety & Student Support', 'Teaching Team', 'Course Materials'],
   },
   {
-    label: 'ABOUT',
+    label: 'About',
     items: ['Maple Leaf Educational Systems', 'Maple Leaf Edu-Travel', 'Maple Leaf K–12 Chinese', 'FAQs'],
   },
 ]
@@ -339,19 +340,19 @@ const languageFaqProcess = [
 
 const immersionLearningDimensions = [
   {
-    title: 'LEARN ON CAMPUS',
+    title: 'Learn on Campus',
     description: 'Join real classes, Chinese language lessons, academic workshops and hands-on projects inside established Maple Leaf campuses.',
     image: '/images/23fa876da8f8c75ca64dc01ecbe75658.jpg',
     alt: 'Students taking part in a classroom language activity',
   },
   {
-    title: 'CONNECT THROUGH SCHOOL LIFE',
+    title: 'Connect Through School Life',
     description: 'Build international friendships through student buddy activities, sports, cultural experiences and collaborative learning.',
     image: '/images/71a20401bd60f2aa42c5ab07ff17dd1d.jpg',
     alt: 'International and Maple Leaf students together on campus',
   },
   {
-    title: 'DISCOVER CHINA',
+    title: 'Discover China',
     description: 'Explore Chinese cities, universities, cultural landmarks and leading technology companies beyond the classroom.',
     image: '/images/2f5f24a9fddf8b12eb86252f6e5adf8c.jpg',
     alt: 'Students exploring a coastal environment in China',
@@ -359,19 +360,19 @@ const immersionLearningDimensions = [
 ]
 
 const culturalHighlights = [
-  ['CURRICULUM-ALIGNED & SCHOOL-FOCUSED', 'Programs designed around international curricula, grade-level objectives, and the specific educational needs of each school.'],
-  ['DIVERSE EDUCATIONAL THEMES', 'Programs can be tailored around STEM & Innovation, University Visits, Nature & Outdoor Learning, and Chinese Culture, according to your school’s educational focus.'],
-  ['COMPREHENSIVE SAFETY & RISK MANAGEMENT', 'From transportation and accommodation to on-site supervision and emergency response, every program is supported by structured safety procedures and professional risk management.'],
-  ['MAPLE LEAF CAMPUS EXPERIENCE', 'Schools can choose to accommodate students in Maple Leaf campus residences, offering a safe and supervised environment with opportunities for meaningful interaction with the local school community.'],
+  ['Curriculum-Aligned & School-Focused', 'Programs designed around international curricula, grade-level objectives, and the specific educational needs of each school.'],
+  ['Diverse Educational Themes', 'Programs can be tailored around STEM & Innovation, University Visits, Nature & Outdoor Learning, and Chinese Culture, according to your school’s educational focus.'],
+  ['Comprehensive Safety & Risk Management', 'From transportation and accommodation to on-site supervision and emergency response, every program is supported by structured safety procedures and professional risk management.'],
+  ['Maple Leaf Campus Experience', 'Schools can choose to accommodate students in Maple Leaf campus residences, offering a safe and supervised environment with opportunities for meaningful interaction with the local school community.'],
 ]
 
 const culturalDestinations = [
-  { name: 'BEIJING', image: '/images/travel-destinations/beijing.jpg', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
-  { name: 'XI’AN', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
-  { name: 'SHANGHAI', image: '/images/travel-destinations/shanghai.jpg', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
-  { name: 'CHENGDU & CHONGQING', images: ['/images/travel-destinations/chengdu.jpg', '/images/travel-destinations/chongqing.jpg'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
-  { name: 'GUANGZHOU', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.jpg', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
-  { name: 'INNER MONGOLIA', image: '/images/travel-destinations/inner-mongolia.jpg', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
+  { name: 'Beijing', image: '/images/travel-destinations/beijing.jpg', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
+  { name: 'Xi’an', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
+  { name: 'Shanghai', image: '/images/travel-destinations/shanghai.jpg', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
+  { name: 'Chengdu & Chongqing', images: ['/images/travel-destinations/chengdu.jpg', '/images/travel-destinations/chongqing.jpg'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
+  { name: 'Guangzhou', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.jpg', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
+  { name: 'Inner Mongolia', image: '/images/travel-destinations/inner-mongolia.jpg', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
 ]
 
 const culturalSupportItems = [
@@ -534,7 +535,7 @@ function Nav() {
         }}
       >
         <ul className="nav-list">
-          {navItems.filter((item) => !['LOCATIONS', 'CHINESE COURSES'].includes(item.label)).map((item) => (
+          {navItems.filter((item) => !['Locations', 'Chinese Courses'].includes(item.label)).map((item) => (
             <li className={openGroup === item.label ? 'nav-item is-expanded' : 'nav-item'} key={item.label}>
               {'href' in item ? (
                 <a className="nav-trigger" href={item.href}>
@@ -615,6 +616,9 @@ function Hero() {
           <a className="button-primary" href="#footer">
             Contact Us
           </a>
+          <a className="button-link" href="#programs">
+            Explore programs
+          </a>
         </div>
       </div>
     </section>
@@ -687,7 +691,7 @@ function Programs() {
     <section className="programs-section" id="programs">
       <div className="programs-header">
         <div>
-          <Label>LEARN • EXPLORE • CONNECT</Label>
+          <Label>Learn • Explore • Connect</Label>
           <h2>Our Signature Programs</h2>
         </div>
       </div>
@@ -1091,7 +1095,7 @@ function ChineseLanguageProgramsPage() {
       <Nav />
       <section className="language-hero">
         <div className="language-hero-copy">
-          <Label>CHINESE LANGUAGE PROGRAM</Label>
+          <Label>Chinese Language Program</Label>
           <h1>Build Real Mandarin Skills</h1>
           <p>Through group classes, cultural activities, and guided trips.</p>
         </div>
@@ -1125,7 +1129,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-highlights">
         <div className="language-highlights-header">
-          <Label>PROGRAM HIGHLIGHTS</Label>
+          <Label>Program Highlights</Label>
           <h2>Ages 10+ · All Levels</h2>
         </div>
         <div className="language-highlights-grid">
@@ -1142,7 +1146,7 @@ function ChineseLanguageProgramsPage() {
       <section className="language-maple-leaf-chinese">
         <div className="language-maple-leaf-chinese-main">
           <div className="language-maple-leaf-chinese-copy">
-            <Label>MAPLE LEAF CHINESE</Label>
+            <Label>Maple Leaf Chinese</Label>
             <h2>Why Maple Leaf Chinese</h2>
             <p>
               Maple Leaf Chinese is a 5-stage, 9-level K–12 Chinese curriculum aligned with HSK standards, with

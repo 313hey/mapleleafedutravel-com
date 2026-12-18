@@ -25,8 +25,8 @@
 .campus-network-featured h3,
 .campus-network-grid h4 {
   color: var(--deep);
-  font-family: "Instrument Serif", Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-display); letter-spacing: var(--display-tracking);
+  font-weight: 600;
   line-height: 1.02;
 }
 
@@ -258,7 +258,7 @@
 
 .campus-network-media {
   aspect-ratio: 16 / 9;
-  background: #ede6dc;
+  background: #e8e8ed;
 }
 
 .campus-network-media img {
