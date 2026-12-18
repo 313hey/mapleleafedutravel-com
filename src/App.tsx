@@ -467,25 +467,88 @@ const dropdownHrefs: Record<string, string> = {
   FAQs: '/programs/school-immersion#school-immersion-faq',
 }
 
+const MOBILE_NAV_QUERY = '(max-width: 1024px)'
+
 function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const media = window.matchMedia(MOBILE_NAV_QUERY)
+    const close = () => setMenuOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    const onMedia = () => {
+      if (!media.matches) close()
+    }
+    document.body.classList.add('nav-menu-open')
+    window.addEventListener('keydown', onKey)
+    media.addEventListener('change', onMedia)
+    return () => {
+      document.body.classList.remove('nav-menu-open')
+      window.removeEventListener('keydown', onKey)
+      media.removeEventListener('change', onMedia)
+    }
+  }, [menuOpen])
+
+  const toggleMenu = () => {
+    setMenuOpen((open) => !open)
+    setOpenGroup(null)
+  }
+
+  const closeMenu = () => setMenuOpen(false)
+
+  const toggleGroup = (label: string) => {
+    if (!window.matchMedia(MOBILE_NAV_QUERY).matches) return
+    setOpenGroup((current) => (current === label ? null : label))
+  }
 
   return (
-    <header className="nav-section">
+    <header className={menuOpen ? 'nav-section is-menu-open' : 'nav-section'}>
       <a className="nav-brand" href="/" aria-label="Maple Leaf Edu-Travel home">
         <img src={asset('logo-nav.png')} alt="" />
         <img className="nav-wordmark" src={asset('logo-nav-new.png')} alt="ML Edu-Travel" />
       </a>
-      <nav className="nav-links school-immersion-nav-links" aria-label="Primary navigation">
+      <button
+        className="nav-toggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        onClick={toggleMenu}
+      >
+        <span className="nav-toggle-bars" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      </button>
+      <nav
+        className="nav-links school-immersion-nav-links"
+        id="primary-navigation"
+        aria-label="Primary navigation"
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest('a')) closeMenu()
+        }}
+      >
         <ul className="nav-list">
           {navItems.filter((item) => !['LOCATIONS', 'CHINESE COURSES'].includes(item.label)).map((item) => (
-            <li className="nav-item" key={item.label}>
+            <li className={openGroup === item.label ? 'nav-item is-expanded' : 'nav-item'} key={item.label}>
               {'href' in item ? (
                 <a className="nav-trigger" href={item.href}>
                   <span>{item.label}</span>
                 </a>
               ) : (
                 <>
-                  <button className="nav-trigger" type="button" aria-haspopup="true">
+                  <button
+                    className="nav-trigger"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={openGroup === item.label}
+                    onClick={() => toggleGroup(item.label)}
+                  >
                     <span>{item.label}</span>
                     <span className="nav-caret" aria-hidden="true">
                       ▾
@@ -513,10 +576,14 @@ function Nav() {
             </li>
           ))}
         </ul>
+        <a className="button-primary nav-menu-contact" href="#footer">
+          Contact Us
+        </a>
       </nav>
       <a className="button-primary nav-button" href="#footer">
         Contact Us
       </a>
+      <div className="nav-backdrop" aria-hidden="true" onClick={closeMenu} />
     </header>
   )
 }
