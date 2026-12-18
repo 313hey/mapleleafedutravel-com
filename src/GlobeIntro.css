@@ -1,0 +1,88 @@
+.globe-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 45%, #0d1426 0%, #04060c 70%);
+  cursor: pointer;
+  transition: opacity 700ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 700ms;
+}
+.globe-intro.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.globe-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.globe-intro-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(48px, 9vh, 96px);
+  padding: 0 24px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 700ms cubic-bezier(.22, 1, .36, 1);
+}
+.globe-intro.is-leaving .globe-intro-copy { opacity: 0; transform: translateY(-12px); }
+.globe-intro-kicker {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, .6);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  animation: globe-intro-in 900ms cubic-bezier(.22, 1, .36, 1) 200ms both;
+}
+.globe-intro-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+}
+.globe-intro-line span {
+  display: inline-block;
+  animation: globe-intro-in 1000ms cubic-bezier(.22, 1, .36, 1) 500ms both;
+}
+.globe-intro-line span + span {
+  color: #ff5a46;
+  animation-delay: 1500ms;
+}
+@keyframes globe-intro-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(16px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.globe-intro-skip {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 980px;
+  background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .82);
+  font: 500 13px/1 var(--font-text);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.globe-intro-skip:hover,
+.globe-intro-skip:focus-visible { background: rgba(255, 255, 255, .16); color: #fff; }
+
+/* Keep the page still underneath, and hold the hero entrance until the intro ends */
+.globe-intro-playing,
+.globe-intro-playing body { overflow: hidden; }
+.globe-intro-playing .hero-content > *,
+.globe-intro-playing .hero-content h1,
+.globe-intro-playing .hero-content .button-primary::after,
+.globe-intro-playing .hero-fallback {
+  animation-play-state: paused;
+}

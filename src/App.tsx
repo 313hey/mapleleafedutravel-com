@@ -9,6 +9,7 @@ import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
 import { MapleLeaves } from './Flourish'
+import GlobeIntro from './GlobeIntro'
 import './theme.css'
 import './effects.css'
 
@@ -1719,6 +1720,7 @@ function App() {
         <SchoolImmersionProgramsPage />
       ) : (
         <>
+          <GlobeIntro />
           <Nav />
           <Hero />
           <StatsSection />
