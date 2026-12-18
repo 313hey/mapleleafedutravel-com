@@ -84,7 +84,7 @@
 }
 
 .school-immersion-page .immersion-cta > p {
-  color: #fff8e8;
+  color: #fff;
 }
 
 .school-immersion-page > section[id] {
@@ -142,7 +142,7 @@ html:has(.school-immersion-video[open]) {
   }
 }
 
-@media (min-width: 821px) {
+@media (min-width: 1025px) {
   .school-immersion-nav-links {
     right: calc(var(--content-inset) + 150px);
   }

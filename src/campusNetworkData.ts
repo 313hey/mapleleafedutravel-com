@@ -4,7 +4,7 @@ import type { CampusOfficialInfo } from './campusOfficialSources'
 const immersionLocationsById = {
   shenzhen: {
     id: 'shenzhen',
-    name: 'SHENZHEN',
+    name: 'Shenzhen',
     image: '/images/campuses/shenzhen.webp',
     levels: 'Primary · Middle · High School',
     focus: 'Technology & Innovation',
@@ -12,7 +12,7 @@ const immersionLocationsById = {
   },
   chongqing: {
     id: 'chongqing',
-    name: 'CHONGQING',
+    name: 'Chongqing',
     image: '/images/campuses/chongqing-cropped.webp',
     levels: 'Kindergarten · Primary · Middle · High School',
     focus: 'Culture & Urban Exploration',
@@ -20,7 +20,7 @@ const immersionLocationsById = {
   },
   wuhan: {
     id: 'wuhan',
-    name: 'WUHAN',
+    name: 'Wuhan',
     image: '/images/campuses/wuhan.webp',
     levels: 'Primary · Middle · High School · School for Foreign Nationals',
     focus: 'International Education & Sports',
@@ -28,7 +28,7 @@ const immersionLocationsById = {
   },
   shanghai: {
     id: 'shanghai',
-    name: 'SHANGHAI',
+    name: 'Shanghai',
     image: '/images/campuses/shanghai.webp',
     levels: 'High School',
     focus: 'Global City & Culture',
@@ -36,7 +36,7 @@ const immersionLocationsById = {
   },
   hainan: {
     id: 'hainan',
-    name: 'HAINAN',
+    name: 'Hainan',
     image: '/images/campuses/hainan.webp',
     levels: 'Kindergarten · Primary · Middle · High School',
     focus: 'Boarding Life & Tropical China',
@@ -44,7 +44,7 @@ const immersionLocationsById = {
   },
   dalian: {
     id: 'dalian',
-    name: 'DALIAN',
+    name: 'Dalian',
     image: '/images/campuses/dalian.webp',
     levels: 'Kindergarten · Primary · Middle · High School · School for Foreign Nationals',
     focus: 'Ice & Snow · Coastal China',

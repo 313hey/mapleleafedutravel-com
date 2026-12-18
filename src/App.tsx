@@ -8,6 +8,7 @@ import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
+import './theme.css'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
@@ -35,7 +36,7 @@ const programs: Program[] = [
     title: 'School Immersion Programs',
     description:
       'Experience authentic school life in China through classes, campus activities, and connections with local students.',
-    image: 'program-school-exact.png',
+    image: 'program-school-exact.webp',
     href: '/programs/school-immersion',
     overlay: 'light',
   },
@@ -45,7 +46,7 @@ const programs: Program[] = [
     title: 'Travel to China Program',
     description:
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
-    image: '/images/travel-to-china/BJ2A0683.JPG',
+    image: '/images/travel-to-china/BJ2A0683.webp',
     href: '/programs/travel-to-china',
     overlay: 'medium',
   },
@@ -55,7 +56,7 @@ const programs: Program[] = [
     title: 'Chinese Language Programs',
     description:
       'Learn Chinese in China with our professional teaching team through structured lessons and real-life cultural immersion.',
-    image: 'program-language-exact.jpg',
+    image: 'program-language-exact.webp',
     href: '/programs/chinese-language',
     overlay: 'light',
   },
@@ -88,7 +89,7 @@ const testimonials = [
   {
     quote:
       'People here are really kind and happy. I quickly got along well with others. I was worried that I wouldn’t be able to adapt, but when I arrived, I found everyone here so kind. I felt relieved.',
-    avatar: 'avatar-merin-morajon.png',
+    avatar: 'avatar-merin-morajon.webp',
     name: 'Miss Merin Morajon',
     meta: 'Student, Grade 10',
     program: 'School Immersion Program',
@@ -96,7 +97,7 @@ const testimonials = [
   {
     quote:
       'The teachers here are really kind and supportive. They’re very understanding of students, and they encourage us to follow our dreams.',
-    avatar: 'avatar-sasiya-aeksari.png',
+    avatar: 'avatar-sasiya-aeksari.webp',
     name: 'Master Sasiya Aeksari',
     meta: 'Student, Grade 7',
     program: 'School Immersion Program',
@@ -104,7 +105,7 @@ const testimonials = [
   {
     quote:
       'The study tour is a really good way for kids to understand Chinese culture, and it’s also very interesting for us.',
-    avatar: 'avatar-nikita-bilenko.png',
+    avatar: 'avatar-nikita-bilenko.webp',
     name: 'Nikita Bilenko',
     meta: 'Student, Grade 7',
     program: 'School Immersion Program',
@@ -128,19 +129,19 @@ const pastProgramCountries: Record<string, string> = {
 
 const navItems = [
   {
-    label: 'HOME',
+    label: 'Home',
     href: '/',
   },
   {
-    label: 'LOCATIONS',
+    label: 'Locations',
     items: ['Shenzhen', 'Shanghai', 'Hainan', 'Fujian', 'Wuhan', 'Chongqing', 'Dalian', 'Inner Mongolia', 'Beijing', 'Xi’an', 'Guangzhou'],
   },
   {
-    label: 'CHINESE COURSES',
+    label: 'Chinese Courses',
     items: ['Intensive Chinese Course', 'HSK Preparation', 'Customized Chinese Course', 'Corporate Chinese Training'],
   },
   {
-    label: 'PROGRAMS',
+    label: 'Programs',
     items: [
       'School Immersion Program',
       'Travel to China Program',
@@ -149,20 +150,20 @@ const navItems = [
       'Summer & Winter Camps',
     ],
   },
-  { label: 'PAST PROGRAMS', href: '/past-programs' },
+  { label: 'Past Programs', href: '/past-programs' },
   {
-    label: 'SERVICES',
+    label: 'Services',
     items: ['Accommodation', 'Meals', 'Safety & Student Support', 'Teaching Team', 'Course Materials'],
   },
   {
-    label: 'ABOUT',
+    label: 'About',
     items: ['Maple Leaf Educational Systems', 'Maple Leaf Edu-Travel', 'Maple Leaf K–12 Chinese', 'FAQs'],
   },
 ]
 
 const collagePhotos = [
   {
-    src: 'collage-school-immersion-opt.jpg',
+    src: 'collage-school-immersion-opt.webp',
     alt: 'Students taking part in a hands-on Chinese cultural activity',
   },
   {
@@ -170,11 +171,11 @@ const collagePhotos = [
     alt: 'Student receiving guided instruction during an interactive activity',
   },
   {
-    src: 'collage-cultural-discovery-opt.jpg',
+    src: 'collage-cultural-discovery-opt.webp',
     alt: 'International and local students learning together in a classroom',
   },
   {
-    src: 'collage-educational-travel-opt.jpg',
+    src: 'collage-educational-travel-opt.webp',
     alt: 'Students participating in an educational journey in China',
   },
 ]
@@ -185,81 +186,81 @@ const cityDestinations: CityDestination[] = [
     description:
       'Study Chinese and join local school life in Shenzhen, one of China’s leading cities for technology, innovation, and international education.',
     programs: 'School Immersion · Chinese Language',
-    image: 'city-shenzhen.png',
+    image: 'city-shenzhen.webp',
   },
   {
     name: 'Haikou · Hainan',
     description:
       'Study Chinese and experience school life in Haikou, a tropical coastal city known for its warm climate, island culture, and relaxed learning environment.',
     programs: 'School Immersion · Chinese Language',
-    image: 'city-hainan.png',
+    image: 'city-hainan.webp',
   },
   {
     name: 'Wuhan',
     description:
       'Study Chinese and join local school life in Wuhan, one of central China’s major centers for education, universities, and student life.',
     programs: 'School Immersion · Chinese Language',
-    image: 'city-wuhan.png',
+    image: 'city-wuhan.webp',
   },
   {
     name: 'Hohhot · Inner Mongolia',
     description:
       'Study Chinese and experience school life in Hohhot, with opportunities to discover Inner Mongolia’s grasslands, local communities, and distinctive traditions.',
     programs: 'School Immersion · Chinese Language',
-    image: 'city-inner-mongolia.png',
+    image: 'city-inner-mongolia.webp',
   },
   {
     name: 'Shanghai',
     description:
       'Join local school life in Shanghai, China’s leading international metropolis and a major center for business, culture, and education.',
     programs: 'School Immersion',
-    image: 'city-shanghai.png',
+    image: 'city-shanghai.webp',
   },
   {
     name: 'Chongqing',
     description:
       'Join local school life in Chongqing, one of China’s largest cities, known for its dramatic mountain landscape, distinctive urban character, and local culture.',
     programs: 'School Immersion',
-    image: 'city-chongqing.png',
+    image: 'city-chongqing.webp',
   },
   {
     name: 'Beijing',
     description:
       'Discover Beijing, China’s capital and cultural heart, home to the Forbidden City, hutongs, the Great Wall, and centuries of imperial history.',
     programs: 'Travel to China Program',
-    image: 'city-beijing.png',
+    image: 'city-beijing.webp',
   },
   {
     name: 'Xi’an',
     description:
       'Discover Xi’an, one of China’s great ancient capitals and home to the Terracotta Warriors, ancient city walls, and Silk Road heritage.',
     programs: 'Travel to China Program',
-    image: 'city-xian.png',
+    image: 'city-xian.webp',
   },
   {
     name: 'Fujian',
     description:
       'Discover Fujian, a coastal region known for traditional villages, distinctive architecture, local heritage, tea culture, and southern Chinese traditions.',
     programs: 'Travel to China Program',
-    image: 'city-fujian.png',
+    image: 'city-fujian.webp',
   },
 ]
 
 const languageLocations = [
-  { name: 'Shenzhen', image: 'language-location-shenzhen.jpg' },
+  { name: 'Shenzhen', image: 'language-location-shenzhen.webp' },
   { name: 'Haikou · Hainan', image: 'language-location-hainan.webp' },
-  { name: 'Wuhan', image: 'language-location-wuhan.png' },
-  { name: 'Dalian', image: 'language-location-dalian.jpg' },
-  { name: 'Hohhot · Inner Mongolia', image: 'language-location-hohhot.jpg' },
+  { name: 'Wuhan', image: 'language-location-wuhan.webp' },
+  { name: 'Dalian', image: 'language-location-dalian.webp' },
+  { name: 'Hohhot · Inner Mongolia', image: 'language-location-hohhot.webp' },
 ]
 
 const languageFacilities = [
-  { image: 'language-facility-restrooms.png', alt: 'Campus restroom facilities', label: 'Restrooms' },
-  { image: 'language-facility-dorm-room.png', alt: 'Student dorm room', label: 'Dormitory' },
-  { image: 'language-facility-dining-hall.png', alt: 'Campus dining hall', label: 'Dining Hall' },
-  { image: 'language-facility-bathroom.png', alt: 'Student bathroom facilities', label: 'Bathroom' },
+  { image: 'language-facility-restrooms.webp', alt: 'Campus restroom facilities', label: 'Restrooms' },
+  { image: 'language-facility-dorm-room.webp', alt: 'Student dorm room', label: 'Dormitory' },
+  { image: 'language-facility-dining-hall.webp', alt: 'Campus dining hall', label: 'Dining Hall' },
+  { image: 'language-facility-bathroom.webp', alt: 'Student bathroom facilities', label: 'Bathroom' },
   { image: 'language-facility-classroom.webp', alt: 'Maple Leaf classroom', label: 'Classroom' },
-  { image: 'language-facility-student-room.png', alt: 'Student dormitory room', label: 'Dormitory' },
+  { image: 'language-facility-student-room.webp', alt: 'Student dormitory room', label: 'Dormitory' },
 ]
 
 const languageHighlights = [
@@ -339,39 +340,39 @@ const languageFaqProcess = [
 
 const immersionLearningDimensions = [
   {
-    title: 'LEARN ON CAMPUS',
+    title: 'Learn on Campus',
     description: 'Join real classes, Chinese language lessons, academic workshops and hands-on projects inside established Maple Leaf campuses.',
-    image: '/images/23fa876da8f8c75ca64dc01ecbe75658.jpg',
+    image: '/images/23fa876da8f8c75ca64dc01ecbe75658.webp',
     alt: 'Students taking part in a classroom language activity',
   },
   {
-    title: 'CONNECT THROUGH SCHOOL LIFE',
+    title: 'Connect Through School Life',
     description: 'Build international friendships through student buddy activities, sports, cultural experiences and collaborative learning.',
-    image: '/images/71a20401bd60f2aa42c5ab07ff17dd1d.jpg',
+    image: '/images/71a20401bd60f2aa42c5ab07ff17dd1d.webp',
     alt: 'International and Maple Leaf students together on campus',
   },
   {
-    title: 'DISCOVER CHINA',
+    title: 'Discover China',
     description: 'Explore Chinese cities, universities, cultural landmarks and leading technology companies beyond the classroom.',
-    image: '/images/2f5f24a9fddf8b12eb86252f6e5adf8c.jpg',
+    image: '/images/2f5f24a9fddf8b12eb86252f6e5adf8c.webp',
     alt: 'Students exploring a coastal environment in China',
   },
 ]
 
 const culturalHighlights = [
-  ['CURRICULUM-ALIGNED & SCHOOL-FOCUSED', 'Programs designed around international curricula, grade-level objectives, and the specific educational needs of each school.'],
-  ['DIVERSE EDUCATIONAL THEMES', 'Programs can be tailored around STEM & Innovation, University Visits, Nature & Outdoor Learning, and Chinese Culture, according to your school’s educational focus.'],
-  ['COMPREHENSIVE SAFETY & RISK MANAGEMENT', 'From transportation and accommodation to on-site supervision and emergency response, every program is supported by structured safety procedures and professional risk management.'],
-  ['MAPLE LEAF CAMPUS EXPERIENCE', 'Schools can choose to accommodate students in Maple Leaf campus residences, offering a safe and supervised environment with opportunities for meaningful interaction with the local school community.'],
+  ['Curriculum-Aligned & School-Focused', 'Programs designed around international curricula, grade-level objectives, and the specific educational needs of each school.'],
+  ['Diverse Educational Themes', 'Programs can be tailored around STEM & Innovation, University Visits, Nature & Outdoor Learning, and Chinese Culture, according to your school’s educational focus.'],
+  ['Comprehensive Safety & Risk Management', 'From transportation and accommodation to on-site supervision and emergency response, every program is supported by structured safety procedures and professional risk management.'],
+  ['Maple Leaf Campus Experience', 'Schools can choose to accommodate students in Maple Leaf campus residences, offering a safe and supervised environment with opportunities for meaningful interaction with the local school community.'],
 ]
 
 const culturalDestinations = [
-  { name: 'BEIJING', image: '/images/travel-destinations/beijing.jpg', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
-  { name: 'XI’AN', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
-  { name: 'SHANGHAI', image: '/images/travel-destinations/shanghai.jpg', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
-  { name: 'CHENGDU & CHONGQING', images: ['/images/travel-destinations/chengdu.jpg', '/images/travel-destinations/chongqing.jpg'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
-  { name: 'GUANGZHOU', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.jpg', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
-  { name: 'INNER MONGOLIA', image: '/images/travel-destinations/inner-mongolia.jpg', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
+  { name: 'Beijing', image: '/images/travel-destinations/beijing.webp', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
+  { name: 'Xi’an', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
+  { name: 'Shanghai', image: '/images/travel-destinations/shanghai.webp', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
+  { name: 'Chengdu & Chongqing', images: ['/images/travel-destinations/chengdu.webp', '/images/travel-destinations/chongqing.webp'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
+  { name: 'Guangzhou', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.webp', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
+  { name: 'Inner Mongolia', image: '/images/travel-destinations/inner-mongolia.webp', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
 ]
 
 const culturalSupportItems = [
@@ -455,62 +456,135 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
   )
 }
 
-function Nav({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
-  const getDropdownHref = (dropdownItem: string) => {
-    if (dropdownItem === 'Accommodation') return '/services/accommodation/'
-    if (dropdownItem === 'School Immersion Program' || dropdownItem === 'School Immersion Programs') return '/programs/school-immersion'
-    if (dropdownItem === 'Travel to China Program') return '/programs/travel-to-china'
-    if (dropdownItem === 'Chinese Language Programs') return '/programs/chinese-language'
-    if (schoolImmersion && dropdownItem === 'FAQs') return '#school-immersion-faq'
-    if (schoolImmersion && ['Accommodation', 'Meals', 'Safety & Student Support'].includes(dropdownItem)) return '#student-support'
-    return '/#programs'
+const dropdownHrefs: Record<string, string> = {
+  'School Immersion Program': '/programs/school-immersion',
+  'Travel to China Program': '/programs/travel-to-china',
+  'Chinese Language Programs': '/programs/chinese-language',
+  Accommodation: '/services/accommodation',
+  Meals: '/programs/school-immersion#student-support',
+  'Safety & Student Support': '/programs/school-immersion#student-support',
+  'Maple Leaf Educational Systems': 'https://www.mapleleafworldschool.com/',
+  'Maple Leaf Edu-Travel': '/#trust',
+  FAQs: '/programs/school-immersion#school-immersion-faq',
+}
+
+const MOBILE_NAV_QUERY = '(max-width: 1024px)'
+
+function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const media = window.matchMedia(MOBILE_NAV_QUERY)
+    const close = () => setMenuOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    const onMedia = () => {
+      if (!media.matches) close()
+    }
+    document.body.classList.add('nav-menu-open')
+    window.addEventListener('keydown', onKey)
+    media.addEventListener('change', onMedia)
+    return () => {
+      document.body.classList.remove('nav-menu-open')
+      window.removeEventListener('keydown', onKey)
+      media.removeEventListener('change', onMedia)
+    }
+  }, [menuOpen])
+
+  const toggleMenu = () => {
+    setMenuOpen((open) => !open)
+    setOpenGroup(null)
+  }
+
+  const closeMenu = () => setMenuOpen(false)
+
+  const toggleGroup = (label: string) => {
+    if (!window.matchMedia(MOBILE_NAV_QUERY).matches) return
+    setOpenGroup((current) => (current === label ? null : label))
   }
 
   return (
-    <header className="nav-section">
+    <header className={menuOpen ? 'nav-section is-menu-open' : 'nav-section'}>
       <a className="nav-brand" href="/" aria-label="Maple Leaf Edu-Travel home">
         <img src={asset('logo-nav.png')} alt="" />
-        <img className="nav-wordmark" src={asset('logo-nav-new.png')} alt="ML Edu-Travel" />
+        <img className="nav-wordmark" src={asset('logo-nav-new.webp')} alt="ML Edu-Travel" />
       </a>
-      <nav className="nav-links school-immersion-nav-links" aria-label="Primary navigation">
+      <button
+        className="nav-toggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        onClick={toggleMenu}
+      >
+        <span className="nav-toggle-bars" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      </button>
+      <nav
+        className="nav-links school-immersion-nav-links"
+        id="primary-navigation"
+        aria-label="Primary navigation"
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest('a')) closeMenu()
+        }}
+      >
         <ul className="nav-list">
-          {navItems.filter((item) => !['LOCATIONS', 'CHINESE COURSES'].includes(item.label)).map((item) => (
-            <li className="nav-item" key={item.label}>
+          {navItems.filter((item) => !['Locations', 'Chinese Courses'].includes(item.label)).map((item) => (
+            <li className={openGroup === item.label ? 'nav-item is-expanded' : 'nav-item'} key={item.label}>
               {'href' in item ? (
                 <a className="nav-trigger" href={item.href}>
                   <span>{item.label}</span>
                 </a>
               ) : (
                 <>
-                  <button className="nav-trigger" type="button" aria-haspopup="true">
+                  <button
+                    className="nav-trigger"
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={openGroup === item.label}
+                    onClick={() => toggleGroup(item.label)}
+                  >
                     <span>{item.label}</span>
                     <span className="nav-caret" aria-hidden="true">
                       ▾
                     </span>
                   </button>
                   <div className="nav-dropdown">
-                    {(item.label === 'SERVICES'
-                      ? item.items.filter((dropdownItem) => !['Teaching Team', 'Course Materials'].includes(dropdownItem))
-                      : item.label === 'PROGRAMS'
-                        ? item.items.filter((dropdownItem) => ['School Immersion Program', 'Travel to China Program', 'Chinese Language Programs'].includes(dropdownItem))
-                      : item.label === 'ABOUT'
-                        ? item.items.filter((dropdownItem) => dropdownItem !== 'Maple Leaf K–12 Chinese')
-                        : item.items
-                    ).map((dropdownItem) => (
-                      <a href={getDropdownHref(dropdownItem)} key={dropdownItem}>
-                        {dropdownItem}
-                      </a>
-                    ))}
+                    {item.items
+                      .filter((dropdownItem) => dropdownItem in dropdownHrefs)
+                      .map((dropdownItem) => {
+                        const href = dropdownHrefs[dropdownItem]
+                        const external = href.startsWith('http')
+                        return (
+                          <a
+                            href={href}
+                            key={dropdownItem}
+                            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          >
+                            {dropdownItem}
+                          </a>
+                        )
+                      })}
                   </div>
                 </>
               )}
             </li>
           ))}
         </ul>
+        <a className="button-primary nav-menu-contact" href="#footer">
+          Contact Us
+        </a>
       </nav>
       <a className="button-primary nav-button" href="#footer">
         Contact Us
       </a>
+      <div className="nav-backdrop" aria-hidden="true" onClick={closeMenu} />
     </header>
   )
 }
@@ -520,16 +594,16 @@ function Hero() {
     <section className="hero-section">
       <video
         className="hero-video"
-        poster={asset('hero-exact.jpg')}
+        poster={asset('hero-exact.webp')}
         autoPlay
         loop
         muted
         playsInline
         aria-label="Hero video area"
       />
-      <img className="hero-fallback" src={asset('hero-exact.jpg')} alt="" />
+      <img className="hero-fallback" src={asset('hero-exact.webp')} alt="" />
       <div className="hero-overlay" />
-      <img className="hero-badge" src={asset('badge-30-years.png')} alt="30 Years of Experience" />
+      <img className="hero-badge" src={asset('badge-30-years.webp')} alt="30 Years of Experience" />
       <div className="hero-content">
         <p className="hero-kicker">Maple Leaf Edu-Travel</p>
         <h1>
@@ -541,6 +615,9 @@ function Hero() {
         <div className="hero-actions">
           <a className="button-primary" href="#footer">
             Contact Us
+          </a>
+          <a className="button-link" href="#programs">
+            Explore programs
           </a>
         </div>
       </div>
@@ -614,13 +691,9 @@ function Programs() {
     <section className="programs-section" id="programs">
       <div className="programs-header">
         <div>
-          <Label>LEARN • EXPLORE • CONNECT</Label>
+          <Label>Learn • Explore • Connect</Label>
           <h2>Our Signature Programs</h2>
         </div>
-        <a className="view-link" href="#">
-          View All Programs
-          <img src={asset('arrow-exact.svg')} alt="" />
-        </a>
       </div>
       <div className="program-grid">
         {programs.map((program) => (
@@ -754,7 +827,7 @@ function JourneyMap() {
           <h2>Our Past Journeys</h2>
           <p>With 30 years of operations, we have maintained a visual journal of our cultural bridges built.</p>
         </div>
-        <a className="map-pill" href="#">
+        <a className="map-pill" href="/past-programs">
           View Past Programs
         </a>
       </div>
@@ -783,7 +856,6 @@ function JourneyMap() {
 function Testimonials() {
   return (
     <section className="testimonial-section">
-      <img className="quote-icon" src={asset('quote-exact.svg')} alt="" />
       <div className="testimonial-header">
         <Label>Participant Testimonials</Label>
         <h2>Stories From The Road</h2>
@@ -801,7 +873,7 @@ function Testimonials() {
 function Cta() {
   return (
     <section className="cta-section" id="cta">
-      <img src={asset('cta-exact.jpg')} alt="" />
+      <img src={asset('cta-exact.webp')} alt="" />
       <div className="cta-tint" />
       <div className="cta-content">
         <h2>Ready to Plan Your Next Educational Journey?</h2>
@@ -819,7 +891,7 @@ function Cta() {
   )
 }
 
-function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
+function Footer() {
   return (
     <footer className="footer-section" id="footer">
       <img className="footer-logo" src={asset('logo-footer.png')} alt="" />
@@ -835,11 +907,11 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
         </div>
         <div className="footer-col">
           <h3>Quick Navigation</h3>
-          <a href={schoolImmersion ? '/#trust' : '#trust'}>About Us</a>
-          <a href={schoolImmersion ? '/programs/school-immersion/' : '#programs'}>School Immersion Program</a>
-          <a href={schoolImmersion ? '/programs/travel-to-china/' : '#programs'}>Cultural Discovery Program</a>
-          <a href={schoolImmersion ? '/programs/chinese-language/' : '#programs'}>Chinese Language Program</a>
-          <a href={schoolImmersion ? '/#programs' : '#programs'}>Custom Tours</a>
+          <a href="/#trust">About Us</a>
+          <a href="/programs/school-immersion">School Immersion Program</a>
+          <a href="/programs/travel-to-china">Cultural Discovery Program</a>
+          <a href="/programs/chinese-language">Chinese Language Program</a>
+          <a href="/#programs">Custom Tours</a>
           <a href="/past-programs">Past Programs</a>
         </div>
         <div className="footer-col social-col">
@@ -896,17 +968,10 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
       </div>
       <div className="footer-bottom">
         <p>© 2026 Maple Leaf Edu-Travel. All rights reserved.</p>
-        {schoolImmersion ? (
-          <div aria-label="Legal information">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-          </div>
-        ) : (
-          <div>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        )}
+        <div aria-label="Legal information">
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+        </div>
       </div>
     </footer>
   )
@@ -914,7 +979,19 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
 
 function FloatingContactBar() {
   const [wechatOpen, setWechatOpen] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const contactRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const update = () => setPastHero(window.scrollY > window.innerHeight * 0.5)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   useEffect(() => {
     if (!wechatOpen) return
@@ -941,7 +1018,7 @@ function FloatingContactBar() {
   }, [wechatOpen])
 
   return (
-    <div className="floating-contact" ref={contactRef}>
+    <div className={pastHero || wechatOpen ? 'floating-contact' : 'floating-contact is-tucked'} ref={contactRef}>
       <a
         className="floating-contact-item"
         href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Edu-Travel%20programs"
@@ -1018,26 +1095,26 @@ function ChineseLanguageProgramsPage() {
       <Nav />
       <section className="language-hero">
         <div className="language-hero-copy">
-          <Label>CHINESE LANGUAGE PROGRAM</Label>
+          <Label>Chinese Language Program</Label>
           <h1>Build Real Mandarin Skills</h1>
           <p>Through group classes, cultural activities, and guided trips.</p>
         </div>
         <div className="language-hero-image">
-          <img src={asset('program-language-exact.jpg')} alt="Students learning Chinese during a Maple Leaf program" />
+          <img src={asset('program-language-exact.webp')} alt="Students learning Chinese during a Maple Leaf program" />
         </div>
       </section>
 
       <section className="language-overview">
         <div className="language-overview-collage" aria-label="Chinese language learning moments">
-          <img
+          <img loading="lazy"
             className="language-overview-large"
-            src={asset('language-overview-large.png')}
+            src={asset('language-overview-large.webp')}
             alt="Students practicing Chinese in a Maple Leaf classroom"
           />
           <div className="language-overview-thumbs">
-            <img src={asset('language-overview-small-1.png')} alt="Students holding Mandarin learning cards" />
-            <img src={asset('language-overview-small-2.png')} alt="Student sharing a Chinese culture classroom project" />
-            <img src={asset('language-overview-small-3.png')} alt="Maple Leaf students smiling together after class" />
+            <img loading="lazy" src={asset('language-overview-small-1.webp')} alt="Students holding Mandarin learning cards" />
+            <img loading="lazy" src={asset('language-overview-small-2.webp')} alt="Student sharing a Chinese culture classroom project" />
+            <img loading="lazy" src={asset('language-overview-small-3.webp')} alt="Maple Leaf students smiling together after class" />
           </div>
         </div>
         <div className="language-overview-copy">
@@ -1052,7 +1129,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-highlights">
         <div className="language-highlights-header">
-          <Label>PROGRAM HIGHLIGHTS</Label>
+          <Label>Program Highlights</Label>
           <h2>Ages 10+ · All Levels</h2>
         </div>
         <div className="language-highlights-grid">
@@ -1069,7 +1146,7 @@ function ChineseLanguageProgramsPage() {
       <section className="language-maple-leaf-chinese">
         <div className="language-maple-leaf-chinese-main">
           <div className="language-maple-leaf-chinese-copy">
-            <Label>MAPLE LEAF CHINESE</Label>
+            <Label>Maple Leaf Chinese</Label>
             <h2>Why Maple Leaf Chinese</h2>
             <p>
               Maple Leaf Chinese is a 5-stage, 9-level K–12 Chinese curriculum aligned with HSK standards, with
@@ -1078,14 +1155,14 @@ function ChineseLanguageProgramsPage() {
             </p>
           </div>
           <div className="language-maple-leaf-chinese-visual">
-            <img src={asset('maple-leaf-chinese-textbooks.png')} alt="Maple Leaf Chinese K–12 textbooks" />
+            <img loading="lazy" src={asset('maple-leaf-chinese-textbooks.webp')} alt="Maple Leaf Chinese K–12 textbooks" />
           </div>
         </div>
         <div className="language-maple-leaf-chinese-logos" aria-label="Maple Leaf Chinese curriculum logos">
-          <img src={asset('maple-leaf-chinese-logo-clec.png')} alt="Center for Language Education and Cooperation" />
-          <img src={asset('maple-leaf-chinese-logo-blcup.png')} alt="Beijing Language and Culture University Press" />
-          <img src={asset('maple-leaf-chinese-logo-cti.png')} alt="Chinese Testing International" />
-          <img src={asset('maple-leaf-chinese-logo-testing-center.jpg')} alt="MLES Chinese Learning and Testing Center" />
+          <img loading="lazy" src={asset('maple-leaf-chinese-logo-clec.webp')} alt="Center for Language Education and Cooperation" />
+          <img loading="lazy" src={asset('maple-leaf-chinese-logo-blcup.png')} alt="Beijing Language and Culture University Press" />
+          <img loading="lazy" src={asset('maple-leaf-chinese-logo-cti.webp')} alt="Chinese Testing International" />
+          <img loading="lazy" src={asset('maple-leaf-chinese-logo-testing-center.jpg')} alt="MLES Chinese Learning and Testing Center" />
         </div>
       </section>
 
@@ -1101,7 +1178,7 @@ function ChineseLanguageProgramsPage() {
               key={location.name}
             >
               <div>
-                <img src={asset(location.image)} alt={`${location.name} campus`} />
+                <img loading="lazy" src={asset(location.image)} alt={`${location.name} campus`} />
               </div>
               <h3>{location.name}</h3>
             </article>
@@ -1123,7 +1200,7 @@ function ChineseLanguageProgramsPage() {
               onClick={() => setActiveFacilityIndex(index)}
             >
               <figure>
-                <img src={asset(facility.image)} alt={facility.alt} />
+                <img loading="lazy" src={asset(facility.image)} alt={facility.alt} />
                 <span className="language-facility-label">{facility.label}</span>
               </figure>
             </button>
@@ -1157,7 +1234,7 @@ function ChineseLanguageProgramsPage() {
               ‹
             </button>
             <figure>
-              <img src={asset(activeFacility.image)} alt={activeFacility.alt} />
+              <img loading="lazy" src={asset(activeFacility.image)} alt={activeFacility.alt} />
               <figcaption>{activeFacility.label}</figcaption>
             </figure>
             <button
@@ -1247,7 +1324,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-cta">
         <h2>
-          Plan a Chinese Language Program
+          Plan a Chinese Language Program{' '}
           <br />
           for Your Students
         </h2>
@@ -1281,11 +1358,11 @@ function SchoolImmersionProgramsPage() {
 
   return (
     <>
-      <Nav schoolImmersion />
+      <Nav />
       <section className="immersion-hero">
         <img
           className="immersion-hero-image"
-          src={asset('program-school-exact.png')}
+          src={asset('program-school-exact.webp')}
           fetchPriority="high"
           alt="Students taking part in a Maple Leaf school immersion program"
         />
@@ -1310,7 +1387,7 @@ function SchoolImmersionProgramsPage() {
           <h2>More Than a School Visit</h2>
           <img
             className="immersion-intro-image"
-            src="/images/school-immersion-students.jpg"
+            src="/images/school-immersion-students.webp"
             loading="lazy"
             decoding="async"
             alt="Two students taking part in a Maple Leaf school immersion program"
@@ -1500,7 +1577,7 @@ function SchoolImmersionProgramsPage() {
         <p>Tell us your preferred dates, group size, student ages and learning goals. Our team will recommend a suitable campus and program format.</p>
         <a className="button-primary" href="#footer">Contact Us</a>
       </section>
-      <Footer schoolImmersion />
+      <Footer />
       <FloatingContactBar />
     </>
   )
@@ -1523,7 +1600,7 @@ function TravelToChinaProgramPage() {
     <>
       <Nav />
       <section className="immersion-hero cultural-hero">
-        <img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.JPG" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
+        <img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.webp" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
           <Label>Travel to China Program</Label>
@@ -1533,7 +1610,7 @@ function TravelToChinaProgramPage() {
       </section>
 
       <section className="immersion-intro" id="overview">
-        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.jpg" alt="Students exploring Chinese culture in traditional clothing" /></div>
+        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.webp" alt="Students exploring Chinese culture in traditional clothing" /></div>
         <div className="cultural-structure-grid">
           <article><span>01</span><h3><strong>20–50</strong> Students per Group</h3><p>Suitable for school groups of different sizes.</p></article>
           <article><span>02</span><h3><strong>1:8–1:10</strong> Student–Staff Ratio</h3><p>Close supervision and dedicated support throughout the program.</p></article>
@@ -1570,7 +1647,7 @@ function TravelToChinaProgramPage() {
         {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img src={image} alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} />)}</div> : <img src={location.image} alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
       </div><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
 
-      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img src={asset('city-hong-kong.png')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
+      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img src={asset('city-hong-kong.webp')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
 
       <section className="immersion-faq"><div className="immersion-section-heading"><Label>FAQ</Label><h2>Frequently Asked Questions</h2></div><div className="immersion-faq-list">
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
@@ -1606,15 +1683,14 @@ function App() {
     currentPath === '/programs/travel-to-china' || currentPath === '/programs/chinese-cultural-discovery'
 
   useEffect(() => {
-    if (currentPath !== '/') return
-    const target = window.location.hash.slice(1)
-    if (target !== 'programs' && target !== 'trust') return
+    const target = decodeURIComponent(window.location.hash.slice(1))
+    if (!target) return
     const reveal = () => document.getElementById(target)?.scrollIntoView({ behavior: 'instant' })
     reveal()
     if (document.readyState === 'complete') return
     window.addEventListener('load', reveal, { once: true })
     return () => window.removeEventListener('load', reveal)
-  }, [currentPath])
+  }, [])
 
   return (
     <main className={isSchoolImmersionPage ? 'site-page school-immersion-page' : 'site-page'}>
@@ -1623,7 +1699,7 @@ function App() {
         <>
           <Nav />
           <PastProgramsPage />
-          <Footer schoolImmersion />
+          <Footer />
         </>
       ) : isAccommodationPage ? (
         <>
