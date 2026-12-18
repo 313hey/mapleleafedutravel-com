@@ -31,7 +31,7 @@ export default function AccommodationPage() {
           <header>
             <div className="section-label"><span aria-hidden="true" /><p>Maple Leaf Schools</p></div>
             <h2 id={'stay-title-' + campus.id}>{campus.name}</h2>
-            <p>Explore the accommodation and facilities shown in this campus’s photo collection.</p>
+            <p className="accommodation-campus-summary">{campus.photos.map((photo) => photo.caption).join(' · ')}</p>
           </header>
           <CampusPhotoGallery className="accommodation-gallery" dialogId={'stay-gallery-' + campus.id}
             label={campus.name + ' accommodation and facilities'} photos={campus.photos} />

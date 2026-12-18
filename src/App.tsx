@@ -8,6 +8,7 @@ import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
+import { CityMarquee, MapleLeaves } from './Flourish'
 import './theme.css'
 import './effects.css'
 
@@ -604,6 +605,7 @@ function Hero() {
       />
       <img className="hero-fallback" src={asset('hero-exact.webp')} alt="" />
       <div className="hero-overlay" />
+      <MapleLeaves />
       <img className="hero-badge" src={asset('badge-30-years.webp')} alt="30 Years of Experience" />
       <div className="hero-content">
         <p className="hero-kicker">Maple Leaf Edu-Travel</p>
@@ -1720,6 +1722,7 @@ function App() {
           <Nav />
           <Hero />
           <StatsSection />
+          <CityMarquee />
           <ProgramMoments />
           <Programs />
           <ProgramVideo />
