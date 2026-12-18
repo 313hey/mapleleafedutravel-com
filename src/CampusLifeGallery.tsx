@@ -7,10 +7,10 @@ const imageDirectory = '/images/campus-life'
 
 const photos = [
   { file: 'classroom-learning.webp', width: 1920, height: 1280, caption: 'Classrooms & Learning Spaces', alt: 'Students working together around a classroom table' },
-  { file: 'ai-learning-space.jpg', width: 2000, height: 1333, caption: 'AI & Technology Labs', alt: 'Technology classroom with rows of computer workstations' },
+  { file: 'ai-learning-space.webp', width: 2000, height: 1333, caption: 'AI & Technology Labs', alt: 'Technology classroom with rows of computer workstations' },
   { file: 'swimming-pool.jpg', width: 1440, height: 1080, caption: 'Swimming Pools', alt: 'Outdoor campus swimming pool surrounded by trees' },
   { file: 'ice-sports-center.jpg', width: 1440, height: 1080, caption: 'Ice Sports Facilities', alt: 'Exterior of the Maple Leaf International Ice Sports Center beyond a playing field' },
-  { file: 'auditorium.jpg', width: 2000, height: 1333, caption: 'Performing Arts', alt: 'School auditorium seating and performance stage' },
+  { file: 'auditorium.webp', width: 2000, height: 1333, caption: 'Performing Arts', alt: 'School auditorium seating and performance stage' },
   { file: 'boarding-room.webp', width: 1448, height: 1086, caption: 'Boarding Houses', alt: 'Boarding room with a loft bed, desk and wardrobe' },
   { file: 'dining-hall.webp', width: 1448, height: 1086, caption: 'Dining Facilities', alt: 'Campus dining hall with long tables beside large windows' },
 ]

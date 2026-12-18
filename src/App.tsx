@@ -46,7 +46,7 @@ const programs: Program[] = [
     title: 'Travel to China Program',
     description:
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
-    image: '/images/travel-to-china/BJ2A0683.JPG',
+    image: '/images/travel-to-china/BJ2A0683.webp',
     href: '/programs/travel-to-china',
     overlay: 'medium',
   },
@@ -56,7 +56,7 @@ const programs: Program[] = [
     title: 'Chinese Language Programs',
     description:
       'Learn Chinese in China with our professional teaching team through structured lessons and real-life cultural immersion.',
-    image: 'program-language-exact.jpg',
+    image: 'program-language-exact.webp',
     href: '/programs/chinese-language',
     overlay: 'light',
   },
@@ -163,7 +163,7 @@ const navItems = [
 
 const collagePhotos = [
   {
-    src: 'collage-school-immersion-opt.jpg',
+    src: 'collage-school-immersion-opt.webp',
     alt: 'Students taking part in a hands-on Chinese cultural activity',
   },
   {
@@ -171,11 +171,11 @@ const collagePhotos = [
     alt: 'Student receiving guided instruction during an interactive activity',
   },
   {
-    src: 'collage-cultural-discovery-opt.jpg',
+    src: 'collage-cultural-discovery-opt.webp',
     alt: 'International and local students learning together in a classroom',
   },
   {
-    src: 'collage-educational-travel-opt.jpg',
+    src: 'collage-educational-travel-opt.webp',
     alt: 'Students participating in an educational journey in China',
   },
 ]
@@ -247,11 +247,11 @@ const cityDestinations: CityDestination[] = [
 ]
 
 const languageLocations = [
-  { name: 'Shenzhen', image: 'language-location-shenzhen.jpg' },
+  { name: 'Shenzhen', image: 'language-location-shenzhen.webp' },
   { name: 'Haikou · Hainan', image: 'language-location-hainan.webp' },
   { name: 'Wuhan', image: 'language-location-wuhan.webp' },
-  { name: 'Dalian', image: 'language-location-dalian.jpg' },
-  { name: 'Hohhot · Inner Mongolia', image: 'language-location-hohhot.jpg' },
+  { name: 'Dalian', image: 'language-location-dalian.webp' },
+  { name: 'Hohhot · Inner Mongolia', image: 'language-location-hohhot.webp' },
 ]
 
 const languageFacilities = [
@@ -342,19 +342,19 @@ const immersionLearningDimensions = [
   {
     title: 'Learn on Campus',
     description: 'Join real classes, Chinese language lessons, academic workshops and hands-on projects inside established Maple Leaf campuses.',
-    image: '/images/23fa876da8f8c75ca64dc01ecbe75658.jpg',
+    image: '/images/23fa876da8f8c75ca64dc01ecbe75658.webp',
     alt: 'Students taking part in a classroom language activity',
   },
   {
     title: 'Connect Through School Life',
     description: 'Build international friendships through student buddy activities, sports, cultural experiences and collaborative learning.',
-    image: '/images/71a20401bd60f2aa42c5ab07ff17dd1d.jpg',
+    image: '/images/71a20401bd60f2aa42c5ab07ff17dd1d.webp',
     alt: 'International and Maple Leaf students together on campus',
   },
   {
     title: 'Discover China',
     description: 'Explore Chinese cities, universities, cultural landmarks and leading technology companies beyond the classroom.',
-    image: '/images/2f5f24a9fddf8b12eb86252f6e5adf8c.jpg',
+    image: '/images/2f5f24a9fddf8b12eb86252f6e5adf8c.webp',
     alt: 'Students exploring a coastal environment in China',
   },
 ]
@@ -367,12 +367,12 @@ const culturalHighlights = [
 ]
 
 const culturalDestinations = [
-  { name: 'Beijing', image: '/images/travel-destinations/beijing.jpg', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
+  { name: 'Beijing', image: '/images/travel-destinations/beijing.webp', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
   { name: 'Xi’an', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
-  { name: 'Shanghai', image: '/images/travel-destinations/shanghai.jpg', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
-  { name: 'Chengdu & Chongqing', images: ['/images/travel-destinations/chengdu.jpg', '/images/travel-destinations/chongqing.jpg'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
-  { name: 'Guangzhou', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.jpg', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
-  { name: 'Inner Mongolia', image: '/images/travel-destinations/inner-mongolia.jpg', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
+  { name: 'Shanghai', image: '/images/travel-destinations/shanghai.webp', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
+  { name: 'Chengdu & Chongqing', images: ['/images/travel-destinations/chengdu.webp', '/images/travel-destinations/chongqing.webp'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
+  { name: 'Guangzhou', image: '/images/travel-destinations/ba04e408729861fc4d8bfa607d0f5deb.webp', imagePosition: 'center 42%', levels: 'Maritime History · Cantonese Culture · Cuisine', focus: 'Southern China', description: 'Learn how trade, migration, language and food have shaped one of China’s most vibrant regional cultures.' },
+  { name: 'Inner Mongolia', image: '/images/travel-destinations/inner-mongolia.webp', imagePosition: 'center 62%', levels: 'Landscape · Music · Nomadic Heritage', focus: 'Culture & Nature', description: 'Discover grassland landscapes and the music, customs and hospitality of northern China’s diverse communities.' },
 ]
 
 const culturalSupportItems = [
@@ -594,16 +594,16 @@ function Hero() {
     <section className="hero-section">
       <video
         className="hero-video"
-        poster={asset('hero-exact.jpg')}
+        poster={asset('hero-exact.webp')}
         autoPlay
         loop
         muted
         playsInline
         aria-label="Hero video area"
       />
-      <img className="hero-fallback" src={asset('hero-exact.jpg')} alt="" />
+      <img className="hero-fallback" src={asset('hero-exact.webp')} alt="" />
       <div className="hero-overlay" />
-      <img className="hero-badge" src={asset('badge-30-years.png')} alt="30 Years of Experience" />
+      <img className="hero-badge" src={asset('badge-30-years.webp')} alt="30 Years of Experience" />
       <div className="hero-content">
         <p className="hero-kicker">Maple Leaf Edu-Travel</p>
         <h1>
@@ -873,7 +873,7 @@ function Testimonials() {
 function Cta() {
   return (
     <section className="cta-section" id="cta">
-      <img src={asset('cta-exact.jpg')} alt="" />
+      <img src={asset('cta-exact.webp')} alt="" />
       <div className="cta-tint" />
       <div className="cta-content">
         <h2>Ready to Plan Your Next Educational Journey?</h2>
@@ -1100,7 +1100,7 @@ function ChineseLanguageProgramsPage() {
           <p>Through group classes, cultural activities, and guided trips.</p>
         </div>
         <div className="language-hero-image">
-          <img src={asset('program-language-exact.jpg')} alt="Students learning Chinese during a Maple Leaf program" />
+          <img src={asset('program-language-exact.webp')} alt="Students learning Chinese during a Maple Leaf program" />
         </div>
       </section>
 
@@ -1387,7 +1387,7 @@ function SchoolImmersionProgramsPage() {
           <h2>More Than a School Visit</h2>
           <img
             className="immersion-intro-image"
-            src="/images/school-immersion-students.jpg"
+            src="/images/school-immersion-students.webp"
             loading="lazy"
             decoding="async"
             alt="Two students taking part in a Maple Leaf school immersion program"
@@ -1600,7 +1600,7 @@ function TravelToChinaProgramPage() {
     <>
       <Nav />
       <section className="immersion-hero cultural-hero">
-        <img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.JPG" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
+        <img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.webp" alt="Student wearing traditional Chinese ethnic clothing in a garden" />
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
           <Label>Travel to China Program</Label>
@@ -1610,7 +1610,7 @@ function TravelToChinaProgramPage() {
       </section>
 
       <section className="immersion-intro" id="overview">
-        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.jpg" alt="Students exploring Chinese culture in traditional clothing" /></div>
+        <div><h2>Program Structure</h2><img className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.webp" alt="Students exploring Chinese culture in traditional clothing" /></div>
         <div className="cultural-structure-grid">
           <article><span>01</span><h3><strong>20–50</strong> Students per Group</h3><p>Suitable for school groups of different sizes.</p></article>
           <article><span>02</span><h3><strong>1:8–1:10</strong> Student–Staff Ratio</h3><p>Close supervision and dedicated support throughout the program.</p></article>

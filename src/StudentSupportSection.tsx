@@ -46,7 +46,7 @@ const photos: readonly CampusPhoto[] = [
     alt: 'Maple Leaf boarding room with a loft bed, study desk and wardrobe',
   },
   {
-    src: '/images/student-support/cafeteria-students.jpg',
+    src: '/images/student-support/cafeteria-students.webp',
     thumbnail: '/images/student-support/thumbnails/cafeteria-students.webp',
     width: 1920,
     height: 1280,
