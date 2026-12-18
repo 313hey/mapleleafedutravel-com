@@ -455,16 +455,19 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
   )
 }
 
-function Nav({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
-  const getDropdownHref = (dropdownItem: string) => {
-    if (dropdownItem === 'Accommodation') return '/services/accommodation/'
-    if (dropdownItem === 'School Immersion Program' || dropdownItem === 'School Immersion Programs') return '/programs/school-immersion'
-    if (dropdownItem === 'Travel to China Program') return '/programs/travel-to-china'
-    if (dropdownItem === 'Chinese Language Programs') return '/programs/chinese-language'
-    if (schoolImmersion && dropdownItem === 'FAQs') return '#school-immersion-faq'
-    if (schoolImmersion && ['Accommodation', 'Meals', 'Safety & Student Support'].includes(dropdownItem)) return '#student-support'
-    return '/#programs'
-  }
+const dropdownHrefs: Record<string, string> = {
+  'School Immersion Program': '/programs/school-immersion',
+  'Travel to China Program': '/programs/travel-to-china',
+  'Chinese Language Programs': '/programs/chinese-language',
+  Accommodation: '/services/accommodation',
+  Meals: '/programs/school-immersion#student-support',
+  'Safety & Student Support': '/programs/school-immersion#student-support',
+  'Maple Leaf Educational Systems': 'https://www.mapleleafworldschool.com/',
+  'Maple Leaf Edu-Travel': '/#trust',
+  FAQs: '/programs/school-immersion#school-immersion-faq',
+}
+
+function Nav() {
 
   return (
     <header className="nav-section">
@@ -489,18 +492,21 @@ function Nav({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
                     </span>
                   </button>
                   <div className="nav-dropdown">
-                    {(item.label === 'SERVICES'
-                      ? item.items.filter((dropdownItem) => !['Teaching Team', 'Course Materials'].includes(dropdownItem))
-                      : item.label === 'PROGRAMS'
-                        ? item.items.filter((dropdownItem) => ['School Immersion Program', 'Travel to China Program', 'Chinese Language Programs'].includes(dropdownItem))
-                      : item.label === 'ABOUT'
-                        ? item.items.filter((dropdownItem) => dropdownItem !== 'Maple Leaf K–12 Chinese')
-                        : item.items
-                    ).map((dropdownItem) => (
-                      <a href={getDropdownHref(dropdownItem)} key={dropdownItem}>
-                        {dropdownItem}
-                      </a>
-                    ))}
+                    {item.items
+                      .filter((dropdownItem) => dropdownItem in dropdownHrefs)
+                      .map((dropdownItem) => {
+                        const href = dropdownHrefs[dropdownItem]
+                        const external = href.startsWith('http')
+                        return (
+                          <a
+                            href={href}
+                            key={dropdownItem}
+                            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          >
+                            {dropdownItem}
+                          </a>
+                        )
+                      })}
                   </div>
                 </>
               )}
@@ -617,10 +623,6 @@ function Programs() {
           <Label>LEARN • EXPLORE • CONNECT</Label>
           <h2>Our Signature Programs</h2>
         </div>
-        <a className="view-link" href="#">
-          View All Programs
-          <img src={asset('arrow-exact.svg')} alt="" />
-        </a>
       </div>
       <div className="program-grid">
         {programs.map((program) => (
@@ -754,7 +756,7 @@ function JourneyMap() {
           <h2>Our Past Journeys</h2>
           <p>With 30 years of operations, we have maintained a visual journal of our cultural bridges built.</p>
         </div>
-        <a className="map-pill" href="#">
+        <a className="map-pill" href="/past-programs">
           View Past Programs
         </a>
       </div>
@@ -819,7 +821,7 @@ function Cta() {
   )
 }
 
-function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
+function Footer() {
   return (
     <footer className="footer-section" id="footer">
       <img className="footer-logo" src={asset('logo-footer.png')} alt="" />
@@ -835,11 +837,11 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
         </div>
         <div className="footer-col">
           <h3>Quick Navigation</h3>
-          <a href={schoolImmersion ? '/#trust' : '#trust'}>About Us</a>
-          <a href={schoolImmersion ? '/programs/school-immersion/' : '#programs'}>School Immersion Program</a>
-          <a href={schoolImmersion ? '/programs/travel-to-china/' : '#programs'}>Cultural Discovery Program</a>
-          <a href={schoolImmersion ? '/programs/chinese-language/' : '#programs'}>Chinese Language Program</a>
-          <a href={schoolImmersion ? '/#programs' : '#programs'}>Custom Tours</a>
+          <a href="/#trust">About Us</a>
+          <a href="/programs/school-immersion">School Immersion Program</a>
+          <a href="/programs/travel-to-china">Cultural Discovery Program</a>
+          <a href="/programs/chinese-language">Chinese Language Program</a>
+          <a href="/#programs">Custom Tours</a>
           <a href="/past-programs">Past Programs</a>
         </div>
         <div className="footer-col social-col">
@@ -896,17 +898,10 @@ function Footer({ schoolImmersion = false }: { schoolImmersion?: boolean }) {
       </div>
       <div className="footer-bottom">
         <p>© 2026 Maple Leaf Edu-Travel. All rights reserved.</p>
-        {schoolImmersion ? (
-          <div aria-label="Legal information">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-          </div>
-        ) : (
-          <div>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-          </div>
-        )}
+        <div aria-label="Legal information">
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+        </div>
       </div>
     </footer>
   )
@@ -1281,7 +1276,7 @@ function SchoolImmersionProgramsPage() {
 
   return (
     <>
-      <Nav schoolImmersion />
+      <Nav />
       <section className="immersion-hero">
         <img
           className="immersion-hero-image"
@@ -1500,7 +1495,7 @@ function SchoolImmersionProgramsPage() {
         <p>Tell us your preferred dates, group size, student ages and learning goals. Our team will recommend a suitable campus and program format.</p>
         <a className="button-primary" href="#footer">Contact Us</a>
       </section>
-      <Footer schoolImmersion />
+      <Footer />
       <FloatingContactBar />
     </>
   )
@@ -1606,15 +1601,14 @@ function App() {
     currentPath === '/programs/travel-to-china' || currentPath === '/programs/chinese-cultural-discovery'
 
   useEffect(() => {
-    if (currentPath !== '/') return
-    const target = window.location.hash.slice(1)
-    if (target !== 'programs' && target !== 'trust') return
+    const target = decodeURIComponent(window.location.hash.slice(1))
+    if (!target) return
     const reveal = () => document.getElementById(target)?.scrollIntoView({ behavior: 'instant' })
     reveal()
     if (document.readyState === 'complete') return
     window.addEventListener('load', reveal, { once: true })
     return () => window.removeEventListener('load', reveal)
-  }, [currentPath])
+  }, [])
 
   return (
     <main className={isSchoolImmersionPage ? 'site-page school-immersion-page' : 'site-page'}>
@@ -1623,7 +1617,7 @@ function App() {
         <>
           <Nav />
           <PastProgramsPage />
-          <Footer schoolImmersion />
+          <Footer />
         </>
       ) : isAccommodationPage ? (
         <>
