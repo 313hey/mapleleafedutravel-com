@@ -8,7 +8,7 @@ import CampusNetwork from './CampusNetwork'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
-import { CityMarquee, MapleLeaves } from './Flourish'
+import { MapleLeaves } from './Flourish'
 import './theme.css'
 import './effects.css'
 
@@ -1722,7 +1722,6 @@ function App() {
           <Nav />
           <Hero />
           <StatsSection />
-          <CityMarquee />
           <ProgramMoments />
           <Programs />
           <ProgramVideo />
