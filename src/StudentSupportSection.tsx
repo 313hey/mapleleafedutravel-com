@@ -38,7 +38,7 @@ const services = [
 
 const photos: readonly CampusPhoto[] = [
   {
-    src: '/images/student-support/boarding-room-secondary.png',
+    src: '/images/student-support/boarding-room-secondary.webp',
     thumbnail: '/images/student-support/thumbnails/boarding-room-secondary.webp',
     width: 1448,
     height: 1086,
@@ -54,7 +54,7 @@ const photos: readonly CampusPhoto[] = [
     alt: 'Students eating lunch together in a Maple Leaf campus cafeteria',
   },
   {
-    src: '/images/student-support/laundry-facility.png',
+    src: '/images/student-support/laundry-facility.webp',
     thumbnail: '/images/student-support/thumbnails/laundry-facility.webp',
     width: 1448,
     height: 1086,

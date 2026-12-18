@@ -772,12 +772,12 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .program-card {
   width: 100%;
-  height: 517px;
+  min-height: 517px;
   background: #fff;
   border: 1px solid var(--line);
   display: flex;
@@ -843,8 +843,6 @@ button {
 }
 
 .program-card p {
-  height: 70px;
-  overflow: hidden;
   margin: 0;
   color: #666;
   font-size: 14px;
@@ -1251,18 +1249,13 @@ button {
 }
 
 .testimonial-section {
-  height: 869px;
+  height: auto;
   padding: 140px var(--content-inset);
   background: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 40px;
-}
-
-.quote-icon {
-  width: 48px;
-  height: 48px;
 }
 
 .testimonial-header {
@@ -1311,7 +1304,7 @@ button {
 
 .testimonial-quote {
   display: block;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
   color: var(--gold-2);
   font-family: "Instrument Serif", serif;
   font-size: 64px;
@@ -3102,9 +3095,15 @@ button {
     margin-bottom: 32px;
   }
 
-  .journey-section {
+  .journey-section,
+  .testimonial-section {
     padding-top: 72px;
     padding-bottom: 72px;
+  }
+
+  .testimonial-card {
+    min-height: 0;
+    gap: 8px;
   }
 
   .language-hero {
@@ -3268,6 +3267,24 @@ button {
     white-space: nowrap;
   }
 
+  .floating-contact {
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 0s;
+  }
+
+  .floating-contact.is-tucked {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 0s linear 220ms;
+  }
+
   .wechat-popover {
     right: 0;
     top: auto;
@@ -3378,6 +3395,7 @@ button {
   width: min(760px, 64vw);
 }
 
+.immersion-hero .section-label { justify-content: flex-start; }
 .immersion-hero .section-label p { color: #f2d79b; }
 .immersion-hero .section-label span { background: #f2d79b; }
 
@@ -3926,6 +3944,8 @@ button {
   .cultural-structure-grid article:last-child { border-bottom: 1px solid rgba(25,66,46,.2); }
   .immersion-hero { min-height: 640px; padding: 86px 24px 52px; }
   .immersion-hero-shade { background: linear-gradient(0deg, rgba(14,38,26,.94) 0%, rgba(14,38,26,.56) 70%, rgba(14,38,26,.18) 100%); }
+  .cultural-hero .immersion-hero-image { object-position: 58% center; }
+  .cultural-hero .immersion-hero-shade { background: linear-gradient(0deg, rgba(14,38,26,.92) 0%, rgba(14,38,26,.72) 34%, rgba(14,38,26,.18) 58%, rgba(14,38,26,0) 72%); }
   .immersion-hero-copy { width: 100%; }
   .immersion-hero h1 { font-size: clamp(50px, 14vw, 68px); }
   .immersion-facts { gap: 18px; flex-wrap: wrap; }
