@@ -244,29 +244,6 @@ function startSpotlights(root: HTMLElement, cleanups: Array<() => void>) {
   }))
 }
 
-/* The city ticker speeds up while the page is being scrolled */
-function startMarquee(root: HTMLElement, cleanups: Array<() => void>) {
-  const marquee = root.querySelector<HTMLElement>('.fx-marquee')
-  if (!marquee) return
-  const tracks = [...marquee.querySelectorAll<HTMLElement>('.fx-marquee-track')]
-  let lastY = window.scrollY
-  let boost = 0
-  let frame = 0
-  const tick = () => {
-    const y = window.scrollY
-    boost = boost * 0.9 + Math.min(4, Math.abs(y - lastY) / 12) * 0.1
-    lastY = y
-    for (const track of tracks) track.getAnimations().forEach((a) => { a.playbackRate = 1 + boost })
-    frame = requestAnimationFrame(tick)
-  }
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !frame) { lastY = window.scrollY; frame = requestAnimationFrame(tick) }
-    if (!entry.isIntersecting && frame) { cancelAnimationFrame(frame); frame = 0 }
-  })
-  observer.observe(marquee)
-  cleanups.push(() => { observer.disconnect(); if (frame) cancelAnimationFrame(frame) })
-}
-
 export function startEffects(root: HTMLElement) {
   const cleanups: Array<() => void> = []
   document.documentElement.classList.add('fx-ready')
@@ -276,7 +253,6 @@ export function startEffects(root: HTMLElement) {
   startTextFill(root, cleanups)
   startButtons(root, cleanups)
   startSpotlights(root, cleanups)
-  startMarquee(root, cleanups)
   return () => {
     document.documentElement.classList.remove('fx-ready')
     cleanups.forEach((fn) => fn())

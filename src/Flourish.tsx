@@ -29,32 +29,3 @@ export function MapleLeaves({ count = 18 }: { count?: number }) {
     </div>
   )
 }
-
-const marqueeCities = ['Beijing', 'Shanghai', 'Xi’an', 'Shenzhen', 'Chengdu', 'Chongqing', 'Guangzhou', 'Hainan', 'Wuhan', 'Dalian', 'Inner Mongolia', 'Tianjin']
-
-function MarqueeRow({ items, reverse }: { items: string[]; reverse?: boolean }) {
-  const run = (key: string) => (
-    <div className="fx-marquee-run" key={key}>
-      {items.map((city) => (
-        <span className="fx-marquee-item" key={city}>
-          {city}
-          <svg viewBox="0 0 100 100" className="fx-marquee-leaf"><path d={leafPath} /></svg>
-        </span>
-      ))}
-    </div>
-  )
-  return (
-    <div className={reverse ? 'fx-marquee-row is-reverse' : 'fx-marquee-row'}>
-      <div className="fx-marquee-track">{run('a')}{run('b')}</div>
-    </div>
-  )
-}
-
-export function CityMarquee() {
-  return (
-    <section className="fx-marquee" aria-hidden="true">
-      <MarqueeRow items={marqueeCities} />
-      <MarqueeRow items={[...marqueeCities].reverse()} reverse />
-    </section>
-  )
-}
