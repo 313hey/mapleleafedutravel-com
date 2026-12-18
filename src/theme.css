@@ -935,3 +935,84 @@ body,
     padding: 24px;
   }
 }
+
+/* ---------- Subpage polish ---------- */
+
+/* Eyebrow labels sit flush with their headings unless the block is centred */
+.section-label { justify-content: flex-start; }
+.immersion-cta .section-label,
+.accommodation-planning .section-label,
+.cta-content .section-label,
+.language-highlights-header .section-label { justify-content: center; }
+
+/* Travel to China: neutral, stronger shade so the headline reads over the photo */
+.cultural-hero .immersion-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .42) 30%, rgba(0, 0, 0, .12) 52%, rgba(0, 0, 0, 0) 66%),
+    linear-gradient(0deg, rgba(0, 0, 0, .25) 0%, transparent 40%);
+}
+@media (min-width: 1025px) {
+  .cultural-hero h1 { font-size: clamp(48px, 3.9vw, 58px); }
+}
+.cultural-hero h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+
+/* Travel to China: support section no longer leaves a tall empty gap */
+.cultural-included { align-items: center; }
+.cultural-included .immersion-support-main-image { aspect-ratio: auto; align-self: center; }
+.cultural-included .immersion-support-main-image img { height: auto; max-height: 520px; }
+
+/* Labels on dark sections need a lighter red */
+.student-support .section-label,
+.student-support .section-label p { color: #ff7a7a; }
+
+/* School Immersion: overview copy aligns with the photo, step titles align left */
+.school-immersion-intro .immersion-intro-copy { align-self: end; }
+.immersion-program-steps h3 { display: block; text-align: left; text-wrap: pretty; }
+.immersion-program-steps h3 > span { margin-right: 6px; }
+.immersion-program-note { max-width: none; }
+
+/* Chinese Language: highlights become cards */
+.language-highlights { background: var(--cream); }
+.language-highlights-grid { gap: 20px; }
+.language-highlight-item {
+  padding: 34px 32px 36px;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+.language-highlight-accent { margin: 0 0 22px; width: 28px; height: 3px; border-radius: 2px; background: var(--red); }
+.language-highlight-item h3 { font-size: clamp(24px, 2.1vw, 30px); }
+.language-highlight-item p { color: var(--muted); }
+.site-page .language-section-header .section-label,
+.site-page .language-section-header .section-label p { color: var(--red); }
+
+/* Accommodation: sticky campus switcher (desktop) and alternating bands */
+@media (min-width: 821px) {
+.accommodation-intro {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 20;
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.accommodation-campus { scroll-margin-top: calc(var(--nav-height) + 90px); }
+}
+.accommodation-campus { border-top: 0; }
+.accommodation-campus:nth-of-type(even) { background: var(--cream); }
+.accommodation-campus-summary { color: var(--muted); }
+
+/* Footer: logos line up with the content column */
+@media (min-width: 1025px) {
+  .footer-logo {
+    left: var(--content-inset);
+    top: 64px;
+    width: 190px;
+    height: auto;
+    object-fit: contain;
+  }
+  .footer-main { top: 230px; }
+  .footer-bottom { top: 473px; border-top-color: var(--line); }
+  .footer-section { height: 588px; }
+}
