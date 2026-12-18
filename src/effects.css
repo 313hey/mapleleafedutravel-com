@@ -1,0 +1,188 @@
+/* Visual effects layer. Loaded after theme.css.
+   JS-driven parts only run when .fx-ready is set (motion allowed). */
+
+/* ---------- Scroll progress bar ---------- */
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3000;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #a3171f, #e0453f 60%, #ff8a65);
+  box-shadow: 0 0 12px rgba(224, 69, 63, 0.55);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- Nav: deeper glass once scrolled ---------- */
+.nav-section::before {
+  transition: background-color 400ms ease, box-shadow 400ms ease;
+}
+.nav-section.fx-scrolled::before {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Hero headline: blur-in reveal ---------- */
+@keyframes fx-headline {
+  0% { opacity: 0; filter: blur(16px); letter-spacing: 0.06em; transform: translate3d(0, 28px, 0) scale(0.97); }
+  60% { filter: blur(0); }
+  100% { opacity: 1; filter: blur(0); letter-spacing: var(--display-tracking); transform: none; }
+}
+.hero-content h1,
+.immersion-hero-copy h1,
+.language-hero-copy h1 {
+  animation: fx-headline 1300ms var(--motion-ease) 120ms both;
+}
+
+/* Travel page headline: the two phrases arrive one after the other */
+.immersion-hero-copy h1 > span {
+  display: inline-block;
+  animation: fx-headline 1300ms var(--motion-ease) both;
+}
+.immersion-hero-copy h1 > span:nth-child(2) { animation-delay: 320ms; }
+
+/* ---------- Hero: content drifts away and media pushes in on scroll ---------- */
+.fx-ready .fx-hero .hero-content,
+.fx-ready .fx-hero .immersion-hero-copy,
+.fx-ready .fx-hero .language-hero-copy {
+  translate: 0 calc(var(--fx-hero, 0) * -90px);
+  opacity: calc(1 - var(--fx-hero, 0) * 1.4);
+  will-change: translate, opacity;
+}
+.fx-ready .fx-hero .hero-video,
+.fx-ready .fx-hero .hero-fallback {
+  scale: calc(1 + var(--fx-hero, 0) * 0.12);
+}
+.fx-ready .fx-hero .hero-video {
+  filter: brightness(calc(1 - var(--fx-hero, 0) * 0.45));
+}
+
+/* 30-years badge floats gently */
+@keyframes fx-float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -8px; rotate: -3deg; }
+}
+.fx-ready .hero-badge {
+  animation: fx-float 6s ease-in-out 1.2s infinite;
+}
+
+/* ---------- Buttons: light sweep ---------- */
+.button-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.button-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -75%;
+  z-index: -1;
+  width: 50%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover::after {
+    animation: fx-sweep 800ms var(--motion-ease);
+  }
+}
+@keyframes fx-sweep {
+  from { left: -75%; }
+  to { left: 130%; }
+}
+/* One sweep on the hero call to action after it lands */
+.fx-ready .hero-content .button-primary::after,
+.fx-ready .immersion-hero-copy .button-primary::after,
+.fx-ready .language-hero-copy .button-primary::after {
+  animation: fx-sweep 1100ms var(--motion-ease) 1500ms;
+}
+
+/* ---------- Stats band: drifting light + counting numbers ---------- */
+.stats-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 30% 40%, rgba(255, 120, 100, 0.35), transparent),
+    radial-gradient(closest-side at 75% 65%, rgba(60, 0, 10, 0.45), transparent);
+  pointer-events: none;
+}
+.fx-ready .stats-section::before {
+  animation: fx-drift 16s ease-in-out infinite alternate;
+}
+@keyframes fx-drift {
+  from { transform: translate3d(-8%, -4%, 0) rotate(0deg); }
+  to { transform: translate3d(8%, 5%, 0) rotate(8deg); }
+}
+.stats-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.stats-row strong.is-counted {
+  animation: fx-pop 500ms var(--motion-ease);
+}
+@keyframes fx-pop {
+  40% { transform: scale(1.06); text-shadow: 0 0 28px rgba(255, 255, 255, 0.55); }
+  100% { transform: scale(1); text-shadow: none; }
+}
+
+/* ---------- Cards: 3D tilt with a cursor spotlight ---------- */
+.fx-tilt {
+  transform-style: preserve-3d;
+}
+.motion-ready .fx-tilt.fx-tilting,
+.fx-tilt.fx-tilting {
+  transform: perspective(1000px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translate3d(0, -6px, 0);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.14);
+  background-image: radial-gradient(420px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(163, 23, 31, 0.08), transparent 60%);
+  transition: transform 120ms linear, box-shadow 300ms ease, opacity 300ms ease;
+  transition-delay: 0ms;
+}
+
+/* ---------- Program photos settle into place as cards reveal ---------- */
+.motion-ready .program-card.motion-reveal .program-image img {
+  transition: scale 1600ms var(--motion-ease) var(--motion-delay, 0ms), transform 700ms var(--motion-ease);
+}
+.motion-ready .program-card.motion-reveal:not(.is-visible) .program-image img {
+  scale: 1.18;
+}
+
+/* ---------- Revealed section headings rise further with a soft blur ---------- */
+.motion-ready :is(.programs-header, .city-header, .trust-header, .journey-header, .testimonial-header,
+  .language-section-header, .immersion-section-heading, .campus-network-heading, .campus-life-heading,
+  .student-support-heading, .accommodation-campus-heading).motion-reveal {
+  transition: opacity 900ms var(--motion-ease), transform 900ms var(--motion-ease), filter 900ms var(--motion-ease);
+}
+.motion-ready :is(.programs-header, .city-header, .trust-header, .journey-header, .testimonial-header,
+  .language-section-header, .immersion-section-heading, .campus-network-heading, .campus-life-heading,
+  .student-support-heading, .accommodation-campus-heading).motion-reveal:not(.is-visible) {
+  transform: translate3d(0, 40px, 0);
+  filter: blur(8px);
+}
+
+/* ---------- Closing CTA: slow push-in on the backdrop ---------- */
+.fx-ready .cta-section > img {
+  animation: fx-kenburns 22s ease-in-out infinite alternate;
+}
+@keyframes fx-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-progress { display: none; }
+  .hero-content h1, .immersion-hero-copy h1, .language-hero-copy h1,
+  .immersion-hero-copy h1 > span,
+  .hero-badge, .stats-section::before, .stats-row strong.is-counted,
+  .button-primary::after, .button-primary:hover::after, .cta-section > img { animation: none !important; }
+  .fx-tilt.fx-tilting { transform: none; }
+}

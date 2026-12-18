@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import './MotionSystem.css'
+import { startEffects } from './effects'
 
 const revealSelectors = [
   '.moments-copy', '.moments-collage', '.programs-header', '.program-video-copy', '.city-header',
@@ -46,6 +47,7 @@ export default function MotionSystem() {
       }
     }
     root.classList.add('motion-ready')
+    const stopEffects = startEffects(root)
 
     const heroImage = root.querySelector<HTMLElement>('.immersion-hero-image')
     const desktopMotion = window.matchMedia('(min-width: 900px) and (pointer: fine)')
@@ -64,6 +66,7 @@ export default function MotionSystem() {
     if (heroImage && desktopMotion.matches) window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
+      stopEffects()
       observer.disconnect()
       window.removeEventListener('scroll', onScroll)
       if (frame) window.cancelAnimationFrame(frame)

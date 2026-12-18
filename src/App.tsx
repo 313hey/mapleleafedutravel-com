@@ -9,6 +9,7 @@ import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
 import './theme.css'
+import './effects.css'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
