@@ -941,7 +941,7 @@ function Footer() {
               <img src={asset('social-instagram.svg')} alt="" />
             </a>
             <a
-              href="https://api.whatsapp.com/qr/NNQ2EXDY7SMXN1?autoload=1&app_absent=0"
+              href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Edu-Travel%20programs"
               aria-label="WhatsApp"
               target="_blank"
               rel="noreferrer"
