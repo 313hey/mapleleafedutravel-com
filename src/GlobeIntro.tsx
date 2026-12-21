@@ -1,0 +1,99 @@
+import { useEffect, useRef, useState } from 'react'
+import './GlobeIntro.css'
+
+/* Opening sequence for the home page. The WebGL scene (three.js) is loaded on
+   demand so it never weighs on the rest of the site. Plays once per browser
+   session, can be skipped, and is never shown with reduced motion. */
+
+const STORAGE_KEY = 'ml-globe-intro-seen'
+const LOAD_BUDGET = 2500
+
+function webglAvailable() {
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+function shouldPlay() {
+  if (typeof window === 'undefined') return false
+  if (window.location.pathname !== '/' || window.location.hash) return false
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  try {
+    if (window.sessionStorage.getItem(STORAGE_KEY)) return false
+  } catch {
+    return false
+  }
+  return webglAvailable()
+}
+
+export default function GlobeIntro() {
+  const [visible, setVisible] = useState(shouldPlay)
+  const [running, setRunning] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const finishRef = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    if (!visible) return
+    const html = document.documentElement
+    html.classList.add('globe-intro-playing')
+    try { window.sessionStorage.setItem(STORAGE_KEY, '1') } catch { /* private mode */ }
+
+    let disposed = false
+    let dispose: (() => void) | null = null
+    let finished = false
+    const finish = () => {
+      if (finished) return
+      finished = true
+      setLeaving(true)
+      html.classList.remove('globe-intro-playing')
+      window.setTimeout(() => { dispose?.(); setVisible(false) }, 800)
+    }
+    finishRef.current = finish
+
+    // If the scene cannot load quickly, get out of the way
+    const budget = window.setTimeout(() => { if (!dispose) finish() }, LOAD_BUDGET)
+
+    import('./globeScene')
+      .then(({ startGlobeScene }) => {
+        if (disposed || finished || !canvasRef.current) return
+        window.clearTimeout(budget)
+        dispose = startGlobeScene(canvasRef.current, finish)
+        setRunning(true)
+      })
+      .catch(() => finish())
+
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') finish() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      disposed = true
+      window.clearTimeout(budget)
+      window.removeEventListener('keydown', onKey)
+      html.classList.remove('globe-intro-playing')
+      dispose?.()
+    }
+  }, [visible])
+
+  if (!visible) return null
+
+  return (
+    <div
+      className={'globe-intro' + (running ? ' is-running' : '') + (leaving ? ' is-leaving' : '')}
+      role="presentation"
+      onClick={() => finishRef.current()}
+    >
+      <canvas ref={canvasRef} className="globe-intro-canvas" aria-hidden="true" />
+      <div className="globe-intro-copy">
+        <p className="globe-intro-kicker">Maple Leaf Edu-Travel</p>
+        <p className="globe-intro-line">From every corner of the world,</p>
+        <p className="globe-intro-line globe-intro-dest">to China.</p>
+      </div>
+      <button type="button" className="globe-intro-skip" onClick={() => finishRef.current()}>
+        Skip
+      </button>
+    </div>
+  )
+}
