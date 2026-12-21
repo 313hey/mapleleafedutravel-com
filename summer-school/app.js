@@ -1,0 +1,160 @@
+/* MLGSA 2027 · Maple Leaf Global Summer Academy · Shanghai
+   Content lives in the DATA section; everything below it is rendering and effects. */
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER=matchMedia('(hover:hover)').matches;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ================= DATA ================= */
+const WEEKS=[
+ {name:'Intercultural Communication & Self-Expression',ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',arrive:'Sun 18 July',classes:'Mon 19 – Fri 23 July',weekend:'Sat 24 – Sun 25 July',
+  hi:['Plant-dye tie-dye and straw pan pipes','AI self-introduction video','Perform a story from your culture']},
+ {name:'Science & Innovation',ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',arrive:'Sun 25 July',classes:'Mon 26 – Fri 30 July',weekend:'Sat 31 July – Sun 1 August',
+  hi:['Paper bridge challenge','AI sketches to cardboard prototypes','Everyday inventions']},
+ {name:'Sustainability & Global Citizenship',ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',arrive:'Sun 1 August',classes:'Mon 2 – Fri 6 August',weekend:'Sat 7 – Sun 8 August',
+  hi:['Green campus model','Campus waste data with AI','Pitch a solution for one SDG']}
+];
+const COURSES=[
+ ['STEAM',['The science of craft: dye fabric with plant colours and tune straw pan pipes','Paper bridge challenge: build with paper and tape, load-test with books, improve','Green campus model with solar panels, rainwater collection and cycle lanes']],
+ ['AI',['Make a one-minute self-introduction video or hometown poster with AI tools','Sketch products with AI, then build one as a cardboard model','Log a week of campus waste and turn it into charts with AI']],
+ ['Personal & Global Leadership',['Intercultural exchange: learn a partner\u2019s hometown customs and introduce them to the class','Team roles: leader, recorder, designer and presenter, rotating every day','Plan and carry out a green action on campus within one week']],
+ ['Creative Thinking & Problem Solving',['Create and perform a short story about your hometown or culture','Everyday inventions: pick a small daily problem and build a fix','Choose one UN Sustainable Development Goal and pitch a solution as a poster or short play']]
+];
+const ARTS=[['Traditional games from around the world','World folk songs','Paper-cutting or masks'],['Fun sports challenges','Make your own instrument','Creative design drawing'],['Outdoor orienteering','Songs about the environment','Upcycled crafts']];
+const DAY=[['07:30','Wake up',''],['08:00','Breakfast','In the campus dining hall.'],['09:00 – 11:45','Language lessons','Three 45-minute lessons in the English or Chinese track, in small classes by level.',1],['11:45','Lunch & rest',''],['14:00 – 16:45','Shared courses','Three 45-minute lessons: STEAM, AI, Leadership, Creative Thinking, sports, music and art.',1],['16:45','Free time',''],['18:00','Dinner',''],['19:00 – 20:30','Evening activities','Games, cultural nights and daily reflection.',1],['20:30','Free time','Tidy up and call home.'],['21:30','Lights out','Residential staff on duty overnight.']];
+const STEPS=[['Explore','Read about the courses, campus and weekends.'],['Enquire','Choose a track and package, then send us your summary.'],['Confirm','We reply with fees and the registration form.'],['Arrive','Sunday airport pick-up, Monday opening ceremony.']];
+const HL=[['Boarding campus','Four-person rooms with bunk beds; separate residences for boys and girls.'],['Full facilities','Multimedia rooms, teaching kitchen, music and art rooms, sports hall and track.'],['Learn with locals','Classes and activities with Chinese students from Maple Leaf and other schools.'],['Care on site','School clinic and residential staff on duty overnight.']];
+const CAMPUS=[['campus-green.jpg','The campus','Red-brick buildings set in green lawns.'],['clock-tower.jpg','Clock tower','The landmark at the heart of campus.'],['lobby-group.jpg','Main lobby','Where every programme begins.'],['classroom.jpg','Classrooms','Bright rooms for small-group lessons.'],['multimedia-room.jpg','Multimedia room','Screens and flexible seating for STEAM.'],['twin-room.jpg','Boarding','Rooms in the student residence.'],['cafeteria.jpg','Dining hall','Three meals a day on weekdays.'],['athletics-field.jpg','Athletics field','Full track and football pitch.'],['basketball-hall.jpg','Sports hall','Indoor courts for any weather.'],['auditorium.jpg','Auditorium','Opening and closing ceremonies.'],['teaching-kitchen.jpg','Teaching kitchen','Cooking and food culture classes.'],['school-gate.jpg','School gate','Secure, staffed campus entrance.']];
+const LIFE=[['field-coaching.jpg','Team games','wide'],['keyboard.jpg','Music','tall'],['brush-guidance.jpg','Chinese painting',''],['cooking-smiles.jpg','Cooking class','tall'],['group-learning.jpg','Project work',''],['garden-group.jpg','Out in the city','wide'],['craft-group.jpg','Crafts',''],['staircase-wave.jpg','New friends','']];
+/* weekend n of a student's stay → two fixed day trips */
+const TRIPS=[
+ ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],'video:jinmao'],
+ ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at a Suzhou research institute','Pingjiang Road','Traditional boat ride'],'suzhou-garden.jpg'],
+ ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Meal voucher provided'],'disney-castle.jpg'],
+ ['University & City','Weekend 2 · Sunday',['University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],'sjtu-gate.jpg'],
+ ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],'bund-skyline.jpg'],
+ ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],'old-street.jpg']
+];
+const PKGS=[
+ {id:'1w1',len:1,weeks:[0],label:'1 week · Week 1',dates:'18 – 26 July',nights:'9 days, 8 nights'},
+ {id:'1w2',len:1,weeks:[1],label:'1 week · Week 2',dates:'25 July – 2 August',nights:'9 days, 8 nights'},
+ {id:'1w3',len:1,weeks:[2],label:'1 week · Week 3',dates:'1 – 9 August',nights:'9 days, 8 nights'},
+ {id:'2w12',len:2,weeks:[0,1],label:'2 weeks · Weeks 1 + 2',dates:'18 July – 2 August',nights:'16 days, 15 nights'},
+ {id:'2w23',len:2,weeks:[1,2],label:'2 weeks · Weeks 2 + 3',dates:'25 July – 9 August',nights:'16 days, 15 nights'},
+ {id:'3w',len:3,weeks:[0,1,2],label:'3 weeks · Weeks 1 + 2 + 3',dates:'18 July – 9 August',nights:'23 days, 22 nights'}
+];
+const tripsFor=p=>TRIPS.slice(0,p.len*2).map(t=>t[0]);
+
+/* ================= overview ================= */
+const bento=[['t1','Language','English or Chinese, every morning.','Small classes by level, with speaking, presentation and real-life practice.','teacher-talk.jpg','A teacher leading a classroom discussion'],['t2','STEAM & AI','Build it. Then make it smarter.','Hands-on science and engineering, with AI tools applied to real challenges.','multimedia-room.jpg','A multimedia classroom'],['t3','Leadership','Personal & Global Leadership.','Self-awareness, teamwork and global citizenship.','staircase-wave.jpg','Students waving on a campus staircase'],['t4','Creative Thinking','Problem solving, by design.','Brainstorm, prototype and pitch ideas as a team.','craft-group.jpg','Students working on a craft project'],['t5','Sports · Music · Art','Every week, every student.','Team sports, music and Chinese art to round out each day.','music-ensemble.jpg','Students playing in a music ensemble']];
+$('#bento').innerHTML=bento.map(b=>`<article class="tile ${b[0]} rv"><img src="img/${b[4]}" alt="${b[5]}" loading="lazy"><small>${b[1]}</small><h3>${b[2]}</h3><p>${b[3]}</p></article>`).join('');
+const tracks={en:{h:'English Track',img:'teacher-talk.jpg',alt:'English class with a teacher',items:[['English by level','Placement test on day one, then small classes for every level.'],['Speaking, presentation & writing','Debates, show-and-tell and academic writing.'],['English across the day','Used in project work, teamwork and campus life.']]},zh:{h:'Chinese Track',img:'brush-guidance.jpg',alt:'Teacher guiding a student in Chinese brush painting',items:[['Mandarin from zero','Pinyin, characters and everyday conversation, by level.'],['Language through culture','Calligraphy, food and festival traditions.'],['Use it in the city','Order food, ask directions and explore Shanghai.']]}};
+const showTrack=k=>{const t=tracks[k];$('#tpanel').innerHTML=`<div class="ph"><img src="img/${t.img}" alt="${t.alt}"></div><div class="fade"><h3>${t.h}</h3><ul>${t.items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('')}</ul></div>`;};
+$('#wk').innerHTML=WEEKS.map((w,i)=>`<article class="wc rv"><span class="n">${i+1}</span><small>Week ${i+1} · ${w.classes}</small><h3>${esc(w.name)}</h3><p>${w.line}</p><ul>${w.hi.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const st=STEPS.map((s,i)=>`<div class="st rv"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#steps').innerHTML=st;$('#steps2').innerHTML=st.replace(/ rv"/g,'"');
+{const a=['bund-skyline','music-ensemble','field-coaching','old-street','multimedia-room','brush-guidance','campus-green','cooking-smiles','suzhou-garden'],b=['clock-tower','staircase-wave','group-learning','teaching-kitchen','garden-group','craft-group','keyboard','teacher-talk','lobby-group'];
+ const row=l=>{const h=l.map(n=>`<img src="img/${n}.jpg" alt="" loading="lazy">`).join('');return h+h;};$('#mq1').innerHTML=row(a);$('#mq2').innerHTML=row(b);}
+{const w=$('#words'),hot=['AI.','China.','everywhere.'];w.innerHTML=w.textContent.split(' ').map(x=>`<span${hot.includes(x)?' data-hot':''}>${x}</span>`).join(' ');}
+const wspans=[...$('#words').children];
+
+/* ================= Shanghai page ================= */
+$('#shTitle').innerHTML=[...'Shanghai.'].map((ch,i)=>`<span aria-hidden="true" style="animation-delay:${(0.1+i*0.05).toFixed(2)}s">${ch}</span>`).join('');
+$('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
+$('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
+$('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
+$('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
+$('#trips').innerHTML=TRIPS.map(t=>`<article class="trip rv"><div class="top">${t[3]==='video:jinmao'?`<video src="img/jinmao.mp4" poster="img/jinmao-poster.jpg" muted loop playsinline ${RM?'':'autoplay'} preload="metadata" aria-label="Students at the Jin Mao Tower observation deck"></video>`:`<img src="img/${t[3]}" alt="${t[0]}" loading="lazy">`}<div><small>${t[1]}</small><h3>${t[0]}</h3></div></div><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
+let curWeek=0;
+const showWeek=i=>{curWeek=i;$('#cgrid').innerHTML=COURSES.map(c=>`<div class="cc fade"><small>Week ${i+1} · ${esc(WEEKS[i].name)}</small><h3>${esc(c[0])}</h3><p>${c[1][i]}</p></div>`).join('')+`<div class="cc wide fade">${['Sports','Music','Art'].map((n,k)=>`<div><small>${n}</small>${ARTS[i][k]}</div>`).join('')}</div>`;};
+const tourv=$('#tourv'),tourgo=$('#tourgo');
+tourgo.addEventListener('click',()=>{tourgo.hidden=true;tourv.play().catch(()=>{tourgo.hidden=false;});});
+tourv.addEventListener('ended',()=>{tourgo.hidden=false;});
+
+/* ================= dates page ================= */
+$('#wtab').innerHTML=`<div class="wrow wh"><span>Week</span><span>Arrive</span><span>Classes</span><span>Weekend trips</span></div>`+WEEKS.map((w,i)=>`<div class="wrow rv"><span><b>Week ${i+1}</b>${esc(w.name)}</span><span><i>Arrive</i>${w.arrive}</span><span><i>Classes</i>${w.classes}</span><span><i>Weekend trips</i>${w.weekend}</span></div>`).join('');
+const grp=[[1,'1 week','Start with any week.'],[2,'2 weeks','Weeks 1 + 2, or Weeks 2 + 3.'],[3,'3 weeks','The full summer.']];
+$('#pkgs').innerHTML=grp.map(g=>`<article class="pk rv"><small>${PKGS.find(p=>p.len===g[0]).nights}</small><h3>${g[1]}</h3><p>${g[2]}</p><ul>${PKGS.filter(p=>p.len===g[0]).map(p=>`<li><b>${p.label.split(' · ')[1]}</b><span>${p.dates}</span></li>`).join('')}</ul><div class="pt"><small>Weekend trips</small>${tripsFor(PKGS.find(p=>p.len===g[0])).join(' · ')}</div><button class="link" data-pkg="${PKGS.find(p=>p.len===g[0]).id}">Choose ${g[1]}</button></article>`).join('');
+
+/* ================= apply ================= */
+$('#popts').innerHTML=PKGS.map((p,i)=>`<label class="opt"><input type="radio" name="pkg" id="p-${p.id}" value="${p.id}"${i===0?' checked':''}><span><b>${p.label}</b><em>${p.dates} · ${p.nights}</em></span></label>`).join('');
+let text='';
+const sum=()=>{
+ const p=PKGS.find(x=>x.id===document.querySelector('input[name=pkg]:checked').value);
+ const it=[['Programme','MLGSA 2027 · Maple Leaf International School Shanghai'],['Track',document.querySelector('input[name=lang]:checked').value],['Package',p.label],['Dates',p.dates+' 2027 ('+p.nights+')'],['Weekly themes',p.weeks.map(w=>'Week '+(w+1)+' · '+WEEKS[w].name).join('; ')],['Weekend trips',tripsFor(p).join(', ')],['Applying as',document.querySelector('input[name=who]:checked').value]];
+ $('#sumdl').innerHTML=it.map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
+ text=it.map(x=>x[0]+': '+x[1]).join('\n');
+};
+$('#pf').addEventListener('change',sum);sum();
+const pickPkg=id=>{const r=$('#p-'+id);if(r){r.checked=true;sum();}};
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('#copied').textContent='Copied — paste it into an email to our team.';}catch(e){$('#copied').textContent='Copy failed — please select the text above.';}setTimeout(()=>$('#copied').textContent='',3500);});
+
+/* ================= segmented controls ================= */
+const seg=(el,fn)=>{const bs=[...el.querySelectorAll('button')],k=el.querySelector('.knob');const place=b=>{if(b.offsetWidth){k.style.left=b.offsetLeft+'px';k.style.width=b.offsetWidth+'px';}};const set=b=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));place(b);fn(bs.indexOf(b));};bs.forEach(b=>b.addEventListener('click',()=>set(b)));const sync=()=>place(bs.find(x=>x.getAttribute('aria-selected')==='true'));new ResizeObserver(sync).observe(el);fn(0);return sync;};
+const s1=seg($('#seg1'),i=>showTrack(i?'zh':'en'));
+const s2=seg($('#seg2'),showWeek);
+
+/* ================= carousel + lightbox ================= */
+const car=$('#car');
+const step=d=>{const s=car.querySelector('.slide');if(s)car.scrollBy({left:d*(s.offsetWidth+16),behavior:'smooth'});};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+let li=0;const lb=$('#lb');
+const open=i=>{if(!pics.length)return;li=(i+pics.length)%pics.length;$('#lbi').src='img/'+pics[li][1];$('#lbi').alt=pics[li][2];$('#lbc').textContent=pics[li][2];lb.classList.add('on');$('#lbx').focus();};
+const close=()=>lb.classList.remove('on');
+$('#lbx').addEventListener('click',close);$('#lbl').addEventListener('click',()=>open(li-1));$('#lbr').addEventListener('click',()=>open(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(li+1);if(e.key==='ArrowLeft')open(li-1);});
+
+/* ================= effects ================= */
+{const cv=$('#leaves');if(cv&&!RM){const cx=cv.getContext('2d');const leaf=new Path2D('M50 4 58 22 68 16 64 40 80 30 84 40 96 38 88 54 94 58 72 72 74 82 54 78 53 96 47 96 46 78 26 82 28 72 6 58 12 54 4 38 16 40 20 30 36 40 32 16 42 22Z');
+ const cols=['#d0021b','#ff5a66','#e8c768','#b3121c'];let W=0,H=0,dpr=1,L=[],run=true,mx=0;
+ const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;};
+ const mk=y=>({x:Math.random()*W,y:y??-40,s:.12+Math.random()*.22,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,vy:.35+Math.random()*.8,sw:Math.random()*6.28,c:cols[(Math.random()*cols.length)|0],a:.25+Math.random()*.5});
+ new ResizeObserver(size).observe(cv);size();L=Array.from({length:26},()=>mk(Math.random()*H));
+ cv.parentElement.addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2;});
+ const f=()=>{if(!run||$('#v-home').hidden)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);for(const p of L){p.y+=p.vy;p.sw+=.02;p.x+=Math.sin(p.sw)*.6+mx*.4;p.r+=p.vr;if(p.y>H+40)Object.assign(p,mk());cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(p.s*Math.cos(p.sw*.7),p.s);cx.translate(-50,-50);cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.fill(leaf);cx.restore();}requestAnimationFrame(f);};
+ new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(f);}).observe(cv);
+ window.__leaves=()=>{run=true;requestAnimationFrame(f);};}}
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);if(RM)return;const el=en.target,to=+el.dataset.count,t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(g);};requestAnimationFrame(g);}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+const addTilt=()=>{if(RM||!HOVER)return;document.querySelectorAll('.tile,.wc,.city,.trip,.cc,.pk').forEach(el=>{if(el.dataset.t)return;el.dataset.t=1;el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add('hov');el.style.transform=`perspective(900px) rotateY(${((x-.5)*10).toFixed(2)}deg) rotateX(${((.5-y)*8).toFixed(2)}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');});
+ el.addEventListener('pointerleave',()=>{el.classList.remove('hov');el.style.transform='';});});};
+document.querySelectorAll('.tour,.ap').forEach(sec=>sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--sx',(e.clientX-r.left)+'px');sec.style.setProperty('--sy',(e.clientY-r.top)+'px');}));
+if(!RM&&HOVER)document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.pill');document.querySelectorAll('.pill.mag').forEach(x=>{if(x!==b){x.classList.remove('mag');x.style.transform='';}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add('mag');b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.25).toFixed(1)}px)`;});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px'});
+const arm=()=>{if(RM)return;document.querySelectorAll('.view:not([hidden]) .rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});};
+const prog=$('#prog'),frame=$('#heroFrame');let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?(y/h).toFixed(4):0})`;if(RM)return;
+ if(!$('#v-home').hidden){const r=frame.parentElement.getBoundingClientRect();const p=Math.min(1,Math.max(0,1-(r.top+120)/innerHeight));frame.style.transform=`scale(${(0.9+0.1*p).toFixed(4)})`;
+  const pin=$('#pin').getBoundingClientRect();const q=Math.min(1,Math.max(0,(-pin.top)/(pin.height-innerHeight)));const n=Math.round(q*1.15*wspans.length);wspans.forEach((s,i)=>{const on=i<n;s.classList.toggle('on',on);s.classList.toggle('hot',on&&s.hasAttribute('data-hot'));});}
+ if(!$('#v-shanghai').hidden){const im=$('#shImg');if(im)im.style.transform=`translateY(${Math.min(y*0.25,200).toFixed(1)}px)`;
+  const ids=[...document.querySelectorAll('#cNav [data-go]')];let on=null;for(const b of ids){const s=document.getElementById(b.dataset.go);if(s&&s.getBoundingClientRect().top<160)on=b;}ids.forEach(b=>b.classList.toggle('on',b===on));}
+});};
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ================= routing: overview · shanghai · dates · apply ================= */
+const VIEWS=['home','shanghai','dates','apply'],TITLES={home:'',shanghai:'Shanghai',dates:'Dates & packages',apply:'Apply'};
+let cur='';
+const show=v=>{const n=VIEWS.includes(v)?v:'home';
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
+ if(n!=='shanghai'){tourv.pause();}
+ document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
+ const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
+ document.title='MLGSA 2027'+(TITLES[n]?' · '+TITLES[n]:' · Maple Leaf Global Summer Academy');
+ requestAnimationFrame(()=>{s1();s2();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
+const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
+const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
+document.addEventListener('click',e=>{
+ const lbB=e.target.closest('[data-lb]');if(lbB){open(pics.findIndex(p=>p[0]===lbB.dataset.lb));return;}
+ const pk=e.target.closest('[data-pkg]');if(pk){pickPkg(pk.dataset.pkg);setView('apply');return;}
+ const b=e.target.closest('[data-view],[data-go]');if(!b)return;
+ if(b.dataset.view)setView(b.dataset.view);
+ else{const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'});}
+});
+addEventListener('popstate',route);addEventListener('hashchange',route);
+cur=show(location.hash.slice(1));
+}
