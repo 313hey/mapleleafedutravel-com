@@ -16,6 +16,7 @@ import PastVideoCards from './PastVideoCards'
 import { enquiryMailto } from './enquiry'
 import { srcSetFor } from './responsiveImages'
 import NotFoundPage from './NotFoundPage'
+import SummerSchoolFeature from './SummerSchoolFeature'
 import './theme.css'
 import './effects.css'
 import './programPages.css'
@@ -162,7 +163,7 @@ const navItems = [
       'Travel to China Program',
       'Chinese Language Programs',
       'Global Education Trips',
-      'Summer & Winter Camps',
+      'Summer School 2027',
     ],
   },
   { label: 'Past Programs', href: '/past-programs/' },
@@ -673,6 +674,7 @@ const dropdownHrefs: Record<string, string> = {
   'School Immersion Program': '/programs/school-immersion/',
   'Travel to China Program': '/programs/travel-to-china/',
   'Chinese Language Programs': '/programs/chinese-language/',
+  'Summer School 2027': '/summer-school/',
   Accommodation: '/services/accommodation/',
   Meals: '/programs/school-immersion/#student-support',
   'Safety & Student Support': '/programs/school-immersion/#student-support',
@@ -1989,6 +1991,7 @@ function App({ path }: { path?: string }) {
           <Nav />
           <Hero />
           <StatsSection />
+          <SummerSchoolFeature />
           <ProgramMoments />
           <Programs />
           <ProgramVideo />
