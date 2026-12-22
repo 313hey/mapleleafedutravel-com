@@ -49,7 +49,7 @@ const programs: Program[] = [
     title: 'Travel to China Program',
     description:
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
-    image: '/images/travel-to-china/BJ2A0683.webp',
+    image: '/images/travel-to-china/BJ2A0683-card.webp',
     href: '/programs/travel-to-china',
     overlay: 'medium',
   },
@@ -922,7 +922,7 @@ function Footer() {
           <h3>Follow Our Trails</h3>
           <div className="social-links">
             <a
-              href="https://youtube.com/@mapleleafedutravel?si=UbLRVtCe3bHFK-pN"
+              href="https://www.youtube.com/@mapleleafedutravel"
               aria-label="YouTube"
               target="_blank"
               rel="noreferrer"
@@ -972,10 +972,6 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <p>© 2026 Maple Leaf Edu-Travel. All rights reserved.</p>
-        <div aria-label="Legal information">
-          <span>Privacy Policy</span>
-          <span>Terms of Service</span>
-        </div>
       </div>
     </footer>
   )
