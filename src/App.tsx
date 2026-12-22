@@ -10,6 +10,7 @@ import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
 import { MapleLeaves } from './Flourish'
 import GlobeIntro from './GlobeIntro'
+import FaqSchema from './FaqSchema'
 import './theme.css'
 import './effects.css'
 
@@ -21,6 +22,7 @@ type Program = {
   title: string
   description: string
   image: string
+  imageAlt: string
   href?: string
   overlay?: 'light' | 'medium'
 }
@@ -40,6 +42,7 @@ const programs: Program[] = [
     description:
       'Experience authentic school life in China through classes, campus activities, and connections with local students.',
     image: 'program-school-exact.webp',
+    imageAlt: 'International and Chinese students sitting together at a Maple Leaf school in China',
     href: '/programs/school-immersion',
     overlay: 'light',
   },
@@ -50,6 +53,7 @@ const programs: Program[] = [
     description:
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
     image: '/images/travel-to-china/BJ2A0683-card.webp',
+    imageAlt: 'Student wearing a traditional Miao silver headdress on a cultural trip to China',
     href: '/programs/travel-to-china',
     overlay: 'medium',
   },
@@ -60,6 +64,7 @@ const programs: Program[] = [
     description:
       'Learn Chinese in China with our professional teaching team through structured lessons and real-life cultural immersion.',
     image: 'program-language-exact.webp',
+    imageAlt: 'Students in a Chinese language class at a Maple Leaf campus',
     href: '/programs/chinese-language',
     overlay: 'light',
   },
@@ -398,7 +403,7 @@ function ProgramCard({ program }: { program: Program }) {
   const content = (
     <>
       <div className="program-image">
-        <img src={program.image.startsWith('/') ? program.image : asset(program.image)} alt="" />
+        <img src={program.image.startsWith('/') ? program.image : asset(program.image)} alt={program.imageAlt} />
         <span className={program.overlay === 'medium' ? 'photo-overlay medium' : 'photo-overlay'} />
       </div>
       <div className="program-copy">
@@ -604,7 +609,7 @@ function Hero() {
         playsInline
         aria-label="Hero video area"
       />
-      <img className="hero-fallback" src={asset('hero-exact.webp')} alt="" />
+      <img className="hero-fallback" src={asset('hero-exact.webp')} alt="International and Chinese students waving in a classroom on a Maple Leaf Edu-Travel program" />
       <div className="hero-overlay" />
       <MapleLeaves />
       <img className="hero-badge" src={asset('badge-30-years.webp')} alt="30 Years of Experience" />
@@ -663,7 +668,7 @@ function ProgramMoments() {
   return (
     <section className="moments-section" aria-labelledby="program-moments-title">
       <div className="moments-copy">
-        <h2 id="program-moments-title">Educational Travel in China</h2>
+        <h2 id="program-moments-title">Study Tours and School Trips to China</h2>
         <p className="moments-subheading">
           With Maple Leaf Edu-Travel, backed by 30+ years of K–12 education experience
         </p>
@@ -740,7 +745,7 @@ function ChooseCity() {
         {cityDestinations.map((destination) => (
           <article className="city-destination" key={destination.name}>
             <div className="city-image">
-              <img src={asset(destination.image)} alt="" />
+              <img src={asset(destination.image)} alt={`${destination.name}, a Maple Leaf Edu-Travel destination in China`} />
             </div>
             <div className="city-copy">
               <h3>{destination.name}</h3>
@@ -1096,8 +1101,8 @@ function ChineseLanguageProgramsPage() {
       <section className="language-hero">
         <div className="language-hero-copy">
           <Label>Chinese Language Program</Label>
-          <h1>Build Real Mandarin Skills</h1>
-          <p>Through group classes, cultural activities, and guided trips.</p>
+          <h1>Build Real Mandarin Skills in China</h1>
+          <p>A Chinese language program for students aged 10+, with group classes, cultural activities and guided trips at Maple Leaf campuses.</p>
         </div>
         <div className="language-hero-image">
           <img src={asset('program-language-exact.webp')} alt="Students learning Chinese during a Maple Leaf program" />
@@ -1605,6 +1610,7 @@ function TravelToChinaProgramPage() {
         <div className="immersion-hero-copy">
           <Label>Travel to China Program</Label>
           <h1><span>Discover China.</span> <span>Learn by Experience.</span></h1>
+          <p>Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.</p>
           <div className="hero-actions"><a className="button-primary" href="#overview">Explore the Journey</a><a className="button-secondary" href="#footer">Plan Your Program</a></div>
         </div>
       </section>
@@ -1709,11 +1715,20 @@ function App() {
           <FloatingContactBar />
         </>
       ) : isChineseLanguagePage ? (
-        <ChineseLanguageProgramsPage />
+        <>
+          <ChineseLanguageProgramsPage />
+          <FaqSchema selector=".language-faq-list" />
+        </>
       ) : isTravelToChinaProgramPage ? (
-        <TravelToChinaProgramPage />
+        <>
+          <TravelToChinaProgramPage />
+          <FaqSchema selector=".immersion-faq-list" />
+        </>
       ) : isSchoolImmersionPage ? (
-        <SchoolImmersionProgramsPage />
+        <>
+          <SchoolImmersionProgramsPage />
+          <FaqSchema selector=".immersion-faq-list" />
+        </>
       ) : (
         <>
           <GlobeIntro />

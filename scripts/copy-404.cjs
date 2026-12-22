@@ -12,28 +12,28 @@ const brand = 'Maple Leaf Edu-Travel';
 const programPages = [
   {
     route: 'past-programs',
-    title: 'Past Programs',
-    description: 'Explore real moments from Maple Leaf Edu-Travel study programs across China: school immersion, cultural travel and Chinese language trips.',
+    title: 'Past Student Trips to China: Videos and Photos',
+    description: 'Videos and photos from real Maple Leaf Edu-Travel student trips to China: school immersion, cultural travel and Chinese language programs.',
   },
   {
     route: 'services/accommodation',
-    title: 'Student Accommodation',
-    description: 'Explore student accommodation, campus surroundings and everyday facilities at Maple Leaf schools in China.',
+    title: 'Student Accommodation in China',
+    description: 'Student accommodation for school groups at Maple Leaf campuses in China: boarding rooms, dining and everyday facilities, with campus photos.',
   },
   {
     route: 'programs/school-immersion',
     title: 'School Immersion Programs in China',
-    description: 'Join classes, connect with local students and discover China through an authentic K–12 campus experience at selected Maple Leaf schools.',
+    description: 'School immersion programs in China for student groups in Grades 3–12: join real classes and campus life with local students at Maple Leaf schools.',
   },
   {
     route: 'programs/travel-to-china',
-    title: 'Travel to China Program',
-    description: 'Discover China through history, heritage, food, arts, traditions and hands-on cultural experiences on a guided student trip.',
+    title: 'Educational Tours of China for Schools',
+    description: 'Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.',
   },
   {
     route: 'programs/chinese-language',
-    title: 'Chinese Language Programs in China',
-    description: 'Learn Chinese in China with a professional teaching team, structured lessons and real-life cultural immersion.',
+    title: 'Learn Chinese in China: Student Programs',
+    description: 'Chinese language programs in China for students aged 10+: Mandarin classes, cultural activities and guided trips at Maple Leaf campuses, all levels.',
   },
 ];
 
