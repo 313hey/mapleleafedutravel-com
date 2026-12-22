@@ -116,14 +116,14 @@ function PastProgramStories() {
 
 export default function PastProgramsPage() {
   const hero = photos.find(p => p.hero)
-  useEffect(() => { document.title = 'Past Programs | Maple Leaf Edu-Travel' }, [])
+  useEffect(() => { document.title = 'Past Student Trips to China: Videos and Photos | Maple Leaf Edu-Travel' }, [])
   return (
     <>
       <section className="past-hero">
         <div>
           <span className="past-label">OUR JOURNEYS · THEIR STORIES</span>
           <h1>Learning Beyond <em>Borders</em></h1>
-          <p>Explore real moments from our international study programs across China.</p>
+          <p>Videos and photos from real student trips to China: school immersion, cultural travel and Chinese language programs.</p>
         </div>
         {hero && <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height}
           srcSet={hero.thumbnailSet && hero.thumbnailSet + ', ' + hero.src + ' 1920w'} sizes="(max-width: 820px) 100vw, 56vw" />}
