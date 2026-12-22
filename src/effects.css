@@ -75,6 +75,8 @@
   overflow: hidden;
   isolation: isolate;
 }
+/* The desktop nav button is placed absolutely; keep it that way. */
+.nav-section .nav-button { position: absolute; }
 .button-primary::after {
   content: '';
   position: absolute;
