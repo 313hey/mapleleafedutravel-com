@@ -350,9 +350,23 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
   let frame = 0
   let doneCalled = false
   let china = 0
+  // Frame-rate check: if the device cannot keep up (under ~20 fps once the
+  // shaders are warm), end the intro early instead of stuttering through it.
+  let frames = 0
+  let sampleStart = 0
 
   const render = (now: number) => {
     const t = now - start
+    frames++
+    if (frames === 4) sampleStart = now
+    if (!doneCalled && frames > 4 && now - sampleStart >= 1200) {
+      const fps = ((frames - 4) * 1000) / (now - sampleStart)
+      if (fps < 20) {
+        doneCalled = true
+        onDone()
+      }
+      sampleStart = Number.POSITIVE_INFINITY
+    }
     const narrow = camera.aspect < 0.8
 
     // Camera journey: Americas → Europe → Africa/Middle East → Asia, then push in on China

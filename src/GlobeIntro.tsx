@@ -17,6 +17,15 @@ function webglAvailable() {
   }
 }
 
+// Skip the intro where it would stutter: data saver on, or clearly low-end hardware.
+// deviceMemory is Chromium-only; elsewhere the scene's own frame-rate check covers it.
+function lowEndDevice() {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+  if (nav.connection?.saveData) return true
+  if (nav.deviceMemory !== undefined && nav.deviceMemory < 4) return true
+  return nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency < 4
+}
+
 function shouldPlay() {
   if (typeof window === 'undefined') return false
   if (window.location.pathname !== '/' || window.location.hash) return false
@@ -26,6 +35,7 @@ function shouldPlay() {
   } catch {
     return false
   }
+  if (lowEndDevice()) return false
   return webglAvailable()
 }
 
