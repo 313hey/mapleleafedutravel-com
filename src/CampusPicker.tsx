@@ -1,5 +1,6 @@
 import { featuredCampuses } from './campusNetworkData'
 import { officialSchoolDirectory } from './campusOfficialSources'
+import { srcSetFor } from './responsiveImages'
 import './CampusPicker.css'
 
 // School immersion campuses as one set of compact cards. On phones the cards
@@ -23,7 +24,7 @@ export default function CampusPicker() {
       <ul className="campus-picker-list" aria-label="School immersion campuses">
         {featuredCampuses.map(({ id, location, profile, officialWebsite }) => (
           <li key={id} className="campus-picker-card">
-            <img src={profile.image} alt={`Maple Leaf campus in ${profile.name}`} loading="lazy" decoding="async" />
+            <img src={profile.image} srcSet={srcSetFor(profile.image)} sizes="(max-width: 480px) 85vw, 50vw" alt={`Maple Leaf campus in ${profile.name}`} loading="lazy" decoding="async" />
             <div className="campus-picker-body">
               <p className="campus-picker-focus">{profile.focus}</p>
               <h3>{profile.name}</h3>

@@ -12,26 +12,43 @@ const brand = 'Maple Leaf Edu-Travel';
 const programPages = [
   {
     route: 'past-programs',
+    preload: [{ href: '/photos/7-small.webp', srcset: '/photos/7-mini.webp 560w, /photos/7-small.webp 1080w, /photos/7-large.webp 1920w', sizes: '(max-width: 820px) 100vw, 56vw' }],
     title: 'Past Student Trips to China: Videos and Photos',
     description: 'Videos and photos from real Maple Leaf Edu-Travel student trips to China: school immersion, cultural travel and Chinese language programs.',
   },
   {
     route: 'services/accommodation',
+    preload: [
+      { href: '/images/accommodation/shanghai-1-portrait.webp', media: '(max-width: 480px)' },
+      { href: '/images/accommodation/shanghai-1.webp', media: '(min-width: 481px)' },
+    ],
     title: 'Student Accommodation in China',
     description: 'Student accommodation for school groups at Maple Leaf campuses in China: boarding rooms, dining and everyday facilities, with campus photos.',
   },
   {
     route: 'programs/school-immersion',
+    preload: [
+      { href: '/figma-assets/program-school-portrait.webp', media: '(max-width: 480px)' },
+      { href: '/figma-assets/program-school-exact.webp', media: '(min-width: 481px)' },
+    ],
     title: 'School Immersion Programs in China',
     description: 'School immersion programs in China for student groups in Grades 3–12: join real classes and campus life with local students at Maple Leaf schools.',
   },
   {
     route: 'programs/travel-to-china',
+    preload: [
+      { href: '/images/travel-to-china/BJ2A0683-portrait.webp', media: '(max-width: 720px)' },
+      { href: '/images/travel-to-china/BJ2A0683.webp', media: '(min-width: 721px)' },
+    ],
     title: 'Educational Tours of China for Schools',
     description: 'Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.',
   },
   {
     route: 'programs/chinese-language',
+    preload: [
+      { href: '/figma-assets/program-language-portrait.webp', media: '(max-width: 480px)' },
+      { href: '/figma-assets/program-language-exact.webp', media: '(min-width: 481px)' },
+    ],
     title: 'Learn Chinese in China: Student Programs',
     description: 'Chinese language programs in China for students aged 10+: Mandarin classes, cultural activities and guided trips at Maple Leaf campuses, all levels.',
   },
@@ -48,10 +65,27 @@ function replaceOnce(html, pattern, value, label) {
   return html.replace(pattern, value);
 }
 
-function pageHtml({ route, title, description }) {
+// Each page preloads its own hero image so the browser fetches it before
+// the app script runs.
+const preloadBlock = /<!-- hero-preload -->[\s\S]*?<!-- \/hero-preload -->/;
+
+function preloadLinks(preload = []) {
+  return preload
+    .map(({ href, media, srcset, sizes }) => {
+      const attrs = [`rel="preload"`, `as="image"`, `href="${href}"`];
+      if (srcset) attrs.push(`imagesrcset="${srcset}"`, `imagesizes="${sizes}"`);
+      if (media) attrs.push(`media="${media}"`);
+      attrs.push(`fetchpriority="high"`);
+      return `<link ${attrs.join(' ')} />`;
+    })
+    .join('\n    ');
+}
+
+function pageHtml({ route, title, description, preload }) {
   const url = `${site}/${route}/`;
   const fullTitle = `${title} | ${brand}`;
   let html = shell;
+  html = replaceOnce(html, preloadBlock, preloadLinks(preload), 'the hero preload block');
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${fullTitle}</title>`, 'a <title>');
   html = replaceOnce(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${description}$2`, 'a meta description');
   html = replaceOnce(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`, 'a canonical link');
@@ -62,7 +96,10 @@ function pageHtml({ route, title, description }) {
 }
 
 // Unknown addresses: keep the app shell but ask search engines not to index it.
-fs.writeFileSync(fallbackPath, shell.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>'));
+fs.writeFileSync(
+  fallbackPath,
+  shell.replace(preloadBlock, '').replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>'),
+);
 
 for (const page of programPages) {
   const pageDir = path.join(distDir, page.route);
