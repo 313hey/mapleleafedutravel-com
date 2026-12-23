@@ -4,6 +4,9 @@ import { categories, photos } from './pastProgramPhotos'
 import { videos, type ProgramVideo } from './pastProgramVideos'
 import { stories } from './pastProgramStories'
 import './PastProgramsPage.css'
+import { enquiryMailto } from './enquiry'
+
+const enquiryHref = enquiryMailto('Enquiry: planning a program for our school')
 
 const videoBatch = 6
 
@@ -134,7 +137,7 @@ export default function PastProgramsPage() {
       <section className="past-block past-cta">
         <h2>Your Journey Could Be Next.</h2>
         <p>Bring your students to China and create their own unforgettable learning experiences.</p>
-        <a className="button-primary" href="#footer">Plan Your Program</a>
+        <a className="button-primary" href={enquiryHref}>Plan Your Program</a>
       </section>
     </>
   )

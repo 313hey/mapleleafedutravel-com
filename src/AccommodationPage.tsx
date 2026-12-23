@@ -1,6 +1,9 @@
 import CampusPhotoGallery from './CampusPhotoGallery'
 import { accommodationCampuses } from './accommodationData'
 import './AccommodationPage.css'
+import { enquiryMailto } from './enquiry'
+
+const enquiryHref = enquiryMailto('Enquiry: Student accommodation')
 
 export default function AccommodationPage() {
   return (
@@ -15,7 +18,7 @@ export default function AccommodationPage() {
           <p>Explore student accommodation, campus surroundings and everyday facilities at Maple Leaf schools in China.</p>
           <div className="hero-actions">
             <a className="button-primary" href="#accommodation-campuses">Explore Campuses</a>
-            <a className="button-secondary" href="#footer">Plan Your Stay</a>
+            <a className="button-secondary" href={enquiryHref}>Plan Your Stay</a>
           </div>
         </div>
       </section>
@@ -42,7 +45,7 @@ export default function AccommodationPage() {
         <h2>Accommodation for Your Student Group</h2>
         <p>Campus boarding or selected hotel accommodation may be arranged according to your destination, group profile and travel dates. Room type, occupancy, bathroom arrangements, meals and supervision will be confirmed in your final proposal.</p>
         <p className="accommodation-note">Photographs show specific campus spaces. Room allocation and access to facilities depend on availability and the agreed program.</p>
-        <a className="button-primary" href="#footer">Discuss Your Group’s Stay</a>
+        <a className="button-primary" href={enquiryHref}>Discuss Your Group’s Stay</a>
       </section>
     </div>
   )

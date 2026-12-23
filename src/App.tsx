@@ -11,6 +11,9 @@ import MotionSystem from './MotionSystem'
 import { MapleLeaves } from './Flourish'
 import GlobeIntro from './GlobeIntro'
 import FaqSchema from './FaqSchema'
+import PastVideoCards from './PastVideoCards'
+import { enquiryMailto } from './enquiry'
+import NotFoundPage from './NotFoundPage'
 import './theme.css'
 import './effects.css'
 import './compactMobile.css'
@@ -305,8 +308,36 @@ const languageIncludedItems = [
 ]
 
 const sampleLanguageFlow = [
-  { time: 'Morning', activity: 'Chinese Language Classes' },
-  { time: 'Afternoon', activity: 'Chinese Language Classes and Campus Activities' },
+  {
+    time: 'Morning',
+    activity: 'Chinese Language Classes',
+    detail: 'Small-group Mandarin lessons with Maple Leaf Chinese teachers, set at each student’s level.',
+  },
+  {
+    time: 'Lunch',
+    activity: 'School Canteen',
+    detail: 'Lunch with Maple Leaf students, and a first chance to use the morning’s new words.',
+  },
+  {
+    time: 'Early Afternoon',
+    activity: 'Speaking Practice or a School Class',
+    detail: 'Practise conversation in pairs and small groups, or join a selected Maple Leaf class such as AI or sports.',
+  },
+  {
+    time: 'Late Afternoon',
+    activity: 'Cultural Workshop or Sports',
+    detail: 'Hands-on Chinese culture, such as calligraphy or paper cutting, or time on the campus sports grounds.',
+  },
+  {
+    time: 'Evening',
+    activity: 'Dinner and Study Time',
+    detail: 'Dinner on campus, then supervised review of the day’s lessons before free time in the residence.',
+  },
+  {
+    time: 'Weekends',
+    activity: 'Supervised Excursions',
+    detail: 'Explore the local city’s food, history and culture with program staff.',
+  },
 ]
 
 const languageFaqs = [
@@ -881,25 +912,7 @@ function Testimonials() {
   )
 }
 
-const consultationMailto = `mailto:edu-travel@mapleleafedutravel.com?subject=${encodeURIComponent(
-  'Consultation request: educational trip to China',
-)}&body=${encodeURIComponent(
-  [
-    'Hello Maple Leaf Edu-Travel team,',
-    '',
-    'We would like to talk about a program for our students.',
-    '',
-    'School / organization:',
-    'Country:',
-    'Program of interest (School Immersion / Travel to China / Chinese Language):',
-    'Number of students and teachers:',
-    'Student ages or grades:',
-    'Preferred dates:',
-    'Anything else we should know:',
-    '',
-    'Thank you,',
-  ].join('\n'),
-)}`
+const consultationMailto = enquiryMailto('Consultation request: educational trip to China')
 
 function Cta() {
   return (
@@ -1302,13 +1315,14 @@ function ChineseLanguageProgramsPage() {
         <div className="language-section-header">
           <Label>Sample Learning Experience</Label>
           <h2>A Typical Day at Maple Leaf</h2>
-          <p>A sample day to illustrate the learning experience. Activities may vary by program.</p>
+          <p>A sample weekday on campus. Timings and activities vary by campus, season and program.</p>
         </div>
         <div className="language-flow">
           {sampleLanguageFlow.map((item) => (
             <article key={item.time}>
               <span>{item.time}</span>
               <strong>{item.activity}</strong>
+              <p>{item.detail}</p>
             </article>
           ))}
         </div>
@@ -1360,8 +1374,8 @@ function ChineseLanguageProgramsPage() {
           <br />
           We’ll help you build a suitable program.
         </p>
-        <a className="button-primary" href="#footer">
-          Contact Us
+        <a className="button-primary" href={enquiryMailto('Enquiry: Chinese Language Program', 'Chinese Language Program')}>
+          Send an Enquiry
         </a>
       </section>
       <Footer />
@@ -1481,26 +1495,7 @@ function SchoolImmersionProgramsPage() {
           <Label>Past Programs</Label>
           <h2>Previous Student Experiences</h2>
         </div>
-        <div className="immersion-video-grid">
-          {pastProgramVideos.map((video) => (
-            <button
-              className="immersion-video-item"
-              key={video.id}
-              type="button"
-              aria-label={`Play ${video.title}`}
-              onClick={() => setActiveVideo(video)}
-            >
-              <span className="immersion-video-frame">
-                <img
-                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                  alt=""
-                  loading="lazy"
-                />
-                <span className="immersion-video-play" aria-hidden="true" />
-              </span>
-            </button>
-          ))}
-        </div>
+        <PastVideoCards ids={pastProgramVideos.map((video) => video.id)} onPlay={(id, title) => setActiveVideo({ id, title })} />
       </section>
 
       {activeVideo && (
@@ -1602,7 +1597,7 @@ function SchoolImmersionProgramsPage() {
         <Label>Build Your Program</Label>
         <h2>Bring Your Students into a Real Chinese School</h2>
         <p>Tell us your preferred dates, group size, student ages and learning goals. Our team will recommend a suitable campus and program format.</p>
-        <a className="button-primary" href="#footer">Contact Us</a>
+        <a className="button-primary" href={enquiryMailto('Enquiry: School Immersion Program', 'School Immersion Program')}>Send an Enquiry</a>
       </section>
       <Footer />
       <FloatingContactBar />
@@ -1612,6 +1607,7 @@ function SchoolImmersionProgramsPage() {
 
 function TravelToChinaProgramPage() {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null)
+  const travelEnquiry = enquiryMailto('Enquiry: Travel to China Program', 'Travel to China Program')
   const culturalPastProgramVideos = ['adBls5ptIig', 'y8WWlZy3lp0', '0DL9qcthl3E']
 
   useEffect(() => {
@@ -1633,7 +1629,7 @@ function TravelToChinaProgramPage() {
           <Label>Travel to China Program</Label>
           <h1><span>Discover China.</span> <span>Learn by Experience.</span></h1>
           <p>Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.</p>
-          <div className="hero-actions"><a className="button-primary" href="#overview">Explore the Journey</a><a className="button-secondary" href="#footer">Plan Your Program</a></div>
+          <div className="hero-actions"><a className="button-primary" href="#overview">Explore the Journey</a><a className="button-secondary" href={travelEnquiry}>Plan Your Program</a></div>
         </div>
       </section>
 
@@ -1653,13 +1649,7 @@ function TravelToChinaProgramPage() {
 
       <section className="immersion-day immersion-past-programs">
         <div className="immersion-section-heading"><Label>Past Programs</Label><h2>Previous Student Experiences</h2></div>
-        <div className="immersion-video-grid">
-          {culturalPastProgramVideos.map((videoId, index) => (
-            <button className="immersion-video-item" key={videoId} type="button" aria-label={`Play past program video ${index + 1}`} onClick={() => setActiveVideoId(videoId)}>
-              <span className="immersion-video-frame"><img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy" /><span className="immersion-video-play" aria-hidden="true" /></span>
-            </button>
-          ))}
-        </div>
+        <PastVideoCards ids={culturalPastProgramVideos} onPlay={(id) => setActiveVideoId(id)} />
       </section>
 
       {activeVideoId && (
@@ -1694,7 +1684,7 @@ function TravelToChinaProgramPage() {
         </div></details>
       </div></section>
 
-      <section className="immersion-cta cultural-cta"><Label>Build Your Journey</Label><h2>Bring Chinese Culture to Life for Your Students</h2><p>Tell us your preferred dates, group size, student ages and learning goals. Our team will design a meaningful cultural journey through China.</p><a className="button-primary" href="#footer">Plan Your Program</a></section>
+      <section className="immersion-cta cultural-cta"><Label>Build Your Journey</Label><h2>Bring Chinese Culture to Life for Your Students</h2><p>Tell us your preferred dates, group size, student ages and learning goals. Our team will design a meaningful cultural journey through China.</p><a className="button-primary" href={travelEnquiry}>Plan Your Program</a></section>
       <Footer />
       <FloatingContactBar />
     </>
@@ -1709,6 +1699,7 @@ function App() {
   const isSchoolImmersionPage = currentPath === '/programs/school-immersion'
   const isTravelToChinaProgramPage =
     currentPath === '/programs/travel-to-china' || currentPath === '/programs/chinese-cultural-discovery'
+  const isHomePage = currentPath === '/' || currentPath === '/index.html'
 
   useEffect(() => {
     const target = decodeURIComponent(window.location.hash.slice(1))
@@ -1750,6 +1741,12 @@ function App() {
         <>
           <SchoolImmersionProgramsPage />
           <FaqSchema selector=".immersion-faq-list" />
+        </>
+      ) : !isHomePage ? (
+        <>
+          <Nav />
+          <NotFoundPage />
+          <Footer />
         </>
       ) : (
         <>
