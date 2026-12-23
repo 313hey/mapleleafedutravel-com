@@ -13,6 +13,7 @@ import GlobeIntro from './GlobeIntro'
 import FaqSchema from './FaqSchema'
 import './theme.css'
 import './effects.css'
+import './compactMobile.css'
 
 const asset = (name: string) => `/figma-assets/${name}`
 
@@ -755,6 +756,7 @@ function ChooseCity() {
           </article>
         ))}
       </div>
+      <p className="swipe-hint" aria-hidden="true">Swipe to see all {cityDestinations.length} cities</p>
     </section>
   )
 }
@@ -879,6 +881,26 @@ function Testimonials() {
   )
 }
 
+const consultationMailto = `mailto:edu-travel@mapleleafedutravel.com?subject=${encodeURIComponent(
+  'Consultation request: educational trip to China',
+)}&body=${encodeURIComponent(
+  [
+    'Hello Maple Leaf Edu-Travel team,',
+    '',
+    'We would like to talk about a program for our students.',
+    '',
+    'School / organization:',
+    'Country:',
+    'Program of interest (School Immersion / Travel to China / Chinese Language):',
+    'Number of students and teachers:',
+    'Student ages or grades:',
+    'Preferred dates:',
+    'Anything else we should know:',
+    '',
+    'Thank you,',
+  ].join('\n'),
+)}`
+
 function Cta() {
   return (
     <section className="cta-section" id="cta">
@@ -888,7 +910,7 @@ function Cta() {
         <h2>Ready to Plan Your Next Educational Journey?</h2>
         <p>Connect with our global coordination team to design a bespoke study tour for your school.</p>
         <div>
-          <a className="button-primary cta-button" href="#footer">
+          <a className="button-primary cta-button" href={consultationMailto}>
             Request a Consultation
           </a>
           <a className="button-secondary cta-button" href="/downloads/maple-leaf-edu-travel-overview.pdf">
@@ -918,9 +940,9 @@ function Footer() {
           <h3>Quick Navigation</h3>
           <a href="/#trust">About Us</a>
           <a href="/programs/school-immersion">School Immersion Program</a>
-          <a href="/programs/travel-to-china">Cultural Discovery Program</a>
-          <a href="/programs/chinese-language">Chinese Language Program</a>
-          <a href="/#programs">Custom Tours</a>
+          <a href="/programs/travel-to-china">Travel to China Program</a>
+          <a href="/programs/chinese-language">Chinese Language Programs</a>
+          <a href="/services/accommodation">Accommodation</a>
           <a href="/past-programs">Past Programs</a>
         </div>
         <div className="footer-col social-col">
@@ -1651,7 +1673,7 @@ function TravelToChinaProgramPage() {
 
       <section className="immersion-locations"><div className="immersion-section-heading"><Label>Featured Destinations</Label><h2>Choose Your China</h2><p>Build a focused single-city experience or connect several destinations to compare China’s diverse regional cultures.</p></div><div className="immersion-location-grid">
         {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img loading="lazy" decoding="async" src={image} alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} />)}</div> : <img loading="lazy" decoding="async" src={location.image} alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
-      </div><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
+      </div><p className="swipe-hint" aria-hidden="true">Swipe to see all {culturalDestinations.length} destinations</p><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
 
       <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img loading="lazy" decoding="async" src={asset('city-hong-kong.webp')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
 
