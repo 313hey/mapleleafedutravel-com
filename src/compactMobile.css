@@ -1,0 +1,87 @@
+/* Phone layouts that keep long card lists short: swipe rows for
+   destinations, two columns for small cards and photos. */
+
+.swipe-hint { display: none; }
+
+@media (max-width: 640px) {
+  .swipe-hint {
+    display: block;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Home: Choose Your City, Travel: Choose Your China */
+  .city-grid,
+  .immersion-location-grid {
+    --bleed: 24px;
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--bleed));
+    padding: 0 var(--bleed) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--bleed);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .city-grid::-webkit-scrollbar,
+  .immersion-location-grid::-webkit-scrollbar { display: none; }
+
+  .city-destination,
+  .immersion-location-grid article {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .city-destination { padding: 28px 22px 26px; }
+  .city-image { height: 168px; }
+  .city-copy p { min-height: 0; }
+  .city-header { margin-bottom: 32px; }
+
+  .immersion-location-grid h3 { margin-top: 18px; font-size: 26px; }
+  .immersion-location-grid .immersion-location-levels { min-height: 0; }
+  .immersion-location-footer { margin-top: 36px; }
+
+  /* Home: Why Families and Schools Trust Us */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trust-card {
+    min-height: 0;
+    padding: 20px 16px 22px;
+  }
+  .trust-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+  .trust-card h3 {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .trust-card p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Chinese Language: Campus Facilities */
+  .language-facilities-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .language-facility-item figure { aspect-ratio: 4 / 3; }
+  .language-facility-item figure::after {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 45%);
+    opacity: 1;
+  }
+  .language-facility-label {
+    left: 12px;
+    bottom: 10px;
+    font-size: 12px;
+    opacity: 1;
+    transform: none;
+  }
+}
