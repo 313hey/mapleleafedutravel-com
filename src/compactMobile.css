@@ -11,8 +11,9 @@
     font-size: 13px;
   }
 
-  /* Home: Choose Your City, Travel: Choose Your China */
+  /* Home: Choose Your City and testimonials, Travel: Choose Your China */
   .city-grid,
+  .testimonial-grid,
   .immersion-location-grid {
     --bleed: 24px;
     display: flex;
@@ -26,7 +27,14 @@
     -webkit-overflow-scrolling: touch;
   }
   .city-grid::-webkit-scrollbar,
+  .testimonial-grid::-webkit-scrollbar,
   .immersion-location-grid::-webkit-scrollbar { display: none; }
+
+  .testimonial-grid { width: auto; align-self: stretch; flex-direction: row; }
+  .testimonial-grid > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
 
   .city-destination,
   .immersion-location-grid article {
@@ -84,4 +92,30 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Home: Our Signature Programs as compact cards, photo beside the text */
+  .program-card {
+    min-height: 0;
+    flex-direction: row;
+  }
+  .program-image {
+    flex: 0 0 38%;
+    height: auto;
+    min-height: 100%;
+  }
+  .program-copy {
+    padding: 18px 18px 18px 16px;
+    gap: 8px;
+  }
+  .program-meta { flex-direction: column; gap: 2px; }
+  .program-card h3 { margin: 0; font-size: 20px; line-height: 1.2; }
+  .program-card p {
+    font-size: 14px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .program-card-link .program-copy::after { padding-top: 2px; font-size: 14px; }
 }

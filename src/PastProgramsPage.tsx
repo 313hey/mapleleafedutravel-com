@@ -128,7 +128,7 @@ export default function PastProgramsPage() {
           <h1>Learning Beyond <em>Borders</em></h1>
           <p>Videos and photos from real student trips to China: school immersion, cultural travel and Chinese language programs.</p>
         </div>
-        {hero && <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height}
+        {hero && <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority="high"
           srcSet={hero.thumbnailSet && hero.thumbnailSet + ', ' + hero.src + ' 1920w'} sizes="(max-width: 820px) 100vw, 56vw" />}
       </section>
       <FeaturedVideos />
