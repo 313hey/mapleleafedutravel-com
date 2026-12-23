@@ -992,8 +992,8 @@ function Footer() {
         </div>
         <div className="footer-col contact">
           <h3>Contact &amp; Support</h3>
-          <a href="mailto:edu-travel@mapleleafedutravel.com">
-            <img src={asset('mail.svg')} alt="" /> edu-travel@mapleleafedutravel.com
+          <a href="mailto:edu-travel@mapleleaf.net.cn">
+            <img src={asset('mail.svg')} alt="" /> edu-travel@mapleleaf.net.cn
           </a>
           <a href="tel:+8675528998737">
             <img src={asset('phone.svg')} alt="" /> +86 755 28998737

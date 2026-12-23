@@ -1,6 +1,6 @@
 // Enquiry buttons open an email to the team with the subject set by the
 // page and a short template, so the team knows which program it is about.
-export const enquiryEmail = 'edu-travel@mapleleafedutravel.com'
+export const enquiryEmail = 'edu-travel@mapleleaf.net.cn'
 
 export function enquiryMailto(subject: string, program?: string) {
   const body = [
