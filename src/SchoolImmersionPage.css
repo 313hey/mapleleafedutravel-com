@@ -9,7 +9,7 @@
   .immersion-hero,
   .school-immersion-intro,
   .immersion-learning,
-  .campus-network,
+  .campus-picker,
   .immersion-campus-life,
   .student-support,
   .immersion-past-programs,
@@ -22,7 +22,7 @@
 .school-immersion-page > :is(
   .school-immersion-intro,
   .immersion-learning,
-  .campus-network,
+  .campus-picker,
   .immersion-campus-life,
   .student-support,
   .immersion-past-programs,
@@ -49,7 +49,7 @@
   font-size: var(--school-heading-size);
 }
 
-.school-immersion-page .campus-network-heading h2 {
+.school-immersion-page .campus-picker-heading h2 {
   margin-top: 18px;
   letter-spacing: -.025em;
 }

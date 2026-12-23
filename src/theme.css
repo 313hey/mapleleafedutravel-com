@@ -688,9 +688,7 @@ body,
 .cultural-feature-image,
 .immersion-support-main-image,
 .immersion-support-secondary-images img,
-.immersion-video-frame,
-.campus-network-media,
-.campus-network-grid img {
+.immersion-video-frame {
   border-radius: var(--radius-media);
 }
 

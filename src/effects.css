@@ -160,12 +160,12 @@
 
 /* ---------- Revealed section headings rise further with a soft blur ---------- */
 .motion-ready :is(.programs-header, .city-header, .trust-header, .journey-header, .testimonial-header,
-  .language-section-header, .immersion-section-heading, .campus-network-heading, .campus-life-heading,
+  .language-section-header, .immersion-section-heading, .campus-picker-heading, .campus-life-heading,
   .student-support-heading, .accommodation-campus-heading).motion-reveal {
   transition: opacity 900ms var(--motion-ease), transform 900ms var(--motion-ease), filter 900ms var(--motion-ease);
 }
 .motion-ready :is(.programs-header, .city-header, .trust-header, .journey-header, .testimonial-header,
-  .language-section-header, .immersion-section-heading, .campus-network-heading, .campus-life-heading,
+  .language-section-header, .immersion-section-heading, .campus-picker-heading, .campus-life-heading,
   .student-support-heading, .accommodation-campus-heading).motion-reveal:not(.is-visible) {
   transform: translate3d(0, 40px, 0);
   filter: blur(8px);
