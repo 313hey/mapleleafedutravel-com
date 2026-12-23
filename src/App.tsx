@@ -41,7 +41,7 @@ type CityDestination = {
 
 const programs: Program[] = [
   {
-    duration: '1-2 Weeks',
+    duration: '1–2 Weeks',
     grades: 'Grades 3–12',
     title: 'School Immersion Programs',
     description:
@@ -52,7 +52,7 @@ const programs: Program[] = [
     overlay: 'light',
   },
   {
-    duration: '5–10 DAYS',
+    duration: '5–10 Days',
     grades: 'Grades 3–12',
     title: 'Travel to China Program',
     description:
@@ -63,7 +63,7 @@ const programs: Program[] = [
     overlay: 'medium',
   },
   {
-    duration: '1–2 WEEKS',
+    duration: '1–4 Weeks',
     grades: 'Grades 3–12',
     title: 'Chinese Language Programs',
     description:
@@ -79,22 +79,22 @@ const trustItems = [
   {
     icon: 'book-open-exact.svg',
     title: 'Curriculum-Aligned',
-    text: 'Every trip is intentionally designed with robust educational outcomes aligned with international standards.',
+    text: 'Each trip is built around clear learning goals and can be aligned with your school’s curriculum.',
   },
   {
     icon: 'users-exact.svg',
     title: 'Experienced Local Guides',
-    text: 'Bilingual professional educators and safety officers accompany every journey, every step of the way.',
+    text: 'Bilingual program leaders and local guides support your group throughout the program.',
   },
   {
     icon: 'shield-exact.svg',
     title: 'Safety First',
-    text: 'Industry-leading risk management protocols with 24/7 localized support and direct communication channels.',
+    text: 'Structured safety and risk management procedures, with 24-hour support where applicable.',
   },
   {
     icon: 'globe-exact.svg',
     title: 'Cultural Depth',
-    text: 'Deep meaningful engagement that goes past sightseeing to facilitate genuine cross-cultural friendships.',
+    text: 'Meaningful engagement beyond sightseeing, with real opportunities for cross-cultural friendship.',
   },
 ]
 
@@ -103,7 +103,7 @@ const testimonials = [
     quote:
       'People here are really kind and happy. I quickly got along well with others. I was worried that I wouldn’t be able to adapt, but when I arrived, I found everyone here so kind. I felt relieved.',
     avatar: 'avatar-merin-morajon.webp',
-    name: 'Miss Merin Morajon',
+    name: 'Merin Morajon',
     meta: 'Student, Grade 10',
     program: 'School Immersion Program',
   },
@@ -111,7 +111,7 @@ const testimonials = [
     quote:
       'The teachers here are really kind and supportive. They’re very understanding of students, and they encourage us to follow our dreams.',
     avatar: 'avatar-sasiya-aeksari.webp',
-    name: 'Master Sasiya Aeksari',
+    name: 'Sasiya Aeksari',
     meta: 'Student, Grade 7',
     program: 'School Immersion Program',
   },
@@ -268,12 +268,12 @@ const languageLocations = [
 ]
 
 const languageFacilities = [
-  { image: 'language-facility-restrooms.webp', alt: 'Campus restroom facilities', label: 'Restrooms' },
-  { image: 'language-facility-dorm-room.webp', alt: 'Student dorm room', label: 'Dormitory' },
+  { image: 'language-facility-restrooms.webp', alt: 'Shared washroom in a student residence', label: 'Shared Washrooms' },
+  { image: 'language-facility-dorm-room.webp', alt: 'Dormitory room with bunk beds', label: 'Bunk-Bed Dormitory' },
   { image: 'language-facility-dining-hall.webp', alt: 'Campus dining hall', label: 'Dining Hall' },
-  { image: 'language-facility-bathroom.webp', alt: 'Student bathroom facilities', label: 'Bathroom' },
+  { image: 'language-facility-bathroom.webp', alt: 'Shower room with toilet in a student residence', label: 'Shower Room' },
   { image: 'language-facility-classroom.webp', alt: 'Maple Leaf classroom', label: 'Classroom' },
-  { image: 'language-facility-student-room.webp', alt: 'Student dormitory room', label: 'Dormitory' },
+  { image: 'language-facility-student-room.webp', alt: 'Dormitory room with loft bed, desk and wardrobe', label: 'Loft-Bed Study Room' },
 ]
 
 const languageHighlights = [
@@ -322,7 +322,7 @@ const sampleLanguageFlow = [
   {
     time: 'Early Afternoon',
     activity: 'Speaking Practice or a School Class',
-    detail: 'Practise conversation in pairs and small groups, or join a selected Maple Leaf class such as AI or sports.',
+    detail: 'Practice conversation in pairs and small groups, or join a selected Maple Leaf class such as AI or sports.',
   },
   {
     time: 'Late Afternoon',
@@ -373,7 +373,7 @@ const languageFaqs = [
 ]
 
 const languageFaqProcess = [
-  ['Program & Quotation', 'Confirm the program concept, itinerary, and quotation.'],
+  ['Program Planning & Quotation', 'Confirm the program concept, itinerary, and quotation.'],
   ['Resource Reservation', 'Secure the required Maple Leaf campus and local program resources.'],
   ['Student Recruitment', 'Launch enrollment and recruitment through the school or partner organization.'],
   ['Final Confirmation & Contract', 'Confirm the final number of participants and complete the agreement.'],
@@ -408,7 +408,7 @@ const culturalHighlights = [
 ]
 
 const culturalDestinations = [
-  { name: 'Beijing', image: '/images/travel-destinations/beijing.webp', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighbourhoods and contemporary cultural life.' },
+  { name: 'Beijing', image: '/images/travel-destinations/beijing.webp', imagePosition: 'center 55%', levels: 'History · Heritage · National Culture', focus: 'Imperial China & Living Traditions', description: 'Walk through centuries of history while exploring celebrated landmarks, traditional neighborhoods and contemporary cultural life.' },
   { name: 'Xi’an', image: '/images/travel-destinations/xian.jpg', imagePosition: 'center 40%', levels: 'Archaeology · Silk Road · Ancient China', focus: 'Origins & Exchange', description: 'Discover the Terracotta Warriors, ancient city walls and the cultural exchanges that shaped the Silk Road.' },
   { name: 'Shanghai', image: '/images/travel-destinations/shanghai.webp', imagePosition: 'center 58%', levels: 'Architecture · Design · Modern China', focus: 'Tradition Meets Innovation', description: 'Explore a global city where historic districts, creative industries and contemporary Chinese culture sit side by side.' },
   { name: 'Chengdu & Chongqing', images: ['/images/travel-destinations/chengdu.webp', '/images/travel-destinations/chongqing.webp'], levels: 'Food · Folk Culture · Regional Life', focus: 'Southwest China', description: 'Experience distinctive food traditions, dramatic cityscapes and the relaxed rhythms of life in southwest China.' },
@@ -862,7 +862,7 @@ function JourneyMap() {
         <div>
           <Label>Historical Archive</Label>
           <h2>Our Past Journeys</h2>
-          <p>With 30 years of operations, we have maintained a visual journal of our cultural bridges built.</p>
+          <p>Videos and photos from the school groups we have welcomed across China.</p>
         </div>
         <a className="map-pill" href="/past-programs">
           View Past Programs
@@ -895,8 +895,8 @@ function Testimonials() {
     <section className="testimonial-section">
       <div className="testimonial-header">
         <Label>Participant Testimonials</Label>
-        <h2>Stories From The Road</h2>
-        <p>Listen directly to how stepping outside home comfort zones has redefined directions for students and educators.</p>
+        <h2>Stories from the Road</h2>
+        <p>Students describe, in their own words, what it was like to step outside their comfort zone in China.</p>
       </div>
       <div className="testimonial-grid">
         {testimonials.map((item) => (
@@ -955,7 +955,7 @@ function Footer() {
           <a href="/past-programs">Past Programs</a>
         </div>
         <div className="footer-col social-col">
-          <h3>Follow Our Trails</h3>
+          <h3>Follow Us</h3>
           <div className="social-links">
             <a
               href="https://www.youtube.com/@mapleleafedutravel"
@@ -1133,7 +1133,7 @@ function ChineseLanguageProgramsPage() {
         <div className="language-hero-copy">
           <Label>Chinese Language Program</Label>
           <h1>Build Real Mandarin Skills in China</h1>
-          <p>A Chinese language program for students aged 10+, with group classes, cultural activities and guided trips at Maple Leaf campuses.</p>
+          <p>A Chinese language program for students in Grades 3–12, with group classes, cultural activities and guided trips at Maple Leaf campuses.</p>
         </div>
         <div className="language-hero-image">
           <picture>
@@ -1160,7 +1160,7 @@ function ChineseLanguageProgramsPage() {
           <strong>Program Overview</strong>
           <h2>Learn Chinese at Maple Leaf Campuses</h2>
           <p>
-            Learn with MAPLE LEAF CHINESE in an immersive school environment, where structured lessons connect naturally
+            Learn with Maple Leaf Chinese in an immersive school environment, where structured lessons connect naturally
             with everyday life and cultural experiences in China.
           </p>
         </div>
@@ -1169,7 +1169,7 @@ function ChineseLanguageProgramsPage() {
       <section className="language-highlights">
         <div className="language-highlights-header">
           <Label>Program Highlights</Label>
-          <h2>Ages 10+ · All Levels</h2>
+          <h2><span style={{ whiteSpace: 'nowrap' }}>Grades 3–12</span> · All Levels</h2>
         </div>
         <div className="language-highlights-grid">
           {languageHighlights.map((highlight) => (
@@ -1291,7 +1291,7 @@ function ChineseLanguageProgramsPage() {
       <section className="language-program-info">
         <div className="language-length-card">
           <span>Program Length</span>
-          <strong>2–4 Weeks</strong>
+          <strong>1–4 Weeks</strong>
         </div>
         <div className="language-included">
           <h2>What’s Included</h2>
@@ -1647,7 +1647,7 @@ function TravelToChinaProgramPage() {
         </div>
       </section>
 
-      <section className="immersion-highlights"><div className="immersion-section-heading"><Label>Program Highlights</Label><h2>Program Highlights</h2></div><div className="immersion-highlight-grid">
+      <section className="immersion-highlights"><div className="immersion-section-heading"><Label>Program Highlights</Label><h2>Why Schools Choose This Program</h2></div><div className="immersion-highlight-grid">
         {culturalHighlights.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
       </div></section>
 
@@ -1680,7 +1680,7 @@ function TravelToChinaProgramPage() {
         <details><summary><span>What is the process for arranging a program?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer">
           <p>The typical process includes four steps:</p>
           <ol className="immersion-faq-steps">
-            <li><strong>Program &amp; Quotation</strong><span>Confirm the program concept, proposed itinerary and quotation.</span></li>
+            <li><strong>Program Planning &amp; Quotation</strong><span>Confirm the program concept, proposed itinerary and quotation.</span></li>
             <li><strong>Resource Reservation</strong><span>Secure the required Maple Leaf campus capacity and relevant local program resources.</span></li>
             <li><strong>Student Recruitment</strong><span>Launch student recruitment through the participating school or partner organization.</span></li>
             <li><strong>Final Confirmation &amp; Contract</strong><span>Confirm the final number of participants, finalize program arrangements and complete the formal agreement.</span></li>

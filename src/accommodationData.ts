@@ -202,10 +202,10 @@ export const accommodationCampuses = [
       {
         "src": "/images/accommodation/wuhan-2.webp",
         "thumbnail": "/images/accommodation/wuhan-2-thumb.webp",
-        "caption": "Ice sports centre",
+        "caption": "Ice sports center",
         "width": 1440,
         "height": 1080,
-        "alt": "Wuhan — Ice sports centre"
+        "alt": "Wuhan — Ice sports center"
       }
     ]
   }

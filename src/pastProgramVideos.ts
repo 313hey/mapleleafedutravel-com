@@ -44,7 +44,7 @@ export const videos: ProgramVideo[] = [
   {
     "youtubeId": "Xubv3BWIqnc",
     "title": "In Their Own Words",
-    "description": "Students share favourite moments and new friendships from their time in China.",
+    "description": "Students share favorite moments and new friendships from their time in China.",
     "location": "China",
     "poster": "/posters/Xubv3BWIqnc.jpg",
     "duration": "1:31"

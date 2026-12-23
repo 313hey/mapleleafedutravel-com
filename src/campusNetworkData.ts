@@ -90,7 +90,7 @@ export const featuredCampuses: readonly FeaturedCampus[] = [
   featuredCampus('Chongqing', 'Chongqing, China', [678, 697], chongqing),
   featuredCampus('Wuhan', 'Hubei, China', [793, 677], wuhan),
   featuredCampus('Shanghai', 'Shanghai, China', [898, 649], shanghai),
-  featuredCampus('Hainan (Haikou)', 'Haifeng & Jiangdong · Hainan, China', [727, 879], hainan),
+  featuredCampus('Hainan (Haikou)', 'Haikou · Hainan, China', [727, 879], hainan),
   featuredCampus('Dalian', 'Liaoning, China', [888, 502], dalian),
 ]
 
