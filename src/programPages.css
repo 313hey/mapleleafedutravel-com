@@ -118,6 +118,8 @@
     -webkit-overflow-scrolling: touch;
   }
   .language-sample .language-flow::-webkit-scrollbar { display: none; }
+  /* The School Immersion page narrows its margins to 20px on the smallest phones */
+  .school-immersion-page .language-sample .language-flow { --bleed: var(--school-inset-start); }
   .language-sample .language-flow article { flex: 0 0 78%; scroll-snap-align: start; background: var(--cream); border-radius: 0 0 14px 14px; }
   .language-sample .language-flow article { padding: 16px 18px 18px; border-top-width: 2px; }
   .language-sample .language-flow span { margin-bottom: 6px; font-size: 11px; }
@@ -132,3 +134,27 @@
   .other-programs { padding-top: 72px; padding-bottom: 80px; }
   .other-programs .program-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- One type scale on all three program pages ---------- */
+
+/* Hero titles: the site-wide size (Travel was smaller) */
+.site-page .cultural-hero h1 { max-width: 760px; font-size: clamp(40px, 6vw, 88px); line-height: 1.04; }
+.site-page .cultural-hero h1 span { display: inline; white-space: normal; }
+
+/* Hero intro text */
+.site-page :is(.immersion-hero-copy, .language-hero-copy) > p { font-size: 19px; line-height: 1.5; }
+
+/* Section titles: the site-wide 56px / 32px (School Immersion was 60 / 42) */
+.school-immersion-page { --school-heading-size: clamp(32px, 4.2vw, 56px); }
+@media (max-width: 720px) {
+  .school-immersion-page { --school-heading-size: 32px; }
+}
+.other-programs-heading h2 { font-weight: 600; }
+.other-programs .section-label p { font-size: 15px; }
+
+/* Intro paragraphs */
+.language-overview-copy p,
+.language-maple-leaf-chinese-copy > p { font-size: 16px; line-height: 1.65; }
+
+/* FAQ questions: 22px on desktop, 19px on phones (Chinese was 25px) */
+.language-faq-list summary { font-size: clamp(19px, 1.6vw, 22px); }
