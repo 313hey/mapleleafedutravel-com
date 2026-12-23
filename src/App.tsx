@@ -4,7 +4,7 @@ import AccommodationPage from './AccommodationPage'
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import './SchoolImmersionPage.css'
-import CampusNetwork from './CampusNetwork'
+import CampusPicker from './CampusPicker'
 import CampusLifeGallery from './CampusLifeGallery'
 import StudentSupportSection from './StudentSupportSection'
 import MotionSystem from './MotionSystem'
@@ -1448,7 +1448,7 @@ function SchoolImmersionProgramsPage() {
         </p>
       </section>
 
-      <CampusNetwork />
+      <CampusPicker />
 
       <CampusLifeGallery />
 

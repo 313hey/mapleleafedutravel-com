@@ -14,7 +14,7 @@ const revealSelectors = [
   '.program-card', '.trust-card', '.city-destination',
   '.immersion-learning article', '.immersion-location-grid article',
   '.language-location-card', '.language-facility-item',
-  '.campus-network-grid article', '.campus-life-grid figure',
+  '.campus-network-grid article', '.campus-picker-card', '.campus-life-grid figure',
   '.accommodation-campus',
 ].join(', ')
 
