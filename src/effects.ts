@@ -1,7 +1,7 @@
 /* Scroll- and pointer-driven effects layered on top of MotionSystem.
    Only started when motion is allowed (MotionSystem checks prefers-reduced-motion). */
 
-const tiltSelector = '.program-card-link, .trust-card, .language-facility-item, .campus-network-grid article, .language-highlight-item, .city-destination, .immersion-location-grid article'
+const tiltSelector = '.program-card-link, .trust-card, .language-facility-item, .campus-picker-card, .language-highlight-item, .city-destination, .immersion-location-grid article'
 
 function formatCount(value: number, template: string) {
   const digits = Math.round(value).toString()
@@ -138,7 +138,7 @@ function startScrollEffects(root: HTMLElement, cleanups: Array<() => void>) {
 
 const fillSelector = [
   '.moments-copy h2', '.programs-header h2', '.city-header h2', '.trust-header h2', '.journey-header h2',
-  '.testimonial-header h2', '.immersion-learning-heading h2', '.campus-network-heading h2',
+  '.testimonial-header h2', '.immersion-learning-heading h2', '.campus-picker-heading h2',
   '.campus-life-heading h2', '.language-section-header h2', '.language-highlights-header h2',
   '.language-maple-leaf-chinese-copy h2', '.cultural-structure h2', '.accommodation-campus h2',
   '.immersion-section-heading h2',

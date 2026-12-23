@@ -1,5 +1,4 @@
 .campus-picker {
-  padding: clamp(80px, 9vw, 128px) var(--content-inset);
   scroll-margin-top: var(--nav-height);
 }
 
@@ -108,23 +107,20 @@
 }
 
 @media (max-width: 1024px) {
-  .campus-picker { padding-inline: 32px; }
   .campus-picker-heading { grid-template-columns: 1fr; }
   .campus-picker-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
-  .campus-picker { padding-inline: 0; }
-  .campus-picker-heading,
-  .campus-picker-swipe,
-  .campus-picker-note { padding-inline: 24px; }
   .campus-picker-list {
+    --bleed: var(--school-inset-start, 24px);
     display: flex;
     gap: 14px;
-    padding: 0 24px 4px;
+    margin-inline: calc(-1 * var(--bleed));
+    padding: 0 var(--bleed) 4px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 24px;
+    scroll-padding-inline: var(--bleed);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }

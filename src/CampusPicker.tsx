@@ -7,7 +7,7 @@ import './CampusPicker.css'
 export default function CampusPicker() {
   return (
     <section className="campus-picker" id="campus-network" aria-labelledby="campus-picker-title">
-      <header className="campus-picker-heading campus-network-heading">
+      <header className="campus-picker-heading">
         <div>
           <div className="section-label"><span aria-hidden="true" /><p>Our Campus Network</p></div>
           <h2 id="campus-picker-title">Choose Your Campus</h2>

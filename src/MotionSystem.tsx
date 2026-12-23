@@ -9,12 +9,12 @@ const revealSelectors = [
   '.language-maple-leaf-chinese-copy', '.language-section-header',
   '.language-facilities-header', '.language-faq-header',
   '.immersion-section-heading', '.immersion-learning-heading', '.immersion-intro-image',
-  '.campus-network-heading', '.campus-life-heading',
+  '.campus-picker-heading', '.campus-life-heading',
   '.student-support-heading', '.accommodation-campus-heading',
   '.program-card', '.trust-card', '.city-destination',
   '.immersion-learning article', '.immersion-location-grid article',
   '.language-location-card', '.language-facility-item',
-  '.campus-network-grid article', '.campus-picker-card', '.campus-life-grid figure',
+  '.campus-picker-card', '.campus-life-grid figure',
   '.accommodation-campus',
 ].join(', ')
 
