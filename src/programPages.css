@@ -1,0 +1,134 @@
+/* Shared parts of the three program pages: at-a-glance bar,
+   sample schedule and links to the other programs. */
+
+.program-facts {
+  padding: 34px var(--content-inset);
+  background: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.program-facts dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.program-facts dl > div {
+  min-width: 0;
+  padding: 4px 28px;
+  border-left: 1px solid rgba(0, 0, 0, .1);
+}
+
+.program-facts dl > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.program-facts dt {
+  margin-bottom: 10px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.program-facts dd { margin: 0; }
+
+.program-facts dd strong {
+  display: block;
+  color: var(--deep);
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.program-facts dd span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* The typical-day design, reused on the other program pages */
+.program-sample .language-section-header { margin-bottom: 40px; }
+.program-sample .language-section-header p { max-width: 680px; }
+
+/* Program length now sits in the at-a-glance bar */
+.language-program-info { grid-template-columns: 1fr; }
+
+.other-programs {
+  padding: 104px var(--content-inset) 112px;
+  background: var(--cream);
+}
+
+.other-programs-heading { margin-bottom: 40px; }
+
+.other-programs-heading h2 { margin: 0; }
+
+.other-programs-heading p {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.other-programs .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.language-hero .hero-actions { margin-top: 32px; }
+
+/* Match the side margins of the neighboring sections */
+.school-immersion-page > :is(.program-facts, .program-sample, .other-programs) {
+  padding-inline: var(--school-inset-start) var(--school-inset-end);
+}
+.school-immersion-page > :is(.program-sample, .other-programs) {
+  padding-block: var(--school-section-space);
+}
+
+@media (max-width: 1024px) {
+  .site-page:not(.school-immersion-page) > :is(.program-facts, .program-sample, .other-programs) { padding-left: 32px; padding-right: 32px; }
+  /* The Chinese Language page uses narrower side margins on tablets */
+  .site-page:has(> .language-hero) > :is(.program-facts, .program-sample, .other-programs, .immersion-day) { padding-left: 24px; padding-right: 24px; }
+  .program-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .program-facts dl > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+@media (max-width: 720px) {
+  .site-page:not(.school-immersion-page) > :is(.program-facts, .program-sample, .other-programs) { padding-left: 24px; padding-right: 24px; }
+}
+
+@media (max-width: 640px) {
+  /* Sample day / week / itinerary: compact cards on phones */
+  .program-sample .language-section-header { margin-bottom: 24px; }
+  .language-sample .language-flow {
+    --bleed: 24px;
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--bleed));
+    padding: 0 var(--bleed) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--bleed);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .language-sample .language-flow::-webkit-scrollbar { display: none; }
+  .language-sample .language-flow article { flex: 0 0 78%; scroll-snap-align: start; background: var(--cream); border-radius: 0 0 14px 14px; }
+  .language-sample .language-flow article { padding: 16px 18px 18px; border-top-width: 2px; }
+  .language-sample .language-flow span { margin-bottom: 6px; font-size: 11px; }
+  .language-sample .language-flow strong { font-size: 18px; line-height: 1.2; }
+  .language-sample .language-flow p { margin-top: 5px; font-size: 14px; line-height: 1.45; }
+  .program-facts { padding-top: 24px; padding-bottom: 24px; }
+  .program-facts dl { column-gap: 0; row-gap: 18px; }
+  .program-facts dl > div { padding: 0 0 0 14px; }
+  .program-facts dt { margin-bottom: 6px; font-size: 11px; }
+  .program-facts dd strong { font-size: 17px; }
+  .program-facts dd span { font-size: 12px; }
+  .other-programs { padding-top: 72px; padding-bottom: 80px; }
+  .other-programs .program-grid { grid-template-columns: 1fr; }
+}

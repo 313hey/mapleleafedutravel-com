@@ -17,6 +17,7 @@ import { srcSetFor } from './responsiveImages'
 import NotFoundPage from './NotFoundPage'
 import './theme.css'
 import './effects.css'
+import './programPages.css'
 import './compactMobile.css'
 
 const asset = (name: string) => `/figma-assets/${name}`
@@ -341,6 +342,74 @@ const sampleLanguageFlow = [
   },
 ]
 
+const immersionSampleWeek: ScheduleItem[] = [
+  {
+    time: 'Day 1',
+    activity: 'Arrival and Welcome',
+    detail: 'Airport pickup, settling into the campus residence or hotel, and a welcome dinner.',
+  },
+  {
+    time: 'Day 2',
+    activity: 'Orientation and Buddies',
+    detail: 'A campus tour, meeting Maple Leaf student buddies and a first Chinese lesson.',
+  },
+  {
+    time: 'Days 3–4',
+    activity: 'Classes on Campus',
+    detail: 'Selected classes with Maple Leaf students in the morning; workshops, sports or clubs in the afternoon.',
+  },
+  {
+    time: 'Day 5',
+    activity: 'Culture Day',
+    detail: 'Hands-on Chinese culture such as calligraphy, tea or paper cutting, and a sports or performance exchange.',
+  },
+  {
+    time: 'Day 6',
+    activity: 'City Discovery',
+    detail: 'Supervised visits to local landmarks and, where available, a university or technology company.',
+  },
+  {
+    time: 'Day 7',
+    activity: 'Farewell and Departure',
+    detail: 'A reflection activity, farewells with buddies and the airport transfer.',
+  },
+]
+
+const travelSampleItinerary: ScheduleItem[] = [
+  {
+    time: 'Day 1 · Beijing',
+    activity: 'Arrive in Beijing',
+    detail: 'Airport pickup, hotel check-in and a welcome dinner.',
+  },
+  {
+    time: 'Day 2 · Beijing',
+    activity: 'Imperial Beijing',
+    detail: 'Tiananmen Square and the Forbidden City, then an afternoon in the hutongs.',
+  },
+  {
+    time: 'Day 3 · Beijing',
+    activity: 'The Great Wall',
+    detail: 'Walk a section of the Great Wall, then a calligraphy or kung fu workshop.',
+  },
+  {
+    time: 'Day 4 · Xi’an',
+    activity: 'High-Speed Train to Xi’an',
+    detail: 'Travel to Xi’an by high-speed train and explore the ancient city wall.',
+  },
+  {
+    time: 'Day 5 · Xi’an',
+    activity: 'The Terracotta Warriors',
+    detail: 'Visit the Terracotta Army, then a dumpling-making workshop.',
+  },
+  {
+    time: 'Days 6–7 · Shanghai',
+    activity: 'Modern China and Departure',
+    detail: 'Fly to Shanghai for the Bund and Yu Garden, a visit to a Maple Leaf campus, then the airport transfer.',
+  },
+]
+
+const languagePastProgramVideos = ['tVKGH8G0Yi0', 'Xubv3BWIqnc', 'dDp5hMow-Rg']
+
 const languageFaqs = [
   {
     question: 'Can students with no prior Chinese experience join?',
@@ -429,6 +498,88 @@ function Label({ children }: { children: string }) {
       <span />
       <p>{children}</p>
     </div>
+  )
+}
+
+type Fact = { label: string; value: string; note?: string }
+
+const immersionFacts: Fact[] = [
+  { label: 'Grades', value: 'Grades 3–12', note: 'Primary to high school' },
+  { label: 'Duration', value: '7–14 days' },
+  { label: 'Group Size', value: 'From 20 students' },
+  { label: 'Accommodation', value: 'Campus boarding or hotel' },
+]
+
+const travelFacts: Fact[] = [
+  { label: 'Grades', value: 'Grades 3–12' },
+  { label: 'Duration', value: '5–10 days' },
+  { label: 'Group Size', value: '20–50 students', note: '1:8–1:10 staff-to-student ratio' },
+  { label: 'Accommodation', value: 'Hotel or campus residence', note: 'Twin rooms in hotels, four-bed rooms on campus' },
+]
+
+const languageFacts: Fact[] = [
+  { label: 'Grades', value: 'Grades 3–12', note: 'All Chinese levels' },
+  { label: 'Duration', value: '1–4 weeks' },
+  { label: 'Lessons', value: '20 hours a week', note: 'Small classes with Maple Leaf Chinese' },
+  { label: 'Accommodation', value: 'Supervised campus residence' },
+]
+
+function ProgramFacts({ facts, id }: { facts: Fact[]; id?: string }) {
+  return (
+    <section className="program-facts" id={id} aria-label="Program at a glance">
+      <dl>
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd>
+              <strong>{fact.value}</strong>
+              {fact.note ? <span>{fact.note}</span> : null}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+type ScheduleItem = { time: string; activity: string; detail: string }
+
+function SampleSchedule({ label, title, intro, items }: { label: string; title: string; intro: string; items: ScheduleItem[] }) {
+  return (
+    <section className="language-sample program-sample">
+      <div className="language-section-header">
+        <Label>{label}</Label>
+        <h2>{title}</h2>
+        <p>{intro}</p>
+      </div>
+      <div className="language-flow">
+        {items.map((item) => (
+          <article key={item.time}>
+            <span>{item.time}</span>
+            <strong>{item.activity}</strong>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+      <p className="swipe-hint" aria-hidden="true">Swipe to see more</p>
+    </section>
+  )
+}
+
+function OtherPrograms({ current }: { current: string }) {
+  return (
+    <section className="other-programs" aria-labelledby="other-programs-title">
+      <div className="other-programs-heading">
+        <Label>More Programs</Label>
+        <h2 id="other-programs-title">Explore Our Other Programs</h2>
+        <p>Programs can also be combined into one trip, for example school immersion with Chinese lessons.</p>
+      </div>
+      <div className="program-grid">
+        {programs.filter((program) => program.href !== current).map((program) => (
+          <ProgramCard key={program.title} program={program} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -1125,6 +1276,17 @@ function ChineseLanguageProgramsPage() {
   }, [activeFacilityIndex])
 
   const activeFacility = activeFacilityIndex === null ? null : languageFacilities[activeFacilityIndex]
+  const languageEnquiry = enquiryMailto('Enquiry: Chinese Language Program', 'Chinese Language Program')
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!activeVideoId) return
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveVideoId(null)
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [activeVideoId])
 
   return (
     <>
@@ -1134,6 +1296,10 @@ function ChineseLanguageProgramsPage() {
           <Label>Chinese Language Program</Label>
           <h1>Build Real Mandarin Skills in China</h1>
           <p>A Chinese language program for students in Grades 3–12, with group classes, cultural activities and guided trips at Maple Leaf campuses.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#learn-across-china">Explore Locations</a>
+            <a className="button-secondary" href={languageEnquiry}>Plan Your Program</a>
+          </div>
         </div>
         <div className="language-hero-image">
           <picture>
@@ -1142,6 +1308,8 @@ function ChineseLanguageProgramsPage() {
           </picture>
         </div>
       </section>
+
+      <ProgramFacts facts={languageFacts} />
 
       <section className="language-overview">
         <div className="language-overview-collage" aria-label="Chinese language learning moments">
@@ -1169,7 +1337,7 @@ function ChineseLanguageProgramsPage() {
       <section className="language-highlights">
         <div className="language-highlights-header">
           <Label>Program Highlights</Label>
-          <h2><span style={{ whiteSpace: 'nowrap' }}>Grades 3–12</span> · All Levels</h2>
+          <h2>What Every Student Gets</h2>
         </div>
         <div className="language-highlights-grid">
           {languageHighlights.map((highlight) => (
@@ -1205,7 +1373,14 @@ function ChineseLanguageProgramsPage() {
         </div>
       </section>
 
-      <section className="language-locations">
+      <SampleSchedule
+        label="Sample Learning Experience"
+        title="A Typical Day at Maple Leaf"
+        intro="A sample weekday on campus. Timings and activities vary by campus, season and program."
+        items={sampleLanguageFlow}
+      />
+
+      <section className="language-locations" id="learn-across-china">
         <div className="language-section-header">
           <Label>Available Locations</Label>
           <h2>Learn Across China</h2>
@@ -1289,10 +1464,6 @@ function ChineseLanguageProgramsPage() {
       ) : null}
 
       <section className="language-program-info">
-        <div className="language-length-card">
-          <span>Program Length</span>
-          <strong>1–4 Weeks</strong>
-        </div>
         <div className="language-included">
           <h2>What’s Included</h2>
           <div className="language-included-columns">
@@ -1310,22 +1481,22 @@ function ChineseLanguageProgramsPage() {
         </div>
       </section>
 
-      <section className="language-sample">
-        <div className="language-section-header">
-          <Label>Sample Learning Experience</Label>
-          <h2>A Typical Day at Maple Leaf</h2>
-          <p>A sample weekday on campus. Timings and activities vary by campus, season and program.</p>
+      <section className="immersion-day immersion-past-programs">
+        <div className="immersion-section-heading">
+          <Label>Past Programs</Label>
+          <h2>Previous Student Experiences</h2>
         </div>
-        <div className="language-flow">
-          {sampleLanguageFlow.map((item) => (
-            <article key={item.time}>
-              <span>{item.time}</span>
-              <strong>{item.activity}</strong>
-              <p>{item.detail}</p>
-            </article>
-          ))}
-        </div>
+        <PastVideoCards ids={languagePastProgramVideos} onPlay={(id) => setActiveVideoId(id)} />
       </section>
+
+      {activeVideoId && (
+        <div className="immersion-video-modal" role="dialog" aria-modal="true" aria-label="YouTube video player" onClick={() => setActiveVideoId(null)}>
+          <div className="immersion-video-modal-inner" onClick={(event) => event.stopPropagation()}>
+            <button className="immersion-video-close" type="button" aria-label="Close video" onClick={() => setActiveVideoId(null)}>×</button>
+            <div className="immersion-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&rel=0`} title="Past program video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
+          </div>
+        </div>
+      )}
 
       <section className="language-faq">
         <div className="language-faq-header">
@@ -1362,6 +1533,8 @@ function ChineseLanguageProgramsPage() {
         </div>
       </section>
 
+      <OtherPrograms current="/programs/chinese-language" />
+
       <section className="language-cta">
         <h2>
           Plan a Chinese Language Program{' '}
@@ -1373,8 +1546,8 @@ function ChineseLanguageProgramsPage() {
           <br />
           We’ll help you build a suitable program.
         </p>
-        <a className="button-primary" href={enquiryMailto('Enquiry: Chinese Language Program', 'Chinese Language Program')}>
-          Send an Enquiry
+        <a className="button-primary" href={languageEnquiry}>
+          Plan Your Program
         </a>
       </section>
       <Footer />
@@ -1424,6 +1597,8 @@ function SchoolImmersionProgramsPage() {
         </div>
       </section>
 
+      <ProgramFacts facts={immersionFacts} />
+
       <section className="immersion-intro school-immersion-intro" id="overview">
         <div>
           <Label>Program Overview</Label>
@@ -1442,27 +1617,10 @@ function SchoolImmersionProgramsPage() {
           <p className="immersion-intro-lede">
             Experience authentic school life, build international friendships and discover China beyond the classroom.
           </p>
-          <div className="immersion-glance">
-            <h3>Program at a Glance</h3>
-            <dl>
-              <div>
-                <dt>Designed For</dt>
-                <dd>International K–12 school groups</dd>
-              </div>
-              <div>
-                <dt>Recommended Age</dt>
-                <dd>Primary to High School</dd>
-              </div>
-              <div>
-                <dt>Recommended Duration</dt>
-                <dd>7–14 Days</dd>
-              </div>
-              <div>
-                <dt>Group Size</dt>
-                <dd>From 20 Students</dd>
-              </div>
-            </dl>
-          </div>
+          <p>
+            Students join selected Maple Leaf classes, take part in campus life alongside local students and explore the
+            city beyond the school gates.
+          </p>
         </div>
       </section>
 
@@ -1487,6 +1645,13 @@ function SchoolImmersionProgramsPage() {
           Every program is tailored to the group’s age, academic interests, destination, travel dates and learning goals.
         </p>
       </section>
+
+      <SampleSchedule
+        label="Sample Program"
+        title="A Sample Week on Campus"
+        intro="A sample one-week program. Activities, order and timings vary by campus, season and group."
+        items={immersionSampleWeek}
+      />
 
       <CampusPicker />
 
@@ -1597,11 +1762,13 @@ function SchoolImmersionProgramsPage() {
         </div>
       </section>
 
+      <OtherPrograms current="/programs/school-immersion" />
+
       <section className="immersion-cta" id="school-immersion-inquiry">
         <Label>Build Your Program</Label>
         <h2>Bring Your Students into a Real Chinese School</h2>
         <p>Tell us your preferred dates, group size, student ages and learning goals. Our team will recommend a suitable campus and program format.</p>
-        <a className="button-primary" href={enquiryMailto('Enquiry: School Immersion Program', 'School Immersion Program')}>Send an Enquiry</a>
+        <a className="button-primary" href={enquiryMailto('Enquiry: School Immersion Program', 'School Immersion Program')}>Plan Your Program</a>
       </section>
       <Footer />
       <FloatingContactBar />
@@ -1637,19 +1804,24 @@ function TravelToChinaProgramPage() {
         </div>
       </section>
 
-      <section className="immersion-intro" id="overview">
-        <div><h2>Program Structure</h2><img loading="lazy" decoding="async" className="immersion-intro-image" src="/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.webp" srcSet={srcSetFor('/images/travel-to-china/cc228eec4f359857f5a32a1ea6de5b1c.webp')} sizes="(max-width: 480px) 100vw, 70vw" alt="Students exploring Chinese culture in traditional clothing" /></div>
-        <div className="cultural-structure-grid">
-          <article><span>01</span><h3><strong>20–50</strong> Students per Group</h3><p>Suitable for school groups of different sizes.</p></article>
-          <article><span>02</span><h3><strong>1:8–1:10</strong> Student–Staff Ratio</h3><p>Close supervision and dedicated support throughout the program.</p></article>
-          <article><span>03</span><h3>Hotel | <strong>Twin Sharing</strong></h3><p>2 students per room</p></article>
-          <article><span>04</span><h3>Maple Leaf Residence | <strong>Quad Sharing</strong></h3><p>4 students per room</p></article>
-        </div>
-      </section>
+      <ProgramFacts facts={travelFacts} id="overview" />
 
       <section className="immersion-highlights"><div className="immersion-section-heading"><Label>Program Highlights</Label><h2>Why Schools Choose This Program</h2></div><div className="immersion-highlight-grid">
         {culturalHighlights.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
       </div></section>
+
+      <SampleSchedule
+        label="Sample Itinerary"
+        title="Seven Days in China"
+        intro="A sample route through Beijing, Xi’an and Shanghai. Every itinerary is built around your school’s dates, interests and learning goals."
+        items={travelSampleItinerary}
+      />
+
+      <section className="immersion-locations"><div className="immersion-section-heading"><Label>Featured Destinations</Label><h2>Choose Your China</h2><p>Build a focused single-city experience or connect several destinations to compare China’s diverse regional cultures.</p></div><div className="immersion-location-grid">
+        {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img loading="lazy" decoding="async" src={image} srcSet={srcSetFor(image)} sizes="(max-width: 480px) 40vw, 25vw" alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} />)}</div> : <img loading="lazy" decoding="async" src={location.image} srcSet={srcSetFor(location.image)} sizes="(max-width: 480px) 80vw, 50vw" alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
+      </div><p className="swipe-hint" aria-hidden="true">Swipe to see all {culturalDestinations.length} destinations</p><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
+
+      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img loading="lazy" decoding="async" src={asset('city-hong-kong.webp')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
 
       <section className="immersion-day immersion-past-programs">
         <div className="immersion-section-heading"><Label>Past Programs</Label><h2>Previous Student Experiences</h2></div>
@@ -1664,12 +1836,6 @@ function TravelToChinaProgramPage() {
           </div>
         </div>
       )}
-
-      <section className="immersion-locations"><div className="immersion-section-heading"><Label>Featured Destinations</Label><h2>Choose Your China</h2><p>Build a focused single-city experience or connect several destinations to compare China’s diverse regional cultures.</p></div><div className="immersion-location-grid">
-        {culturalDestinations.map((location) => <article key={location.name}>{location.images ? <div className="cultural-destination-split">{location.images.map((image, index) => <img loading="lazy" decoding="async" src={image} srcSet={srcSetFor(image)} sizes="(max-width: 480px) 40vw, 25vw" alt={index === 0 ? 'Chengdu traditional street' : 'Chongqing skyline and river bridge'} key={image} />)}</div> : <img loading="lazy" decoding="async" src={location.image} srcSet={srcSetFor(location.image)} sizes="(max-width: 480px) 80vw, 50vw" alt={`${location.name} cultural destination`} style={{ objectPosition: location.imagePosition }} />}<h3>{location.name}</h3><p className="immersion-location-levels">{location.levels}</p><p className="immersion-location-focus">{location.focus}</p><p>{location.description}</p></article>)}
-      </div><p className="swipe-hint" aria-hidden="true">Swipe to see all {culturalDestinations.length} destinations</p><div className="immersion-location-footer"><a className="button-primary" href="/#locations">Explore Destinations</a><p>Destination availability and specific experiences may vary by season, group profile and local arrangements.</p></div></section>
-
-      <section className="immersion-included cultural-included"><div className="immersion-support-intro"><Label>What’s Included</Label><h2>Supported from Arrival to Departure</h2><p>Our team brings each cultural journey together with student-ready logistics, trusted local partners and attentive on-the-ground coordination.</p></div><div className="immersion-support-main-image"><img loading="lazy" decoding="async" src={asset('city-hong-kong.webp')} alt="A Chinese cultural travel destination" /></div><div className="immersion-support-list"><p>Program support may include:</p><ul>{culturalSupportItems.map((item) => <li key={item}>{item}</li>)}</ul></div><p className="immersion-support-note">Final inclusions, accommodation, meals, transportation and supervision arrangements will be confirmed in the tailored proposal.</p></section>
 
       <section className="immersion-faq"><div className="immersion-section-heading"><Label>FAQ</Label><h2>Frequently Asked Questions</h2></div><div className="immersion-faq-list">
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
@@ -1687,6 +1853,8 @@ function TravelToChinaProgramPage() {
           </ol>
         </div></details>
       </div></section>
+
+      <OtherPrograms current="/programs/travel-to-china" />
 
       <section className="immersion-cta cultural-cta"><Label>Build Your Journey</Label><h2>Bring Chinese Culture to Life for Your Students</h2><p>Tell us your preferred dates, group size, student ages and learning goals. Our team will design a meaningful cultural journey through China.</p><a className="button-primary" href={travelEnquiry}>Plan Your Program</a></section>
       <Footer />
