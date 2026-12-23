@@ -5,7 +5,7 @@ export default function SummerSchoolFeature() {
   return (
     <section className="summer-feature" aria-labelledby="summer-feature-title">
       <a className="summer-feature-card" href="/summer-school/">
-        <img src="/photos/7-large.webp" alt="" loading="lazy" />
+        <img src="/photos/7-small.webp" srcSet="/photos/7-mini.webp 560w, /photos/7-small.webp 1080w, /photos/7-large.webp 1920w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy" decoding="async" />
         <div className="summer-feature-copy">
           <p className="summer-feature-kicker">New for 2027 · Shanghai</p>
           <h2 id="summer-feature-title">Maple Leaf Global Summer Academy</h2>
