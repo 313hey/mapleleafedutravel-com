@@ -118,4 +118,59 @@
     overflow: hidden;
   }
   .program-card-link .program-copy::after { padding-top: 2px; font-size: 14px; }
+
+  /* School Immersion: Learn. Connect. Discover. as photo-beside-text rows */
+  .immersion-program-steps { gap: 14px; }
+  .immersion-program-steps article {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding-top: 14px;
+  }
+  .immersion-program-steps img {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+  }
+  .immersion-program-step-copy { padding: 0; }
+  .immersion-program-steps h3 {
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 6px;
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .immersion-program-steps h3 > span { font-size: 13px; }
+  .immersion-program-steps p { font-size: 14px; line-height: 1.5; }
+  .immersion-program-note { padding-right: 0; }
+
+  /* Chinese Language: Learn Across China, featured campus then two columns */
+  .language-location-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 14px 12px;
+  }
+  .language-location-card:first-child,
+  .language-location-card:not(:first-child) { grid-column: auto; grid-row: auto; }
+  .language-location-card:first-child { grid-column: 1 / -1; }
+  .language-location-card div { aspect-ratio: 4 / 3; }
+  .language-location-card:first-child div { aspect-ratio: 16 / 9; }
+  .language-location-card h3 { margin-top: 8px; font-size: 16px; }
+  .language-location-card:first-child h3 { font-size: 20px; }
+
+  /* Chinese Language: Ages 10+ highlights as two-up cards */
+  .language-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .language-highlight-item { padding: 18px 16px 20px; }
+  .language-highlight-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .language-highlight-accent { margin-bottom: 12px; }
+  .language-highlight-item h3 { font-size: 18px; line-height: 1.2; }
+  .language-highlight-item p { margin-top: 6px; font-size: 13px; line-height: 1.45; }
+
+  /* Travel: Program Highlights, tighter list */
+  .immersion-highlight-grid article { padding: 18px 0 20px; column-gap: 10px; grid-template-columns: 30px minmax(0, 1fr); }
+  .immersion-highlight-grid h3 { margin-bottom: 6px; font-size: 21px; }
+  .immersion-highlight-grid p { font-size: 14px; line-height: 1.55; }
 }
