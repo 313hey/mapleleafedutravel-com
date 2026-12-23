@@ -50,7 +50,7 @@ const programPages = [
       { href: '/figma-assets/program-language-exact.webp', media: '(min-width: 481px)' },
     ],
     title: 'Learn Chinese in China: Student Programs',
-    description: 'Chinese language programs in China for students aged 10+: Mandarin classes, cultural activities and guided trips at Maple Leaf campuses, all levels.',
+    description: 'Chinese language programs in China for students in Grades 3–12: Mandarin classes, cultural activities and guided trips at Maple Leaf campuses, all levels.',
   },
 ];
 
