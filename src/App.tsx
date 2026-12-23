@@ -1402,6 +1402,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-facilities">
         <div className="language-facilities-header">
+          <Label>Campus Life</Label>
           <h2>Campus Facilities</h2>
         </div>
         <div className="language-facilities-gallery">
@@ -1465,6 +1466,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-program-info">
         <div className="language-included">
+          <Label>Program Details</Label>
           <h2>What’s Included</h2>
           <div className="language-included-columns">
             <ul>
@@ -1500,6 +1502,7 @@ function ChineseLanguageProgramsPage() {
 
       <section className="language-faq">
         <div className="language-faq-header">
+          <Label>FAQ</Label>
           <h2>Frequently Asked Questions</h2>
         </div>
         <div className="language-faq-list">
@@ -1536,6 +1539,7 @@ function ChineseLanguageProgramsPage() {
       <OtherPrograms current="/programs/chinese-language" />
 
       <section className="language-cta">
+        <Label>Build Your Program</Label>
         <h2>
           Plan a Chinese Language Program{' '}
           <br />

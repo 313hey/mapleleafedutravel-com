@@ -158,3 +158,30 @@
 
 /* FAQ questions: 22px on desktop, 19px on phones (Chinese was 25px) */
 .language-faq-list summary { font-size: clamp(19px, 1.6vw, 22px); }
+
+/* ---------- Same heading layout on all three program pages ---------- */
+
+/* Section labels are red, as elsewhere on the site */
+.site-page :is(.other-programs, .language-facilities, .language-program-info, .language-faq) .section-label { justify-content: flex-start; }
+.site-page :is(.other-programs, .language-facilities, .language-program-info, .language-faq) .section-label p { color: var(--red); }
+.site-page :is(.other-programs, .language-facilities, .language-program-info, .language-faq) .section-label span { background: var(--red); }
+
+/* FAQ: heading and questions start at the page margin, like every other section */
+.site-page .immersion-faq .immersion-section-heading,
+.site-page .immersion-faq-list,
+.site-page .language-faq-header,
+.site-page .language-faq-list { width: 100%; max-width: none; margin-left: 0; margin-right: 0; text-align: left; }
+.site-page .language-faq-header { margin-bottom: 0; }
+.site-page .language-faq-list { margin-top: clamp(26px, 3vw, 44px); }
+
+/* Chinese highlights heading starts at the margin, like Travel's */
+.site-page .language-highlights-header { max-width: none; margin-left: 0; margin-right: 0; text-align: left; }
+.site-page .language-highlights-header .section-label { justify-content: flex-start; }
+
+/* Other programs: white, so it doesn't merge with the grey FAQ above */
+.other-programs { background: #fff; }
+
+/* Chinese closing section: label centred over the heading, like the other pages */
+.site-page .language-cta .section-label { justify-content: center; margin-bottom: 18px; }
+.site-page .language-cta .section-label p { color: rgba(255, 255, 255, .86); }
+.site-page .language-cta .section-label span { background: rgba(255, 255, 255, .86); }
