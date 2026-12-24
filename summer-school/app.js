@@ -61,7 +61,7 @@ const PLACES=[
  ['City God Temple','The old street and its shops.','weekend/old-street'],
  ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
  ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall'],
- ['Company visit','See a company at work.','weekend/company-visit']
+ ['Company visit','','weekend/company-visit']
 ];
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
 const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
@@ -94,7 +94,7 @@ $('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span
 $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
 $('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
-$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
+$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`).join('');
 /* clips load just before they scroll into view and pause when they leave it */
 {const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){if(!v.src){v.poster=v.dataset.clip+'-poster.jpg';v.src=v.dataset.clip+'.mp4';}v.play().catch(()=>{});}else if(v.src)v.pause();}),{rootMargin:'200px 0px'});
 document.querySelectorAll('#trips video').forEach(v=>{v.muted=true;vo.observe(v);});}
