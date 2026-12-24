@@ -47,6 +47,15 @@ const PKGS=[
  {id:'2w23',len:2,weeks:[1,2],label:'2 weeks · Weeks 2 + 3',dates:'25 July – 9 August',nights:'16 days, 15 nights'},
  {id:'3w',len:3,weeks:[0,1,2],label:'3 weeks · Weeks 1 + 2 + 3',dates:'18 July – 9 August',nights:'23 days, 22 nights'}
 ];
+/* weekend places on the Shanghai page; the day-by-day trips are in TRIPS */
+const PLACES=[
+ ['Lujiazui','Jin Mao Tower and the skywalk.','video:jinmao'],
+ ['The Bund','The riverfront and the city skyline.','bund-skyline.jpg'],
+ ['Shanghai Disneyland','A full day at the park.','disney-castle.jpg'],
+ ['Suzhou','Classical gardens, canals and a boat ride.','suzhou-garden.jpg'],
+ ['Yu Garden','Old streets and traditional Shanghai.','old-street.jpg'],
+ ['Shanghai Jiao Tong University','A visit to a leading Chinese university.','sjtu-gate.jpg']
+];
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
 const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
 const tripsFor=p=>TRIPS_BY_LEN[p.len].map(i=>TRIPS[i][0]);
@@ -78,7 +87,7 @@ $('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span
 $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
 $('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
-$('#trips').innerHTML=TRIPS.map(t=>`<article class="trip rv"><div class="top">${t[3]==='video:jinmao'?`<video src="img/jinmao.mp4" poster="img/jinmao-poster.jpg" muted loop playsinline ${RM?'':'autoplay'} preload="metadata" aria-label="Students at the Jin Mao Tower observation deck"></video>`:`<img src="img/${t[3]}" alt="${t[0]}" loading="lazy">`}</div><div class="tt"><small>${t[1]}</small><h3>${t[0]}</h3></div><p class="who">${t[4]}</p><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${t[2]==='video:jinmao'?`<video src="img/jinmao.mp4" poster="img/jinmao-poster.jpg" muted loop playsinline ${RM?'':'autoplay'} preload="metadata" aria-label="Students at the Jin Mao Tower observation deck"></video>`:`<img src="img/${t[2]}" alt="${t[0]}" loading="lazy">`}</div><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
 const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
 let curWeek=0;
 const showWeek=i=>{curWeek=i;$('#cgrid').innerHTML=COURSES.map(c=>`<div class="cc fade"><small>Week ${i+1} · ${esc(WEEKS[i].name)}</small><h3>${esc(c[0])}</h3><p>${c[1][i]}</p></div>`).join('')+`<div class="cc wide fade">${['Sports','Music','Art'].map((n,k)=>`<div><small>${n}</small>${ARTS[i][k]}</div>`).join('')}</div>`;};
