@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import CampusPhotoGallery from './CampusPhotoGallery'
 import { categories, photos } from './pastProgramPhotos'
 import { videos, type ProgramVideo } from './pastProgramVideos'
@@ -19,8 +19,9 @@ function FeaturedVideos() {
     <section className="past-block films" id="videos">
       <h2>Featured Program Videos</h2>
       <div className="film-grid">
-        {videos.slice(0, limit).map(video => (
-          <button key={video.youtubeId} aria-label={'Play ' + video.title} onClick={() => {
+        {/* All videos are in the page, so search engines can read every title */}
+        {videos.map((video, index) => (
+          <button key={video.youtubeId} hidden={index >= limit} aria-label={'Play ' + video.title} onClick={() => {
             if (window.location.protocol === 'file:') {
               window.open('https://www.youtube.com/watch?v=' + video.youtubeId, '_blank', 'noopener,noreferrer')
               return
@@ -41,7 +42,7 @@ function FeaturedVideos() {
               {video.duration && <span className="film-duration">{video.duration}</span>}
               <span className="immersion-video-play" aria-hidden="true" />
             </span>
-            <span className="past-label">{video.location}</span>
+            <span className="past-label">{[video.group, video.location].filter(Boolean).join(' · ')}</span>
             <strong>{video.title}</strong>
             <span>{video.description}</span>
           </button>
@@ -119,23 +120,31 @@ function PastProgramStories() {
   </section>
 }
 
-export default function PastProgramsPage() {
+type PageProps = { facts?: ReactNode; programs?: ReactNode }
+
+export default function PastProgramsPage({ facts, programs }: PageProps) {
   const hero = photos.find(p => p.hero)
   useEffect(() => { document.title = 'Past Student Trips to China: Videos and Photos | Maple Leaf Edu-Travel' }, [])
   return (
     <>
       <section className="past-hero">
         <div>
-          <span className="past-label">OUR JOURNEYS · THEIR STORIES</span>
-          <h1>Learning Beyond <em>Borders</em></h1>
+          <span className="past-label">Past Programs</span>
+          <h1>Learning Beyond Borders</h1>
           <p>Videos and photos from real student trips to China: school immersion, cultural travel and Chinese language programs.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#videos">Watch the Videos</a>
+            <a className="button-secondary" href={enquiryHref}>Plan Your Program</a>
+          </div>
         </div>
         {hero && <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority="high"
           srcSet={hero.thumbnailSet && hero.thumbnailSet + ', ' + hero.src + ' 1920w'} sizes="(max-width: 820px) 100vw, 56vw" />}
       </section>
+      {facts}
       <FeaturedVideos />
-      <Moments />
       <PastProgramStories />
+      <Moments />
+      {programs}
       <section className="past-block past-cta">
         <h2>Your Journey Could Be Next.</h2>
         <p>Bring your students to China and create their own unforgettable learning experiences.</p>

@@ -1,6 +1,7 @@
 export type ProgramVideo = {
   title: string
   location: string
+  group?: string
   description: string
   youtubeId: string
   poster?: string
@@ -15,15 +16,8 @@ export const videos: ProgramVideo[] = [
     "description": "Follow British students on their 2026 journey through Shanghai and Suzhou.",
     "location": "Shanghai & Suzhou",
     "poster": "/posters/71hpwNR8AJo.jpg",
-    "duration": "1:36"
-  },
-  {
-    "youtubeId": "tVKGH8G0Yi0",
-    "title": "Welcome to Maple Leaf",
-    "description": "A welcome message for students beginning their study tour in China.",
-    "location": "China",
-    "poster": "/posters/tVKGH8G0Yi0.jpg",
-    "duration": "1:25"
+    "duration": "1:36",
+    "group": "UK group"
   },
   {
     "youtubeId": "Tsznt3gOL88",
@@ -31,7 +25,26 @@ export const videos: ProgramVideo[] = [
     "description": "Students from Russia explore tropical China on a visit to Sanya.",
     "location": "Sanya, Hainan",
     "poster": "/posters/Tsznt3gOL88.jpg",
-    "duration": "0:46"
+    "duration": "0:46",
+    "group": "Russian group"
+  },
+  {
+    "youtubeId": "dDp5hMow-Rg",
+    "title": "School Life and Technology",
+    "description": "A group from Kazakhstan explores local schools and technology in Shenzhen.",
+    "location": "Shenzhen",
+    "poster": "/posters/dDp5hMow-Rg.jpg",
+    "duration": "2:48",
+    "group": "Kazakhstan group"
+  },
+  {
+    "youtubeId": "BFdpGEOlnjk",
+    "title": "A Study Tour in Hainan",
+    "description": "Students from Thailand wrap up their study tour in Hainan.",
+    "location": "Hainan",
+    "poster": "/posters/BFdpGEOlnjk.jpg",
+    "duration": "2:03",
+    "group": "Thai group"
   },
   {
     "youtubeId": "1mDacOblIdE",
@@ -39,7 +52,8 @@ export const videos: ProgramVideo[] = [
     "description": "A look back at the UK group’s October 2026 visit to Shanghai.",
     "location": "Shanghai",
     "poster": "/posters/1mDacOblIdE.jpg",
-    "duration": "0:34"
+    "duration": "0:34",
+    "group": "UK group"
   },
   {
     "youtubeId": "Xubv3BWIqnc",
@@ -50,20 +64,20 @@ export const videos: ProgramVideo[] = [
     "duration": "1:31"
   },
   {
+    "youtubeId": "tVKGH8G0Yi0",
+    "title": "Welcome to Maple Leaf",
+    "description": "A welcome message for students beginning their study tour in China.",
+    "location": "China",
+    "poster": "/posters/tVKGH8G0Yi0.jpg",
+    "duration": "1:25"
+  },
+  {
     "youtubeId": "AkVg9c0yd68",
     "title": "Beyond the Classroom",
     "description": "See where a day of learning takes students in Shenzhen.",
     "location": "Shenzhen",
     "poster": "/posters/AkVg9c0yd68.jpg",
     "duration": "2:49"
-  },
-  {
-    "youtubeId": "dDp5hMow-Rg",
-    "title": "School Life and Technology",
-    "description": "A group from Kazakhstan explores local schools and technology in Shenzhen.",
-    "location": "Shenzhen",
-    "poster": "/posters/dDp5hMow-Rg.jpg",
-    "duration": "2:48"
   },
   {
     "youtubeId": "4xsG3QIiYyc",
@@ -88,14 +102,6 @@ export const videos: ProgramVideo[] = [
     "location": "Zhuhai",
     "poster": "/posters/y8WWlZy3lp0.jpg",
     "duration": "3:10"
-  },
-  {
-    "youtubeId": "BFdpGEOlnjk",
-    "title": "A Study Tour in Hainan",
-    "description": "Students from Thailand wrap up their study tour in Hainan.",
-    "location": "Hainan",
-    "poster": "/posters/BFdpGEOlnjk.jpg",
-    "duration": "2:03"
   },
   {
     "youtubeId": "adBls5ptIig",
@@ -135,7 +141,8 @@ export const videos: ProgramVideo[] = [
     "description": "Russian students explore the coast of Sanya and learn about AI.",
     "location": "Sanya, Hainan",
     "poster": "/posters/5QuYY5JJWiY.jpg",
-    "duration": "2:45"
+    "duration": "2:45",
+    "group": "Russian group"
   },
   {
     "youtubeId": "dO2xHE6sNeE",

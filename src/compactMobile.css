@@ -176,7 +176,7 @@
 
   /* Past Programs: videos two to a row, title only */
   .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin-top: 26px; }
-  .film-grid .past-label { margin-top: 10px; font-size: 10px; }
+  .film-grid .past-label { margin-top: 10px; font-size: 12px; }
   .film-grid strong { margin: 3px 0 0; font-size: 16px; line-height: 1.25; }
   .film-grid button > span:last-child { display: none; }
   .film-grid .immersion-video-play { width: 40px; height: 40px; }
