@@ -104,16 +104,18 @@ function Moments() {
 
 function PastProgramStories() {
   if (!stories.length) return null
-  return <section className="past-block">
-    <h2>Past Program Stories</h2>
-    {stories.map(s => <article key={s.name}>
-      <h3>{s.name}</h3>
-      <p>{[s.region, s.date, s.destination, s.days && s.days + ' days', s.students && s.students + ' students'].filter(Boolean).join(' · ')}</p>
-      {s.highlights.map(text => <p key={text}>{text}</p>)}
-      {s.photos?.map(photo => <img key={photo.src} {...photo} loading="lazy" />)}
-      {s.feedback && <blockquote>{s.feedback}</blockquote>}
-      {s.video && <a href={s.video}>Watch video</a>}
-    </article>)}
+  return <section className="past-block past-stories" aria-labelledby="past-stories-title">
+    <h2 id="past-stories-title">{stories.length === 1 ? 'Program Story' : 'Program Stories'}</h2>
+    <p>{stories.length === 1 ? 'A recent group: where they went and what they did.' : 'Recent groups: where they went and what they did.'}</p>
+    <div className={'past-story-grid' + (stories.length === 1 ? ' single' : '')}>
+      {stories.map(s => <article key={s.name}>
+        <p className="past-story-meta">{[s.region, s.date, s.destination, s.days && s.days + ' days', s.students && s.students + ' students'].filter(Boolean).join(' · ')}</p>
+        <h3>{s.name}</h3>
+        <ul>{s.highlights.map(text => <li key={text}>{text}</li>)}</ul>
+        {s.feedback && <blockquote>{s.feedback}</blockquote>}
+        {s.video && <a href={s.video} target="_blank" rel="noreferrer">Watch the video</a>}
+      </article>)}
+    </div>
   </section>
 }
 

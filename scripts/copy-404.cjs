@@ -31,8 +31,8 @@ const programPages = [
       { href: '/figma-assets/program-school-portrait.webp', media: '(max-width: 480px)' },
       { href: '/figma-assets/program-school-exact.webp', media: '(min-width: 481px)' },
     ],
-    title: 'School Immersion Programs in China',
-    description: 'School immersion programs in China for student groups in Grades 3–12: join real classes and campus life with local students at Maple Leaf schools.',
+    title: 'School Immersion in China for K–12 Groups',
+    description: 'School immersion in China for K–12 groups: students join real classes, daily Chinese lessons and campus life at Maple Leaf schools, from September to June.',
   },
   {
     route: 'programs/travel-to-china',
@@ -40,8 +40,8 @@ const programPages = [
       { href: '/images/travel-to-china/BJ2A0683-portrait.webp', media: '(max-width: 720px)' },
       { href: '/images/travel-to-china/BJ2A0683.webp', media: '(min-width: 721px)' },
     ],
-    title: 'Educational Tours of China for Schools',
-    description: 'Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.',
+    title: 'China School Trips for International Schools',
+    description: 'China school trips for international schools, Grades 3–12: 5–10 day educational tours with history, heritage, food, arts and hands-on culture, fully supervised.',
   },
   {
     route: 'programs/chinese-language',

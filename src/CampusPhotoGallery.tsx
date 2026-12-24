@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import type { CampusPhotoSlide } from './CampusPhotoLightbox'
 import './CampusPhotoGallery.css'
+import { srcSetFor } from './responsiveImages'
 
 const CampusPhotoLightbox = lazy(() => import('./CampusPhotoLightbox'))
 
@@ -36,7 +37,7 @@ export default function CampusPhotoGallery({ className, dialogId, label, photos,
             >
               <img
                 src={photo.thumbnail}
-                srcSet={photo.thumbnailSet}
+                srcSet={photo.thumbnailSet ?? srcSetFor(photo.thumbnail)}
                 sizes={sizes}
                 width={photo.width}
                 height={photo.height}
