@@ -49,12 +49,18 @@ const PKGS=[
 ];
 /* weekend places on the Shanghai page; the day-by-day trips are in TRIPS */
 const PLACES=[
- ['Lujiazui','Jin Mao Tower and the skywalk.','video:jinmao'],
- ['The Bund','The riverfront and the city skyline.','bund-skyline.jpg'],
- ['Shanghai Disneyland','A full day at the park.','disney-castle.jpg'],
- ['Suzhou','Classical gardens, canals and a boat ride.','suzhou-garden.jpg'],
- ['Yu Garden','Old streets and traditional Shanghai.','old-street.jpg'],
- ['Shanghai Jiao Tong University','A visit to a leading Chinese university.','sjtu-gate.jpg']
+ ['Jin Mao Tower','The observation deck and the Lujiazui skywalk.','weekend/jinmao-tower'],
+ ['The Bund','The riverfront at night.','weekend/bund'],
+ ['Shanghai Disneyland','A full day at the park.','weekend/disney'],
+ ['Humble Administrator\u2019s Garden','A classical garden in Suzhou.','weekend/humble-garden'],
+ ['Pingjiang Road','Old canals and a boat ride in Suzhou.','weekend/pingjiang'],
+ ['Harbin Institute of Technology, Suzhou','A workshop at the research institute.','weekend/hit-suzhou'],
+ ['Shanghai Jiao Tong University','A campus visit.','weekend/sjtu'],
+ ['Wukang Road','A city walk past historic buildings.','weekend/wukang-road'],
+ ['Yu Garden','A classical garden in the old city.','weekend/yu-garden'],
+ ['City God Temple','The old street and its shops.','weekend/old-street'],
+ ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
+ ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall']
 ];
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
 const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
@@ -87,7 +93,10 @@ $('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span
 $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
 $('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
-$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${t[2]==='video:jinmao'?`<video src="img/jinmao.mp4" poster="img/jinmao-poster.jpg" muted loop playsinline ${RM?'':'autoplay'} preload="metadata" aria-label="Students at the Jin Mao Tower observation deck"></video>`:`<img src="img/${t[2]}" alt="${t[0]}" loading="lazy">`}</div><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
+$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
+/* clips load just before they scroll into view and pause when they leave it */
+{const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){if(!v.src){v.poster=v.dataset.clip+'-poster.jpg';v.src=v.dataset.clip+'.mp4';}v.play().catch(()=>{});}else if(v.src)v.pause();}),{rootMargin:'200px 0px'});
+document.querySelectorAll('#trips video').forEach(v=>{v.muted=true;vo.observe(v);});}
 const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
 let curWeek=0;
 const showWeek=i=>{curWeek=i;$('#cgrid').innerHTML=COURSES.map(c=>`<div class="cc fade"><small>Week ${i+1} · ${esc(WEEKS[i].name)}</small><h3>${esc(c[0])}</h3><p>${c[1][i]}</p></div>`).join('')+`<div class="cc wide fade">${['Sports','Music','Art'].map((n,k)=>`<div><small>${n}</small>${ARTS[i][k]}</div>`).join('')}</div>`;};
