@@ -88,10 +88,29 @@
 
 /* Keep the page still underneath, and hold the hero entrance until the intro ends */
 .globe-intro-playing,
-.globe-intro-playing body { overflow: hidden; }
+.globe-intro-playing body,
+.globe-pending,
+.globe-pending body { overflow: hidden; }
 .globe-intro-playing .hero-content > *,
 .globe-intro-playing .hero-content h1,
 .globe-intro-playing .hero-content .button-primary::after,
-.globe-intro-playing .hero-fallback {
+.globe-intro-playing .hero-fallback,
+.globe-pending .hero-content > *,
+.globe-pending .hero-content h1,
+.globe-pending .hero-content .button-primary::after,
+.globe-pending .hero-fallback {
   animation-play-state: paused;
 }
+
+/* Set by an inline script in index.html when the intro is likely to play:
+   covers the server-rendered home page until the intro starts. It gives up
+   after a few seconds in case the app never starts. */
+.globe-pending body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 4999;
+  background: radial-gradient(110% 80% at 50% 42%, #070b16 0%, #000 72%);
+  animation: globe-pending-give-up 0s linear 6s forwards;
+}
+@keyframes globe-pending-give-up { to { visibility: hidden; } }

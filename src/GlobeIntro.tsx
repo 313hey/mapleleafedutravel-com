@@ -40,16 +40,25 @@ function shouldPlay() {
 }
 
 export default function GlobeIntro() {
-  const [visible, setVisible] = useState(shouldPlay)
+  // Decided after the page has loaded, so the server-rendered HTML and the
+  // first browser render match. index.html covers the page meanwhile.
+  const [visible, setVisible] = useState(false)
   const [running, setRunning] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const finishRef = useRef<() => void>(() => {})
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- deliberately decided after hydration
+    if (shouldPlay()) setVisible(true)
+    else document.documentElement.classList.remove('globe-pending')
+  }, [])
+
+  useEffect(() => {
     if (!visible) return
     const html = document.documentElement
     html.classList.add('globe-intro-playing')
+    html.classList.remove('globe-pending')
     try { window.sessionStorage.setItem(STORAGE_KEY, '1') } catch { /* private mode */ }
 
     let disposed = false

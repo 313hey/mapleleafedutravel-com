@@ -1868,8 +1868,9 @@ function TravelToChinaProgramPage() {
 }
 
 
-function App() {
-  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
+// path is given when the build renders a page to HTML (src/entry-server.tsx).
+function App({ path }: { path?: string }) {
+  const currentPath = (path ?? window.location.pathname).replace(/\/$/, '') || '/'
   const isAccommodationPage = currentPath === '/services/accommodation'
   const isChineseLanguagePage = currentPath === '/programs/chinese-language'
   const isSchoolImmersionPage = currentPath === '/programs/school-immersion'
