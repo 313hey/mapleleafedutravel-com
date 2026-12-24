@@ -107,9 +107,9 @@ for (const page of programPages) {
   fs.writeFileSync(path.join(pageDir, 'index.html'), pageHtml(page));
 }
 
-// Sitemap of the indexable pages.
+// Sitemap of the indexable pages. summer-school/ is a static page in public/.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', ...programPages.map((page) => `${page.route}/`)]
+const urls = ['', ...programPages.map((page) => `${page.route}/`), 'summer-school/']
   .map((route) => `  <url><loc>${site}/${route}</loc><lastmod>${today}</lastmod></url>`)
   .join('\n');
 fs.writeFileSync(

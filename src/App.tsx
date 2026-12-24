@@ -157,6 +157,7 @@ const navItems = [
   {
     label: 'Programs',
     items: [
+      'Summer Academy 2027',
       'School Immersion Program',
       'Travel to China Program',
       'Chinese Language Programs',
@@ -665,6 +666,7 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
 }
 
 const dropdownHrefs: Record<string, string> = {
+  'Summer Academy 2027': '/summer-school/',
   'School Immersion Program': '/programs/school-immersion',
   'Travel to China Program': '/programs/travel-to-china',
   'Chinese Language Programs': '/programs/chinese-language',
@@ -1118,6 +1120,7 @@ function Footer() {
           <a href="/programs/school-immersion">School Immersion Program</a>
           <a href="/programs/travel-to-china">Travel to China Program</a>
           <a href="/programs/chinese-language">Chinese Language Programs</a>
+          <a href="/summer-school/">Summer Academy 2027</a>
           <a href="/services/accommodation">Accommodation</a>
           <a href="/past-programs">Past Programs</a>
         </div>
