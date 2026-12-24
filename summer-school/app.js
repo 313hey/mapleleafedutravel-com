@@ -165,7 +165,7 @@ const show=v=>{const n=VIEWS.includes(v)?v:'home';
  if(n!=='shanghai'){tourv.pause();}
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
  const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
- document.title='MLGSA 2027'+(TITLES[n]?' · '+TITLES[n]:' · Maple Leaf Global Summer Academy');
+ document.title=(TITLES[n]?TITLES[n]+' · Summer Academy 2027':'Summer School in China 2027, Shanghai')+' | Maple Leaf Global Summer Academy';
  requestAnimationFrame(()=>{s1();s2();s3();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
 const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
 const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
