@@ -158,7 +158,7 @@ const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=fal
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ================= routing: overview · shanghai · dates ================= */
-const VIEWS=['home','shanghai','dates'],TITLES={home:'',shanghai:'Shanghai',dates:'Dates & packages'};
+const VIEWS=['home','shanghai','dates'],TITLES={home:'',shanghai:'Shanghai',dates:'Packages & dates'};
 let cur='';
 const show=v=>{const n=VIEWS.includes(v)?v:'home';
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
