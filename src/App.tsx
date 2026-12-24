@@ -532,6 +532,12 @@ const immersionFacts: Fact[] = [
   { label: 'Accommodation', value: 'Campus boarding or hotel' },
 ]
 
+const pastFacts: Fact[] = [
+  { label: 'Recent Groups From', value: 'UK, Russia, Kazakhstan and Thailand' },
+  { label: 'On Campus', value: 'Real classes and school life' },
+  { label: 'In the City', value: 'Museums, technology and nature' },
+  { label: 'Hands-On', value: 'Crafts, cooking and dance' },
+]
 const travelFacts: Fact[] = [
   { label: 'Grades', value: 'Grades 3–12' },
   { label: 'Duration', value: '5–10 days' },
@@ -588,12 +594,12 @@ function SampleSchedule({ label, title, intro, items }: { label: string; title: 
   )
 }
 
-function OtherPrograms({ current }: { current: string }) {
+function OtherPrograms({ current, label = 'More Programs', title = 'Explore Our Other Programs' }: { current?: string; label?: string; title?: string }) {
   return (
     <section className="other-programs" aria-labelledby="other-programs-title">
       <div className="other-programs-heading">
-        <Label>More Programs</Label>
-        <h2 id="other-programs-title">Explore Our Other Programs</h2>
+        <Label>{label}</Label>
+        <h2 id="other-programs-title">{title}</h2>
         <p>Programs can also be combined into one trip, for example school immersion with Chinese lessons.</p>
       </div>
       <div className="program-grid">
@@ -1946,8 +1952,12 @@ function App({ path }: { path?: string }) {
       {currentPath === '/past-programs' ? (
         <>
           <Nav />
-          <PastProgramsPage />
+          <PastProgramsPage
+            facts={<ProgramFacts facts={pastFacts} />}
+            programs={<OtherPrograms label="Programs" title="Find a Program for Your Students" />}
+          />
           <Footer />
+          <FloatingContactBar />
         </>
       ) : isAccommodationPage ? (
         <>
