@@ -22,8 +22,8 @@ const programPages = [
       { href: '/images/accommodation/shanghai-1-portrait.webp', media: '(max-width: 480px)' },
       { href: '/images/accommodation/shanghai-1.webp', media: '(min-width: 481px)' },
     ],
-    title: 'Student Accommodation in China',
-    description: 'Student accommodation for school groups at Maple Leaf campuses in China: boarding rooms, dining and everyday facilities, with campus photos.',
+    title: 'Student Accommodation and Safety in China',
+    description: 'Supervised student accommodation for school groups in China: separate rooms for boys and girls, meals, medical care and photos of Maple Leaf campuses.',
   },
   {
     route: 'programs/school-immersion',
@@ -49,8 +49,13 @@ const programPages = [
       { href: '/figma-assets/program-language-portrait.webp', media: '(max-width: 480px)' },
       { href: '/figma-assets/program-language-exact.webp', media: '(min-width: 481px)' },
     ],
-    title: 'Learn Chinese in China: Student Programs',
-    description: 'Chinese language programs in China for students in Grades 3–12: Mandarin classes, cultural activities and guided trips at Maple Leaf campuses, all levels.',
+    title: 'Short-Term Mandarin Programs in China',
+    description: 'Short-term Mandarin programs in China for school groups and students, Grades 3–12: 20 hours of classes a week, 1–4 weeks, all levels, with campus stay.',
+  },
+  {
+    route: 'guides/plan-a-china-school-trip',
+    title: 'China School Trip Costs and Planning Guide',
+    description: 'Plan a school trip to China: what affects the cost for a group, what a quotation includes, when to start, visas, meals, and a checklist for teachers.',
   },
 ];
 
@@ -92,6 +97,15 @@ function pageHtml({ route, title, description, preload }) {
   html = replaceOnce(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`, 'og:url');
   html = replaceOnce(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${fullTitle}$2`, 'og:title');
   html = replaceOnce(html, /(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${description}$2`, 'og:description');
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: brand, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: title, item: url },
+    ],
+  };
+  html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>\n  </head>`);
   return html;
 }
 

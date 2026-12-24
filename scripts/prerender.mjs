@@ -19,6 +19,7 @@ const pages = [
   { route: 'programs/school-immersion', faq: '.immersion-faq-list' },
   { route: 'programs/travel-to-china', faq: '.immersion-faq-list' },
   { route: 'programs/chinese-language', faq: '.language-faq-list' },
+  { route: 'guides/plan-a-china-school-trip', faq: '.immersion-faq-list' },
 ]
 
 const emptyRoot = '<div id="root"></div>'
