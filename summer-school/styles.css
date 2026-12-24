@@ -412,3 +412,5 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 @media(min-width:700px){.frame{aspect-ratio:2.1/1}.frame img{object-position:50% 100%}}
 #leaves{opacity:.5}
 @media(max-width:699px){.frame figcaption{display:none}}
+@media(max-width:560px){.gn .in{padding:0 14px;gap:2px}.gn nav{gap:0;flex:none}.gn nav button{padding:0 6px;font-size:13px;flex:none}.gn nav button[aria-current=page]::after{left:6px;right:6px}.gn .pill{flex:none;padding:0 11px;font-size:13px;margin-left:4px}.brand{gap:4px}.brand img{height:32px}.seg button{white-space:nowrap}}
+@media(max-width:359px){.gn .in{padding:0 8px}.gn nav button{padding:0 4px;font-size:12px}.gn nav button[aria-current=page]::after{left:4px;right:4px}.gn .pill{padding:0 9px;font-size:12px}.brand img{height:26px}.seg button{padding:0 16px}}
