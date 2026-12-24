@@ -95,9 +95,11 @@ $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time>
 $('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
 $('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`).join('');
-/* clips load just before they scroll into view and pause when they leave it */
-{const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){if(!v.src){v.poster=v.dataset.clip+'-poster.jpg';v.src=v.dataset.clip+'.mp4';}v.play().catch(()=>{});}else if(v.src)v.pause();}),{rootMargin:'200px 0px'});
-document.querySelectorAll('#trips video').forEach(v=>{v.muted=true;vo.observe(v);});}
+/* with a mouse a clip plays only while the pointer is on its card; on touch screens it plays while in view */
+{const vids=document.querySelectorAll('#trips video');
+const play=v=>{if(!v.src)v.src=v.dataset.clip+'.mp4';v.play().catch(()=>{});};
+const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!v.poster)v.poster=v.dataset.clip+'-poster.jpg';if(!on)v.pause();else if(!HOVER)play(v);}),{rootMargin:'200px 0px'});
+vids.forEach(v=>{v.muted=true;vo.observe(v);if(HOVER){const c=v.closest('.trip');c.addEventListener('pointerenter',()=>play(v));c.addEventListener('pointerleave',()=>v.pause());}});}
 const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
 let curWeek=0;
 const showWeek=i=>{curWeek=i;$('#cgrid').innerHTML=COURSES.map(c=>`<div class="cc fade"><small>Week ${i+1} · ${esc(WEEKS[i].name)}</small><h3>${esc(c[0])}</h3><p>${c[1][i]}</p></div>`).join('')+`<div class="cc wide fade">${['Sports','Music','Art'].map((n,k)=>`<div><small>${n}</small>${ARTS[i][k]}</div>`).join('')}</div>`;};
