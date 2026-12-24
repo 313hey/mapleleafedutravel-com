@@ -824,10 +824,10 @@ function StatsSection() {
           </span>
         </article>
         <article>
-          <strong>100+</strong>
+          <strong>20 Cities</strong>
           <span>
             <em>OUR NETWORK</em>
-            Campuses
+            With Maple Leaf Campuses
           </span>
         </article>
         <article>
