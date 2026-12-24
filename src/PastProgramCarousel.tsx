@@ -67,7 +67,7 @@ export default function PastProgramCarousel() {
         <CampusPhotoGallery className="highlight-track" photos={highlights} sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, 420px"
           dialogId="highlights-dialog" label="Past program highlights" />
       </div>
-      <a className="button-primary" href="/past-programs">View All Past Programs</a>
+      <a className="button-primary" href="/past-programs/">View All Past Programs</a>
     </section>
   )
 }

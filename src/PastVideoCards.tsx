@@ -39,7 +39,7 @@ export default function PastVideoCards({ ids, onPlay }: Props) {
           )
         })}
       </div>
-      <a className="immersion-video-more" href="/past-programs">
+      <a className="immersion-video-more" href="/past-programs/">
         See all videos and photos <span aria-hidden="true">→</span>
       </a>
     </>

@@ -49,7 +49,7 @@ const programs: Program[] = [
       'Experience authentic school life in China through classes, campus activities, and connections with local students.',
     image: 'program-school-exact.webp',
     imageAlt: 'International and Chinese students sitting together at a Maple Leaf school in China',
-    href: '/programs/school-immersion',
+    href: '/programs/school-immersion/',
     overlay: 'light',
   },
   {
@@ -60,7 +60,7 @@ const programs: Program[] = [
       'Discover China through history, heritage, food, arts, traditions, and hands-on cultural experiences.',
     image: '/images/travel-to-china/BJ2A0683-card.webp',
     imageAlt: 'Student wearing a traditional Miao silver headdress on a cultural trip to China',
-    href: '/programs/travel-to-china',
+    href: '/programs/travel-to-china/',
     overlay: 'medium',
   },
   {
@@ -71,7 +71,7 @@ const programs: Program[] = [
       'Learn Chinese in China with our professional teaching team through structured lessons and real-life cultural immersion.',
     image: 'program-language-exact.webp',
     imageAlt: 'Students in a Chinese language class at a Maple Leaf campus',
-    href: '/programs/chinese-language',
+    href: '/programs/chinese-language/',
     overlay: 'light',
   },
 ]
@@ -164,7 +164,7 @@ const navItems = [
       'Summer & Winter Camps',
     ],
   },
-  { label: 'Past Programs', href: '/past-programs' },
+  { label: 'Past Programs', href: '/past-programs/' },
   {
     label: 'Services',
     items: ['Accommodation', 'Meals', 'Safety & Student Support', 'Teaching Team', 'Course Materials'],
@@ -669,15 +669,15 @@ function TestimonialCard({ item }: { item: (typeof testimonials)[number] }) {
 }
 
 const dropdownHrefs: Record<string, string> = {
-  'School Immersion Program': '/programs/school-immersion',
-  'Travel to China Program': '/programs/travel-to-china',
-  'Chinese Language Programs': '/programs/chinese-language',
-  Accommodation: '/services/accommodation',
-  Meals: '/programs/school-immersion#student-support',
-  'Safety & Student Support': '/programs/school-immersion#student-support',
+  'School Immersion Program': '/programs/school-immersion/',
+  'Travel to China Program': '/programs/travel-to-china/',
+  'Chinese Language Programs': '/programs/chinese-language/',
+  Accommodation: '/services/accommodation/',
+  Meals: '/programs/school-immersion/#student-support',
+  'Safety & Student Support': '/programs/school-immersion/#student-support',
   'Maple Leaf Educational Systems': 'https://www.mapleleafworldschool.com/',
   'Maple Leaf Edu-Travel': '/#trust',
-  FAQs: '/programs/school-immersion#school-immersion-faq',
+  FAQs: '/programs/school-immersion/#school-immersion-faq',
 }
 
 const MOBILE_NAV_QUERY = '(max-width: 1024px)'
@@ -1035,7 +1035,7 @@ function JourneyMap() {
           <h2>Our Past Journeys</h2>
           <p>Videos and photos from the school groups we have welcomed across China.</p>
         </div>
-        <a className="map-pill" href="/past-programs">
+        <a className="map-pill" href="/past-programs/">
           View Past Programs
         </a>
       </div>
@@ -1119,11 +1119,11 @@ function Footer() {
         <div className="footer-col">
           <h3>Quick Navigation</h3>
           <a href="/#trust">About Us</a>
-          <a href="/programs/school-immersion">School Immersion Program</a>
-          <a href="/programs/travel-to-china">Travel to China Program</a>
-          <a href="/programs/chinese-language">Chinese Language Programs</a>
-          <a href="/services/accommodation">Accommodation</a>
-          <a href="/past-programs">Past Programs</a>
+          <a href="/programs/school-immersion/">School Immersion Program</a>
+          <a href="/programs/travel-to-china/">Travel to China Program</a>
+          <a href="/programs/chinese-language/">Chinese Language Programs</a>
+          <a href="/services/accommodation/">Accommodation</a>
+          <a href="/past-programs/">Past Programs</a>
         </div>
         <div className="footer-col social-col">
           <h3>Follow Us</h3>
@@ -1556,7 +1556,7 @@ function ChineseLanguageProgramsPage() {
         </div>
       </section>
 
-      <OtherPrograms current="/programs/chinese-language" />
+      <OtherPrograms current="/programs/chinese-language/" />
 
       <section className="language-cta">
         <Label>Build Your Program</Label>
@@ -1811,7 +1811,7 @@ function SchoolImmersionProgramsPage() {
         </div>
       </section>
 
-      <OtherPrograms current="/programs/school-immersion" />
+      <OtherPrograms current="/programs/school-immersion/" />
 
       <section className="immersion-cta" id="school-immersion-inquiry">
         <Label>Build Your Program</Label>
@@ -1904,7 +1904,7 @@ function TravelToChinaProgramPage() {
         </div></details>
       </div></section>
 
-      <OtherPrograms current="/programs/travel-to-china" />
+      <OtherPrograms current="/programs/travel-to-china/" />
 
       <section className="immersion-cta cultural-cta"><Label>Build Your Journey</Label><h2>Bring Chinese Culture to Life for Your Students</h2><p>Tell us your preferred dates, group size, student ages and learning goals. Our team will design a meaningful cultural journey through China.</p><a className="button-primary" href={travelEnquiry}>Plan Your Program</a></section>
       <Footer />
