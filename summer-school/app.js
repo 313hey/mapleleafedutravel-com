@@ -51,7 +51,7 @@ const PKGS=[
 const PLACES=[
  ['Jin Mao Tower','The observation deck and the Lujiazui skywalk.','weekend/jinmao-tower'],
  ['The Bund','The riverfront at night.','weekend/bund'],
- ['Shanghai Disneyland','A full day at the park.','weekend/disney'],
+ ['Company visit','','weekend/company-visit'],
  ['Humble Administrator\u2019s Garden','A classical garden in Suzhou.','weekend/humble-garden'],
  ['Pingjiang Road','Old canals and a boat ride in Suzhou.','weekend/pingjiang'],
  ['Harbin Institute of Technology, Suzhou','A workshop at the research institute.','weekend/hit-suzhou'],
@@ -61,7 +61,7 @@ const PLACES=[
  ['City God Temple','The old street and its shops.','weekend/old-street'],
  ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
  ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall'],
- ['Company visit','','weekend/company-visit']
+ ['Shanghai Disneyland','A full day at the park.','weekend/disney']
 ];
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
 const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
@@ -95,11 +95,12 @@ $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time>
 $('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
 $('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`).join('');
-/* with a mouse a clip plays only while the pointer is on its card; on touch screens it plays while in view */
+/* as a card comes near its still loads, then its clip, so the clip starts at once; with a mouse a clip plays only while the pointer is on its card, on touch screens while in view */
 {const vids=document.querySelectorAll('#trips video');
-const play=v=>{if(!v.src)v.src=v.dataset.clip+'.mp4';v.play().catch(()=>{});};
-const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on&&!v.poster)v.poster=v.dataset.clip+'-poster.jpg';if(!on)v.pause();else if(!HOVER)play(v);}),{rootMargin:'200px 0px'});
-vids.forEach(v=>{v.muted=true;vo.observe(v);if(HOVER){const c=v.closest('.trip');c.addEventListener('pointerenter',()=>play(v));c.addEventListener('pointerleave',()=>v.pause());}});}
+const src=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.clip+'.mp4';}},load=v=>{if(v.poster)return;const p=new Image();p.onload=p.onerror=()=>src(v);p.src=v.poster=v.dataset.clip+'-poster.jpg';},play=v=>{load(v);src(v);v.play().catch(()=>{});};
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);near.unobserve(e.target);}}),{rootMargin:'900px 0px'});
+const view=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on)v.pause();else if(!HOVER)play(v);}));
+vids.forEach(v=>{v.muted=true;near.observe(v);view.observe(v);if(HOVER){const c=v.closest('.trip');c.addEventListener('pointerenter',()=>play(v));c.addEventListener('pointerleave',()=>v.pause());}});}
 const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
 let curWeek=0;
 const showWeek=i=>{curWeek=i;$('#cgrid').innerHTML=COURSES.map(c=>`<div class="cc fade"><small>Week ${i+1} · ${esc(WEEKS[i].name)}</small><h3>${esc(c[0])}</h3><p>${c[1][i]}</p></div>`).join('')+`<div class="cc wide fade">${['Sports','Music','Art'].map((n,k)=>`<div><small>${n}</small>${ARTS[i][k]}</div>`).join('')}</div>`;};
