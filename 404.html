@@ -9,6 +9,14 @@
       name="description"
       content="Educational trips to China for school groups in Grades 3–12: school immersion, Chinese language programs and cultural tours, backed by 30+ years of Maple Leaf K–12 education."
     />
+    <script>
+      // The home page opens with the globe intro: cover the page until it starts (see GlobeIntro.css).
+      try {
+        if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ml-globe-intro-seen')) {
+          document.documentElement.classList.add('globe-pending')
+        }
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://www.mapleleafedutravel.com/" />
     
     <meta property="og:type" content="website" />
@@ -54,8 +62,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-B9N4D0zR.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-gbBo4JFh.css">
+    <script type="module" crossorigin src="/assets/index-DWSpGfPb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BosKMhuc.css">
     <meta name="robots" content="noindex" />
   </head>
   <body>
