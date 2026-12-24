@@ -160,14 +160,16 @@
 <!-- ================= DATES ================= -->
 <main id="v-dates" class="view" hidden>
 <section class="sec dhead">
-  <div class="in c"><div class="eyebrow">Dates &amp; packages</div><h1 class="dt">18 July – 9 August 2027.</h1><p class="sub">Arrive on a Sunday, study Monday to Friday, explore on Saturday and Sunday, leave on Monday morning. Choose 1, 2 or 3 weeks.</p></div>
+  <div class="in c"><div class="eyebrow">Dates &amp; packages</div><h1 class="dt">18 July – 9 August 2027.</h1><p class="sub">Choose 1, 2 or 3 weeks, then pick your dates to see the plan.</p></div>
 </section>
 <section class="sec" style="padding-top:0">
   <div class="in">
-    <div class="wtab" id="wtab"></div>
-    <div class="pkgs" id="pkgs"></div>
+    <div class="pick">
+      <div><p id="q1">How long?</p><div class="seg" role="tablist" aria-labelledby="q1" id="seg3"><span class="knob"></span><button role="tab" aria-selected="true">1 week</button><button role="tab" aria-selected="false">2 weeks</button><button role="tab" aria-selected="false">3 weeks</button></div></div>
+      <div><p id="q2">Date options</p><div class="starts" role="group" aria-labelledby="q2" id="starts"></div></div>
+    </div>
+    <div class="plan" id="plan" aria-live="polite"></div>
     <div class="incl rv"><h3>Included in every package</h3><ul><li>Classes and course materials</li><li>On-campus boarding</li><li>Weekdays: breakfast, lunch and dinner on campus</li><li>Weekends: breakfast on campus, lunch and dinner out (two meal vouchers at Disneyland)</li><li>Weekend trips with staff and transport</li><li>One group airport pick-up and one group drop-off</li></ul><p class="tiny">Airport transfers are for the whole group arriving and leaving on the same flight. Extra transfers for separate flights are charged separately. Fees are confirmed by our team after your enquiry.</p></div>
-    <div class="c" style="margin-top:48px"><button class="pill big" data-view="apply">Plan your summer</button></div>
   </div>
 </section>
 </main>

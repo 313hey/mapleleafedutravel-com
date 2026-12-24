@@ -8,11 +8,11 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ================= DATA ================= */
 const WEEKS=[
- {name:'Intercultural Communication & Self-Expression',ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',arrive:'Sun 18 July',classes:'Mon 19 – Fri 23 July',weekend:'Sat 24 – Sun 25 July',
+ {name:'Intercultural Communication & Self-Expression',ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July',
   hi:['Plant-dye tie-dye and straw pan pipes','AI self-introduction video','Perform a story from your culture']},
- {name:'Science & Innovation',ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',arrive:'Sun 25 July',classes:'Mon 26 – Fri 30 July',weekend:'Sat 31 July – Sun 1 August',
+ {name:'Science & Innovation',ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July',
   hi:['Paper bridge challenge','AI sketches to cardboard prototypes','Everyday inventions']},
- {name:'Sustainability & Global Citizenship',ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',arrive:'Sun 1 August',classes:'Mon 2 – Fri 6 August',weekend:'Sat 7 – Sun 8 August',
+ {name:'Sustainability & Global Citizenship',ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',classes:'Mon 2 – Fri 6 August',
   hi:['Green campus model','Campus waste data with AI','Pitch a solution for one SDG']}
 ];
 const COURSES=[
@@ -80,10 +80,25 @@ const tourv=$('#tourv'),tourgo=$('#tourgo');
 tourgo.addEventListener('click',()=>{tourgo.hidden=true;tourv.play().catch(()=>{tourgo.hidden=false;});});
 tourv.addEventListener('ended',()=>{tourgo.hidden=false;});
 
-/* ================= dates page ================= */
-$('#wtab').innerHTML=`<div class="wrow wh"><span>Week</span><span>Arrive</span><span>Classes</span><span>Weekend trips</span></div>`+WEEKS.map((w,i)=>`<div class="wrow rv"><span><b>Week ${i+1}</b>${esc(w.name)}</span><span><i>Arrive</i>${w.arrive}</span><span><i>Classes</i>${w.classes}</span><span><i>Weekend trips</i>${w.weekend}</span></div>`).join('');
-const grp=[[1,'1 week','Start with any week.'],[2,'2 weeks','Weeks 1 + 2, or Weeks 2 + 3.'],[3,'3 weeks','The full summer.']];
-$('#pkgs').innerHTML=grp.map(g=>`<article class="pk rv"><small>${PKGS.find(p=>p.len===g[0]).nights}</small><h3>${g[1]}</h3><p>${g[2]}</p><ul>${PKGS.filter(p=>p.len===g[0]).map(p=>`<li><b>${p.label.split(' · ')[1]}</b><span>${p.dates}</span></li>`).join('')}</ul><div class="pt"><small>Weekend trips</small>${tripsFor(PKGS.find(p=>p.len===g[0])).join(' · ')}</div><button class="link" data-pkg="${PKGS.find(p=>p.len===g[0]).id}">Choose ${g[1]}</button></article>`).join('');
+/* ================= dates page: length → date options → day-by-day plan ================= */
+const DAY0=Date.UTC(2027,6,18);
+const dayOf=n=>{const t=new Date(DAY0+n*864e5);return {wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()],d:t.getUTCDate(),m:t.getUTCMonth()===6?'July':'August'};};
+const fmt=n=>{const x=dayOf(n);return `${x.wd} ${x.d} ${x.m}`;};
+const showPlan=p=>{
+ const n0=p.weeks[0]*7,trips=tripsFor(p),rows=[['go',fmt(n0),'Arrive','Airport pick-up and check-in']];
+ p.weeks.forEach((w,i)=>{const m=w*7;
+  rows.push(['cl',`${fmt(m+1).replace(/ (July|August)$/,'')} – ${fmt(m+5)}`,'Classes',esc(WEEKS[w].name)]);
+  rows.push(['tr',fmt(m+6),'Day trip',esc(trips[i*2])],['tr',fmt(m+7),'Day trip',esc(trips[i*2+1])]);});
+ const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
+ $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
+ const a=dayOf(n0),z=dayOf(end);
+ $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><time>${r[1]}</time><b>${r[2]}</b><span>${r[3]}</span></li>`).join('')}</ol><button class="pill big" data-pkg="${p.id}">Choose these dates</button>`;
+};
+const showLength=i=>{const ps=PKGS.filter(p=>p.len===i+1);
+ $('#starts').innerHTML=ps.map(p=>`<button type="button" data-start="${p.id}">${p.dates}</button>`).join('');
+ $('#q2').textContent=ps.length>1?`${ps.length} date options`:'1 date option';
+ showPlan(ps[0]);};
+$('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan(PKGS.find(p=>p.id===b.dataset.start));});
 
 /* ================= apply ================= */
 $('#popts').innerHTML=PKGS.map((p,i)=>`<label class="opt"><input type="radio" name="pkg" id="p-${p.id}" value="${p.id}"${i===0?' checked':''}><span><b>${p.label}</b><em>${p.dates} · ${p.nights}</em></span></label>`).join('');
@@ -105,6 +120,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 const seg=(el,fn)=>{const bs=[...el.querySelectorAll('button')],k=el.querySelector('.knob');const place=b=>{if(b.offsetWidth){k.style.left=b.offsetLeft+'px';k.style.width=b.offsetWidth+'px';}};const set=b=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));place(b);fn(bs.indexOf(b));};bs.forEach(b=>b.addEventListener('click',()=>set(b)));const sync=()=>place(bs.find(x=>x.getAttribute('aria-selected')==='true'));new ResizeObserver(sync).observe(el);fn(0);return sync;};
 const s1=seg($('#seg1'),i=>showTrack(i?'zh':'en'));
 const s2=seg($('#seg2'),showWeek);
+const s3=seg($('#seg3'),showLength);
 
 /* ================= carousel + lightbox ================= */
 const car=$('#car');
@@ -130,7 +146,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
  window.__leaves=()=>{run=true;requestAnimationFrame(f);};}}
 const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);if(RM)return;const el=en.target,to=+el.dataset.count,t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(g);};requestAnimationFrame(g);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-const addTilt=()=>{if(RM||!HOVER)return;document.querySelectorAll('.tile,.wc,.city,.trip,.cc,.pk').forEach(el=>{if(el.dataset.t)return;el.dataset.t=1;el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
+const addTilt=()=>{if(RM||!HOVER)return;document.querySelectorAll('.tile,.wc,.city,.trip,.cc').forEach(el=>{if(el.dataset.t)return;el.dataset.t=1;el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add('hov');el.style.transform=`perspective(900px) rotateY(${((x-.5)*10).toFixed(2)}deg) rotateX(${((.5-y)*8).toFixed(2)}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');});
  el.addEventListener('pointerleave',()=>{el.classList.remove('hov');el.style.transform='';});});};
 document.querySelectorAll('.tour,.ap').forEach(sec=>sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--sx',(e.clientX-r.left)+'px');sec.style.setProperty('--sy',(e.clientY-r.top)+'px');}));
@@ -155,7 +171,7 @@ const show=v=>{const n=VIEWS.includes(v)?v:'home';
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
  const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
  document.title='MLGSA 2027'+(TITLES[n]?' · '+TITLES[n]:' · Maple Leaf Global Summer Academy');
- requestAnimationFrame(()=>{s1();s2();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
+ requestAnimationFrame(()=>{s1();s2();s3();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
 const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
 const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
 document.addEventListener('click',e=>{
