@@ -452,6 +452,10 @@ const languageFaqs = [
     answer: 'The minimum depends on the campus, dates and program. Tell us your numbers and preferred dates, and we will confirm the class plan in your quotation.',
   },
   {
+    question: 'Can our teachers accompany the students?',
+    answer: 'Yes. School teachers are welcome to accompany their students throughout the program. We usually include one free teacher place for every 10 students, so a group of 30 students would normally have three. Teachers’ international flights, visas and travel insurance are not included. The final number of places is confirmed in your quotation.',
+  },
+  {
     question: 'Can the program be customized for school groups?',
     answer: 'Yes. Program length, Chinese class hours, cultural activities, school immersion, and excursions can be adjusted according to the group’s age, level, and learning goals.',
   },
@@ -1780,6 +1784,12 @@ function SchoolImmersionProgramsPage() {
             </div>
           </details>
           <details>
+            <summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary>
+            <div className="immersion-faq-answer">
+              <p>Yes. School teachers are welcome to accompany their students throughout the program. We usually include one free teacher place for every 10 students, so a group of 30 students would normally have three. Teachers’ international flights, visas and travel insurance are not included. The final number of places is confirmed in your quotation.</p>
+            </div>
+          </details>
+          <details>
             <summary><span>Do you provide visa support?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary>
             <div className="immersion-faq-answer">
               <p>Where applicable, we can provide supporting documents and general assistance for the China visa application process. Visa approval remains subject to the relevant authorities.</p>
@@ -1880,7 +1890,7 @@ function TravelToChinaProgramPage() {
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
         <details><summary><span>Can the program be customized for our school?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. Programs can be tailored to your school’s curriculum, grade level, learning objectives, interests, group size, preferred destinations and travel dates.</p></div></details>
         <details><summary><span>What does the price include?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Quotations are per student. A group quotation covers the program and activities, accommodation, daily meals, local transport within China, entrance tickets, guides and Maple Leaf staff. International flights, visas and travel insurance are arranged by the school and quoted separately.</p></div></details>
-        <details><summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. School teachers are welcome to accompany their students and support student supervision and group management throughout the program. Arrangements and costs for accompanying teachers are set out in your quotation.</p></div></details>
+        <details><summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. School teachers are welcome to accompany their students and support student supervision and group management throughout the program. We usually include one free teacher place for every 10 students, so a group of 30 students would normally have three. Teachers’ international flights, visas and travel insurance are not included. The final number of places is confirmed in your quotation.</p></div></details>
         <details><summary><span>How far in advance should we plan our trip?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>We generally recommend starting the planning process at least 3 months in advance, especially for programs involving Maple Leaf campus resources, customized activities and accommodation arrangements.</p></div></details>
         <details><summary><span>How are international flights and travel insurance arranged?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>For school groups, we generally recommend that the school arrange round-trip international flights as a group, as well as travel medical insurance for participating students and teachers. Our team can coordinate the local program arrangements in China accordingly.</p></div></details>
         <details><summary><span>What is the process for arranging a program?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer">
