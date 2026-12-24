@@ -289,13 +289,23 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 .plan h2{font-size:clamp(28px,4vw,40px)}
 .plan .ph small{display:block;font-size:14px;font-weight:600;color:var(--red2);margin-bottom:4px}
 .plan .ph span{color:var(--mute)}
-.plan ol{list-style:none;margin:20px 0 28px;padding:0}
+.plan ol{list-style:none;margin:20px 0 0;padding:0}
+.plan .tiny{margin:0 0 24px;padding-top:14px;border-top:1px solid var(--line)}
 .plan li{display:grid;grid-template-columns:190px 96px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .plan time{color:var(--mute)}
 .plan li b{font-weight:600}
 .plan .tr b{color:var(--red2)}
+.plan li strong{font-weight:600}
+.plan dl{margin:12px 0 0;font-size:15px}
+.plan dt{font-weight:600;font-size:13px;color:var(--mute)}
+.plan dd{margin:2px 0 12px}
+.plan dd:last-child{margin-bottom:0}
+.plan li ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.plan dd ul{margin-top:2px}
+.plan li ul li{display:list-item;padding:2px 0;border:0}
+.plan li ul li::marker{color:var(--red)}
 .plan .pill{width:100%}
-@media(max-width:620px){.plan li{grid-template-columns:84px minmax(0,1fr)}.plan time{grid-column:1/-1;font-size:14px}}
+@media(max-width:620px){.plan li{grid-template-columns:auto minmax(0,1fr)}.plan time{grid-column:2;grid-row:1;text-align:right;font-size:14px}.plan li b{grid-row:1}.plan li>div{grid-column:1/-1}}
 .incl{margin-top:16px;border-radius:28px;background:var(--alt);padding:30px}
 .incl h3{font-size:22px}
 .incl ul{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px}

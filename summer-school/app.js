@@ -32,7 +32,7 @@ const LIFE=[['field-coaching.jpg','Team games','wide'],['keyboard.jpg','Music','
 /* weekend n of a student's stay → two fixed day trips. Last item: which packages include the trip. */
 const TRIPS=[
  ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],'video:jinmao','All packages'],
- ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at a Suzhou research institute','Pingjiang Road','Traditional boat ride'],'suzhou-garden.jpg','2 and 3-week packages'],
+ ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at the Suzhou Institute for Advanced Research, Harbin Institute of Technology','Pingjiang Road','Traditional boat ride'],'suzhou-garden.jpg','2 and 3-week packages'],
  ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],'disney-castle.jpg','All packages · on Sunday of weekend 1 for 1-week students'],
  ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],'sjtu-gate.jpg','2 and 3-week packages'],
  ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],'bund-skyline.jpg','3-week package'],
@@ -90,15 +90,18 @@ document.querySelectorAll('[data-reg]').forEach(a=>{a.href=regHref();});
 const DAY0=Date.UTC(2027,6,18);
 const dayOf=n=>{const t=new Date(DAY0+n*864e5);return {wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()],d:t.getUTCDate(),m:t.getUTCMonth()===6?'July':'August'};};
 const fmt=n=>{const x=dayOf(n);return `${x.wd} ${x.d} ${x.m}`;};
+/* course names for a week of classes, and where a day trip goes */
+const classCell=w=>`<strong>${esc(WEEKS[w].name)}</strong><dl><dt>Mornings</dt><dd>English or Chinese language</dd><dt>Afternoons</dt><dd><ul>${[...COURSES.map(c=>c[0]),'Sports, music and art'].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></dl>`;
+const tripCell=t=>`<strong>${esc(t[0])}</strong><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const showPlan=p=>{
- const n0=p.weeks[0]*7,trips=tripsFor(p),rows=[['go',fmt(n0),'Arrive','Airport pick-up and check-in']];
+ const n0=p.weeks[0]*7,trips=TRIPS_BY_LEN[p.len].map(i=>TRIPS[i]),rows=[['go',fmt(n0),'Arrive','Airport pick-up and check-in']];
  p.weeks.forEach((w,i)=>{const m=w*7;
-  rows.push(['cl',`${fmt(m+1).replace(/ (July|August)$/,'')} – ${fmt(m+5)}`,'Classes',esc(WEEKS[w].name)]);
-  rows.push(['tr',fmt(m+6),'Day trip',esc(trips[i*2])],['tr',fmt(m+7),'Day trip',esc(trips[i*2+1])]);});
+  rows.push(['cl',`${fmt(m+1).replace(/ (July|August)$/,'')} – ${fmt(m+5)}`,'Classes',classCell(w)]);
+  rows.push(['tr',fmt(m+6),'Day trip',tripCell(trips[i*2])],['tr',fmt(m+7),'Day trip',tripCell(trips[i*2+1])]);});
  const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
- $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><time>${r[1]}</time><b>${r[2]}</b><span>${r[3]}</span></li>`).join('')}</ol><a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Register for these dates</a>`;
+ $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><time>${r[1]}</time><b>${r[2]}</b><div>${r[3]}</div></li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p><a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Register for these dates</a>`;
 };
 const showLength=i=>{const ps=PKGS.filter(p=>p.len===i+1);
  $('#starts').innerHTML=ps.map(p=>`<button type="button" data-start="${p.id}">${p.dates}</button>`).join('');
