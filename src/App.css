@@ -2897,6 +2897,8 @@ button {
     width: 100%;
   }
 
+  .footer-main { padding-bottom: 28px; }
+
   .stats-row {
     display: flex;
     flex-direction: column;

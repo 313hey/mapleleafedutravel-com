@@ -1,6 +1,7 @@
 import PastProgramsPage from './PastProgramsPage'
 import PastProgramCarousel from './PastProgramCarousel'
 import AccommodationPage from './AccommodationPage'
+import PlanTripGuidePage from './PlanTripGuidePage'
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import './SchoolImmersionPage.css'
@@ -1124,6 +1125,7 @@ function Footer() {
           <a href="/programs/chinese-language/">Chinese Language Programs</a>
           <a href="/services/accommodation/">Accommodation</a>
           <a href="/past-programs/">Past Programs</a>
+          <a href="/guides/plan-a-china-school-trip/">Trip Planning Guide</a>
         </div>
         <div className="footer-col social-col">
           <h3>Follow Us</h3>
@@ -1889,8 +1891,10 @@ function TravelToChinaProgramPage() {
       <section className="immersion-faq"><div className="immersion-section-heading"><Label>FAQ</Label><h2>Frequently Asked Questions</h2></div><div className="immersion-faq-list">
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
         <details><summary><span>Can the program be customized for our school?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. Programs can be tailored to your school’s curriculum, grade level, learning objectives, interests, group size, preferred destinations and travel dates.</p></div></details>
-        <details><summary><span>What does the price include?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Quotations are per student. A group quotation covers the program and activities, accommodation, daily meals, local transport within China, entrance tickets, guides and Maple Leaf staff. International flights, visas and travel insurance are arranged by the school and quoted separately.</p></div></details>
+        <details><summary><span>What does the price include?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Quotations are per student. A group quotation covers the program and activities, accommodation, daily meals, local transport within China, entrance tickets, guides and Maple Leaf staff. International flights, visas and travel insurance are arranged by the school and quoted separately.</p><p>For what affects the price, see <a className="text-link" href="/guides/plan-a-china-school-trip/">How to Plan a School Trip to China</a>.</p></div></details>
         <details><summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. School teachers are welcome to accompany their students and support student supervision and group management throughout the program. We usually include one free teacher place for every 10 students, so a group of 30 students would normally have three. Teachers’ international flights, visas and travel insurance are not included. The final number of places is confirmed in your quotation.</p></div></details>
+        <details><summary><span>Do students need a visa for China?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>It depends on each student’s passport and the purpose of the visit. Many nationalities can currently enter China without a visa for short visits, but the rules change and some arrangements do not cover study. Check with the Chinese embassy or visa center in your country before booking flights. Where a visa is needed, we can provide supporting documents.</p></div></details>
+        <details><summary><span>Can you arrange halal or vegetarian meals?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Tell us before you confirm the trip. Halal options are available on request, and we will check what each campus, hotel and restaurant can offer for your group, including vegetarian meals and allergies.</p></div></details>
         <details><summary><span>How far in advance should we plan our trip?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>We generally recommend starting the planning process at least 3 months in advance, especially for programs involving Maple Leaf campus resources, customized activities and accommodation arrangements.</p></div></details>
         <details><summary><span>How are international flights and travel insurance arranged?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>For school groups, we generally recommend that the school arrange round-trip international flights as a group, as well as travel medical insurance for participating students and teachers. Our team can coordinate the local program arrangements in China accordingly.</p></div></details>
         <details><summary><span>What is the process for arranging a program?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer">
@@ -1949,6 +1953,14 @@ function App({ path }: { path?: string }) {
           <AccommodationPage />
           <Footer />
           <FloatingContactBar />
+        </>
+      ) : currentPath === '/guides/plan-a-china-school-trip' ? (
+        <>
+          <Nav />
+          <PlanTripGuidePage />
+          <Footer />
+          <FloatingContactBar />
+          <FaqSchema selector=".immersion-faq-list" />
         </>
       ) : isChineseLanguagePage ? (
         <>

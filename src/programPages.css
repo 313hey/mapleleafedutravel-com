@@ -185,3 +185,6 @@
 .site-page .language-cta .section-label { justify-content: center; margin-bottom: 18px; }
 .site-page .language-cta .section-label p { color: rgba(255, 255, 255, .86); }
 .site-page .language-cta .section-label span { background: rgba(255, 255, 255, .86); }
+
+/* Links inside FAQ answers */
+.immersion-faq-answer .text-link { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
