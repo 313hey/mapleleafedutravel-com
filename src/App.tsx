@@ -342,6 +342,14 @@ const sampleLanguageFlow = [
   },
 ]
 
+const immersionSchoolDay: ScheduleItem[] = [
+  { time: '8:00', activity: 'Morning Reading', detail: 'The day starts with twenty minutes of Chinese reading.' },
+  { time: '8:30–11:50', activity: 'Four Morning Periods', detail: '40-minute lessons such as math, English, music, art or swimming, plus a daily Chinese lesson.' },
+  { time: '11:55', activity: 'Lunch and Rest', detail: 'Lunch in the school dining hall, then a midday rest.' },
+  { time: '14:40–17:05', activity: 'Three Afternoon Periods', detail: 'Lessons with an international teacher, coding, science, and sports such as golf or fencing.' },
+  { time: '18:05', activity: 'Evening Study', detail: 'Chinese homework help, then calligraphy, crafts or art. Lights out follows at a set time for each age group.' },
+]
+
 const immersionSampleWeek: ScheduleItem[] = [
   {
     time: 'Day 1',
@@ -434,6 +442,14 @@ const languageFaqs = [
   {
     question: 'Is the program connected with HSK?',
     answer: 'Maple Leaf Chinese follows a structured K–12 Chinese learning system aligned with HSK standards, and selected Maple Leaf campuses also operate official HSK test centers.',
+  },
+  {
+    question: 'Can individual students join?',
+    answer: 'Our programs are planned mainly for school and partner groups. Families and individual students are welcome to contact us, and we will let you know if there is a suitable option.',
+  },
+  {
+    question: 'How many students are needed to start a class?',
+    answer: 'The minimum depends on the campus, dates and program. Tell us your numbers and preferred dates, and we will confirm the class plan in your quotation.',
   },
   {
     question: 'Can the program be customized for school groups?',
@@ -866,7 +882,7 @@ function ProgramMoments() {
       </div>
       <div className="moments-collage" aria-label="Maple Leaf Edu-Travel program photography">
         {collagePhotos.map((photo) => (
-          <img loading="lazy" decoding="async" src={asset(photo.src)} alt={photo.alt} key={photo.src} />
+          <img loading="lazy" decoding="async" src={asset(photo.src)} srcSet={srcSetFor(asset(photo.src))} sizes="(max-width: 560px) 42vw, (max-width: 1100px) 50vw, 364px" alt={photo.alt} key={photo.src} />
         ))}
       </div>
     </section>
@@ -1064,7 +1080,7 @@ const consultationMailto = enquiryMailto('Consultation request: educational trip
 function Cta() {
   return (
     <section className="cta-section" id="cta">
-      <img loading="lazy" decoding="async" src={asset('cta-exact.webp')} alt="" />
+      <img loading="lazy" decoding="async" src={asset('cta-exact.webp')} srcSet={srcSetFor(asset('cta-exact.webp'))} sizes="100vw" alt="" />
       <div className="cta-tint" />
       <div className="cta-content">
         <h2>Ready to Plan Your Next Educational Journey?</h2>
@@ -1147,11 +1163,11 @@ function Footer() {
           </a>
           <div className="footer-qr-row">
             <figure>
-              <img loading="lazy" decoding="async" src={asset('qr-wechat.jpg')} alt="WeChat QR code" />
+              <img loading="lazy" decoding="async" src={asset('qr-wechat.png')} alt="WeChat QR code" />
               <figcaption>WeChat</figcaption>
             </figure>
             <figure>
-              <img loading="lazy" decoding="async" src={asset('qr-whatsapp.jpg')} alt="WhatsApp QR code" />
+              <img loading="lazy" decoding="async" src={asset('qr-whatsapp.png')} alt="WhatsApp QR code" />
               <figcaption>WhatsApp</figcaption>
             </figure>
           </div>
@@ -1241,7 +1257,7 @@ function FloatingContactBar() {
             ×
           </button>
           <strong>CONNECT ON WECHAT</strong>
-          <img loading="lazy" decoding="async" src={asset('qr-wechat.jpg')} alt="WeChat QR code" />
+          <img loading="lazy" decoding="async" src={asset('qr-wechat.png')} alt="WeChat QR code" />
           <p>Scan to connect with Maple Leaf Edu-Travel</p>
         </div>
       ) : null}
@@ -1392,7 +1408,7 @@ function ChineseLanguageProgramsPage() {
               key={location.name}
             >
               <div>
-                <img loading="lazy" decoding="async" src={asset(location.image)} srcSet={srcSetFor(asset(location.image))} sizes="(max-width: 480px) 100vw, 50vw" alt={`${location.name} campus`} />
+                <img loading="lazy" decoding="async" src={asset(location.image)} srcSet={srcSetFor(asset(location.image))} sizes={index === 0 ? '(max-width: 820px) 94vw, 44vw' : '(max-width: 480px) 46vw, (max-width: 820px) 68vw, 22vw'} alt={`${location.name} campus`} />
               </div>
               <h3>{location.name}</h3>
             </article>
@@ -1415,7 +1431,7 @@ function ChineseLanguageProgramsPage() {
               onClick={() => setActiveFacilityIndex(index)}
             >
               <figure>
-                <img loading="lazy" src={asset(facility.image)} alt={facility.alt} />
+                <img loading="lazy" src={asset(facility.image)} srcSet={srcSetFor(asset(facility.image))} sizes="(max-width: 820px) 46vw, 740px" alt={facility.alt} />
                 <span className="language-facility-label">{facility.label}</span>
               </figure>
             </button>
@@ -1588,7 +1604,7 @@ function SchoolImmersionProgramsPage() {
         </picture>
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
-          <Label>School Immersion Programs</Label>
+          <Label>School Immersion in China for K–12 Groups</Label>
           <h1>Experience Real School Life in China</h1>
           <p>
             Join classes, connect with local students and discover China through an authentic K–12 campus experience
@@ -1637,7 +1653,7 @@ function SchoolImmersionProgramsPage() {
         <div className="immersion-program-steps">
           {immersionLearningDimensions.map((step, index) => (
             <article key={step.title}>
-              <img src={step.image} alt={step.alt} loading="lazy" decoding="async" />
+              <img src={step.image} srcSet={srcSetFor(step.image)} sizes="(max-width: 560px) 50vw, (max-width: 1100px) 30vw, 430px" alt={step.alt} loading="lazy" decoding="async" />
               <div className="immersion-program-step-copy">
                 <h3><span>0{index + 1} —</span> {step.title}</h3>
                 <p>{step.description}</p>
@@ -1655,6 +1671,13 @@ function SchoolImmersionProgramsPage() {
         title="A Sample Week on Campus"
         intro="A sample one-week program. Activities, order and timings vary by campus, season and group."
         items={immersionSampleWeek}
+      />
+
+      <SampleSchedule
+        label="Daily Timetable"
+        title="A School Day on Campus"
+        intro="Based on a visiting group’s timetable at Maple Leaf Hainan: up to nine sessions a day, including two to three in Chinese. Timings vary by campus and age."
+        items={immersionSchoolDay}
       />
 
       <CampusPicker />
@@ -1705,6 +1728,18 @@ function SchoolImmersionProgramsPage() {
             <summary><span>Do students attend real classes?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary>
             <div className="immersion-faq-answer">
               <p>Yes. Depending on students’ ages, language proficiency and the school calendar, selected Maple Leaf classes, workshops and campus activities may be arranged as part of the program.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>When can groups visit?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary>
+            <div className="immersion-faq-answer">
+              <p>Classes run from September to mid-January and from late February to June. The best weeks avoid Chinese public holidays (National Day in late September to early October, Spring Festival from late January to late February and the May Day break in early May) and exam weeks. July and August are the summer holidays. We check each campus’s school calendar before confirming dates.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>How many lessons do students take each day?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary>
+            <div className="immersion-faq-answer">
+              <p>It depends on the campus and age group. On our Maple Leaf Hainan timetable, a full day has four periods in the morning, three in the afternoon and two evening sessions. That includes two to three Chinese sessions, a lesson with an international teacher, and three to four subject or activity classes.</p>
             </div>
           </details>
           <details>
@@ -1801,7 +1836,7 @@ function TravelToChinaProgramPage() {
         <picture><source media="(max-width: 720px)" srcSet="/images/travel-to-china/BJ2A0683-portrait.webp" /><img className="immersion-hero-image" src="/images/travel-to-china/BJ2A0683.webp" fetchPriority="high" alt="Student wearing traditional Chinese ethnic clothing in a garden" /></picture>
         <div className="immersion-hero-shade" />
         <div className="immersion-hero-copy">
-          <Label>Travel to China Program</Label>
+          <Label>China School Trips for International Schools</Label>
           <h1><span>Discover China.</span> <span>Learn by Experience.</span></h1>
           <p>Educational tours of China for school groups in Grades 3–12: history, heritage, food, arts and hands-on cultural experiences over 5–10 days.</p>
           <div className="hero-actions"><a className="button-primary" href="#overview">Explore the Journey</a><a className="button-secondary" href={travelEnquiry}>Plan Your Program</a></div>
@@ -1844,7 +1879,8 @@ function TravelToChinaProgramPage() {
       <section className="immersion-faq"><div className="immersion-section-heading"><Label>FAQ</Label><h2>Frequently Asked Questions</h2></div><div className="immersion-faq-list">
         <details><summary><span>Who are your China study travel programs designed for?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Our programs are designed for international schools, K–12 schools, educational institutions, and student groups seeking meaningful educational experiences in China.</p></div></details>
         <details><summary><span>Can the program be customized for our school?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. Programs can be tailored to your school’s curriculum, grade level, learning objectives, interests, group size, preferred destinations and travel dates.</p></div></details>
-        <details><summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. School teachers are welcome to accompany their students and support student supervision and group management throughout the program.</p></div></details>
+        <details><summary><span>What does the price include?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Quotations are per student. A group quotation covers the program and activities, accommodation, daily meals, local transport within China, entrance tickets, guides and Maple Leaf staff. International flights, visas and travel insurance are arranged by the school and quoted separately.</p></div></details>
+        <details><summary><span>Can our teachers accompany the students?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>Yes. School teachers are welcome to accompany their students and support student supervision and group management throughout the program. Arrangements and costs for accompanying teachers are set out in your quotation.</p></div></details>
         <details><summary><span>How far in advance should we plan our trip?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>We generally recommend starting the planning process at least 3 months in advance, especially for programs involving Maple Leaf campus resources, customized activities and accommodation arrangements.</p></div></details>
         <details><summary><span>How are international flights and travel insurance arranged?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer"><p>For school groups, we generally recommend that the school arrange round-trip international flights as a group, as well as travel medical insurance for participating students and teachers. Our team can coordinate the local program arrangements in China accordingly.</p></div></details>
         <details><summary><span>What is the process for arranging a program?</span><span className="immersion-faq-indicator" aria-hidden="true" /></summary><div className="immersion-faq-answer">

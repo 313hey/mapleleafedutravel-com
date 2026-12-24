@@ -3,6 +3,15 @@ import { accommodationCampuses } from './accommodationData'
 import './AccommodationPage.css'
 import { enquiryMailto } from './enquiry'
 
+const careItems = [
+  ['Separate Rooms for Boys and Girls', 'Boys and girls stay in separate rooms. The room plan is agreed with your school before arrival.'],
+  ['Supervised Residences', 'Access to campus and accommodation areas is controlled. Residential supervision is arranged for each program and confirmed in your proposal.'],
+  ['Evening Routine', 'Evenings follow a set routine of dinner, study or activities, and bedtime. Times are set to suit the age group.'],
+  ['Medical Care', 'If a student feels unwell, our program team helps the group leader arrange medical care and follows our emergency response procedures.'],
+  ['Insurance', 'We recommend that schools arrange travel medical insurance for all students and teachers before departure.'],
+  ['Meals and Allergies', 'Daily meals are served in the school dining hall. Tell us about allergies and dietary needs, including halal meals, before arrival.'],
+]
+
 const enquiryHref = enquiryMailto('Enquiry: Student accommodation')
 
 export default function AccommodationPage() {
@@ -40,9 +49,17 @@ export default function AccommodationPage() {
             <p className="accommodation-campus-summary">{campus.photos.map((photo) => photo.caption).join(' · ')}</p>
           </header>
           <CampusPhotoGallery className="accommodation-gallery" dialogId={'stay-gallery-' + campus.id}
-            label={campus.name + ' accommodation and facilities'} photos={campus.photos} />
+            label={campus.name + ' accommodation and facilities'} photos={campus.photos}
+            sizes="(max-width: 820px) 46vw, (max-width: 1100px) 50vw, 640px" />
         </section>
       ))}
+      <section className="accommodation-care" aria-labelledby="accommodation-care-title">
+        <div className="section-label"><span aria-hidden="true" /><p>Safety & Care</p></div>
+        <h2 id="accommodation-care-title">Safety and Care During Your Stay</h2>
+        <div className="accommodation-care-grid">
+          {careItems.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+        </div>
+      </section>
       <section className="accommodation-planning immersion-cta">
         <div className="section-label"><span aria-hidden="true" /><p>Plan Your Stay</p></div>
         <h2>Accommodation for Your Student Group</h2>

@@ -121,3 +121,19 @@
   .past-hero h1 { font-size: clamp(45px, 13vw, 56px); }
   .past-filters button { padding: 10px; font-size: 12px; }
 }
+
+.past-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1200px; margin: 36px auto 0; text-align: left; }
+.past-story-grid article { display: flex; flex-direction: column; padding: 30px; border-radius: 24px; background: var(--cream); }
+.past-block .past-story-meta { margin: 0; color: var(--red); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.past-story-grid h3 { margin: 10px 0 0; color: var(--deep); font: 600 24px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.past-story-grid ul { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.past-story-grid li + li { margin-top: 8px; }
+.past-story-grid a { margin-top: auto; padding-top: 20px; color: var(--red); font-weight: 600; }
+.past-story-grid a:hover { color: var(--red-hover, #8c1d24); }
+@media (min-width: 901px) {
+  .past-story-grid.single { grid-template-columns: 1fr; max-width: 900px; }
+  .past-story-grid.single article { padding: 40px 48px; }
+  .past-story-grid.single ul { columns: 2; column-gap: 40px; }
+  .past-story-grid.single li { break-inside: avoid; margin: 0 0 10px; }
+}
+@media (max-width: 900px) { .past-story-grid { grid-template-columns: 1fr; } }
