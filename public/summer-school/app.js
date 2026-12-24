@@ -60,7 +60,8 @@ const PLACES=[
  ['Yu Garden','A classical garden in the old city.','weekend/yu-garden'],
  ['City God Temple','The old street and its shops.','weekend/old-street'],
  ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
- ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall']
+ ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall'],
+ ['Company visit','Robots at work in a car factory.','weekend/company-visit']
 ];
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
 const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
