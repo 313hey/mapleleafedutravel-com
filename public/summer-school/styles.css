@@ -317,13 +317,13 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 .trip .who+ul{padding-top:12px}
 .enrol{margin-top:clamp(56px,8vw,90px)}
 .enrol h2{font-size:clamp(30px,4vw,44px)}
-.eg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.eg div{background:var(--alt);border-radius:28px;padding:30px}
-.eg h3{font-size:22px}
-.eg p{margin-top:6px;font-size:16px;font-weight:600}
-.eg ol{margin:16px 0 0;padding-left:22px;display:grid;gap:12px;font-size:16px;color:var(--mute)}
-.eg li::marker{color:var(--red);font-weight:700}
-@media(max-width:760px){.eg{grid-template-columns:1fr}}
+.enrol .sub{margin-top:8px}
+.eg{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.eg li{background:var(--alt);border-radius:24px;padding:24px 20px;counter-increment:s}
+.eg li::before{content:counter(s);display:block;font-size:15px;font-weight:700;color:var(--red)}
+.eg h3{font-size:19px;margin-top:6px}
+.eg p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--mute)}
+@media(max-width:980px){.eg{grid-template-columns:1fr}.eg li{padding:20px 22px}}
 
 /* main-site red stats band */
 .band{background:#8c1d24}
