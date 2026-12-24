@@ -17,14 +17,11 @@
 .past-hero div { padding: 54px 4% 54px var(--content-inset); flex: 1; }
 .past-hero img { display: block; width: 56%; height: auto; }
 .past-hero h1 { margin: 24px 0; font-size: clamp(56px, 6.3vw, 104px); line-height: .97; }
-.past-hero em { color: rgba(255, 255, 255, 0.86); }
 .past-hero p, .past-cta p { color: #f0ede7; max-width: 46ch; }
 .past-hero p { margin-left: 0; }
 .past-label {
   display: block;
-  font: 600 11px/1.5 var(--font-text);
-  letter-spacing: .17em;
-  text-transform: uppercase;
+  font: 600 15px/1.4 var(--font-text);
   color: rgba(255, 255, 255, 0.86);
 }
 .film-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 38px; }
@@ -50,8 +47,8 @@
   line-height: 1.6;
   align-self: start;
 }
-.film-grid .past-label { margin-top: 22px; color: var(--red); }
-.film-grid strong { display: block; color: var(--deep); margin: 7px 0 10px; font-size: 30px; }
+.film-grid .past-label { margin-top: 18px; color: var(--red); font-size: 14px; }
+.film-grid strong { display: block; color: var(--deep); margin: 5px 0 8px; font-size: 26px; }
 .past-player { border: none; padding: 0; background: transparent; width: min(94vw, 1080px, 145vh); }
 .past-player::backdrop { background: rgba(0, 0, 0, 0.92); }
 .past-player button { display: block; margin-left: auto; color: white; border: none; background: transparent; font-size: 34px; }
@@ -117,7 +114,7 @@
   .highlight-track { margin-top: 16px; gap: 12px; }
   .highlight-track figure { flex-basis: 86%; }
   .past-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .past-block, .past-hero { --content-inset: 20px; }
+  .past-block, .past-hero { --content-inset: 24px; }
   .past-hero h1 { font-size: clamp(45px, 13vw, 56px); }
   .past-filters button { padding: 10px; font-size: 12px; }
 }
@@ -137,3 +134,28 @@
   .past-story-grid.single li { break-inside: avoid; margin: 0 0 10px; }
 }
 @media (max-width: 900px) { .past-story-grid { grid-template-columns: 1fr; } }
+
+/* Same heading layout as the program pages: text starts at the page margin */
+.past-block:not(.past-cta) { text-align: left; }
+.past-block:not(.past-cta) > p:not([role=status]) { margin-left: 0; }
+.past-block .film-more, .past-block > p[role=status] { text-align: center; }
+.moments > .button-primary { display: flex; width: fit-content; margin-inline: auto; }
+.past-filters { justify-content: flex-start; margin: 28px 0; }
+.past-story-grid, .past-story-grid.single { max-width: none; margin-top: 32px; }
+.past-hero .hero-actions { margin-top: 30px; padding: 0; }
+.film-grid button[hidden] { display: none; }
+.past-stories { padding-top: 0; }
+.site-page:has(> .past-hero) .other-programs { background: var(--cream); }
+.site-page:has(> .past-hero) .other-programs .program-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1024px) {
+  .site-page:has(> .past-hero) .other-programs .program-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  /* One row of filters to swipe, instead of four rows */
+  .past-filters { flex-wrap: nowrap; margin: 22px -24px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+  .past-filters::-webkit-scrollbar { display: none; }
+  .past-filters button { flex: none; min-height: 44px; padding: 10px 16px; font-size: 14px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .past-block, .past-hero { --content-inset: 32px; }
+}
