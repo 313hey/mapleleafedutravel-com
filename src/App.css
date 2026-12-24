@@ -2406,7 +2406,7 @@ button {
 
 .footer-section {
   position: relative;
-  height: 628px;
+  height: 662px;
   background: var(--footer);
   color: #fff;
   overflow: hidden;
@@ -2583,7 +2583,7 @@ button {
   position: absolute;
   left: var(--content-inset);
   right: var(--content-inset);
-  top: 513px;
+  top: 547px;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
