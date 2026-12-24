@@ -12,17 +12,17 @@
 <meta property="og:description" content="1–3 week international summer school in Shanghai, 18 July – 9 August 2027. Ages 10–18.">
 <meta property="og:image" content="https://www.mapleleafedutravel.com/summer-school/img/bund-night-group.jpg">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div id="prog" aria-hidden="true"></div>
 <header class="gn"><div class="in">
-  <button class="logo" data-view="home" aria-label="MLGSA 2027 overview"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#d0021b" d="M50 4 58 22 68 16 64 40 80 30 84 40 96 38 88 54 94 58 72 72 74 82 54 78 53 96 47 96 46 78 26 82 28 72 6 58 12 54 4 38 16 40 20 30 36 40 32 16 42 22Z"/></svg><span>MLGSA 2027</span></button>
+  <a class="brand" href="/" aria-label="Maple Leaf Edu-Travel home"><img src="/figma-assets/logo-nav.webp" alt="" width="85" height="50"><img class="wm" src="/figma-assets/logo-nav-new.webp" alt="" width="66" height="50"></a>
+  <button class="logo" data-view="home">Summer Academy 2027</button>
   <nav aria-label="Main"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dates">Dates</button></nav>
-  <button class="pill" data-view="apply">Apply</button>
+  <a class="pill" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register</a>
 </div></header>
 
 <!-- ================= OVERVIEW ================= -->
@@ -38,7 +38,7 @@
   <div class="stage"><figure class="frame" id="heroFrame" style="margin:0"><img src="img/bund-night-group.jpg" alt="Maple Leaf students on the Bund at night" fetchpriority="high"><figcaption>The Bund, Shanghai · Maple Leaf students, autumn 2026</figcaption></figure></div>
 </section>
 
-<section class="sec" style="padding-block:clamp(56px,8vw,96px)">
+<section class="sec band" style="padding-block:clamp(56px,8vw,96px)">
   <div class="in stats rv">
     <div><b>18 Jul</b><span>to 9 Aug 2027</span></div>
     <div><b>1–3</b><span>weeks, start any week</span></div>
@@ -53,7 +53,7 @@
 
 <section class="sec">
   <div class="in">
-    <div class="rv"><div class="eyebrow">The programme</div><h2>Language, plus<br>everything else.</h2><p class="sub">Every student picks a language track. Afternoons bring the same seven shared courses, whichever week they join.</p></div>
+    <div class="rv"><div class="eyebrow">The program</div><h2>Language, plus<br>everything else.</h2><p class="sub">Every student picks a language track. Afternoons bring the same seven shared courses, whichever week they join.</p></div>
     <div class="bento" id="bento"></div>
   </div>
 </section>
@@ -73,7 +73,7 @@
   </div>
 </section>
 
-<section class="mq" aria-label="Photos from past Maple Leaf programmes"><div class="row" id="mq1"></div><div class="row r2" id="mq2"></div></section>
+<section class="mq" aria-label="Photos from past Maple Leaf programs"><div class="row" id="mq1"></div><div class="row r2" id="mq2"></div></section>
 
 <section class="sec" style="background:var(--alt)">
   <div class="in">
@@ -86,13 +86,13 @@
 
 <section class="sec" id="about">
   <div class="in">
-    <div class="rv"><div class="eyebrow">Behind the programme</div><h2>Three decades of<br>international education.</h2><p class="sub">Maple Leaf opened its first international school in 1995. Today its K–12 schools reach 20 cities in China and abroad.</p></div>
+    <div class="rv"><div class="eyebrow">Behind the program</div><h2>Three decades of<br>international education.</h2><p class="sub">Maple Leaf opened its first international school in 1995. Today its K–12 schools reach 20 cities in China and abroad.</p></div>
     <div class="hl three">
       <div class="rv"><b>A curriculum to build on</b><span>Summer courses draw on the Maple Leaf World School Program. Ecctis, the UK agency for international qualifications, has assessed its high school diploma as comparable to A Level standards.</span></div>
-      <div class="rv"><b>Levels for every learner</b><span>The English Track uses Maple Leaf English, with nine levels aligned to the CEFR and IELTS. The Chinese Track uses Maple Leaf's own K–12 Chinese programme.</span></div>
+      <div class="rv"><b>Levels for every learner</b><span>The English Track uses Maple Leaf English, with nine levels aligned to the CEFR and IELTS. The Chinese Track uses Maple Leaf's own K–12 Chinese program.</span></div>
       <div class="rv"><b>Qualified teachers</b><span>Lessons are taught by qualified full-time teachers from Maple Leaf schools.</span></div>
     </div>
-    <p class="tiny">Organised by Maple Leaf Edu-Travel, the group's study-tour company, which has taken more than 20,000 students on trips abroad.</p>
+    <p class="tiny">Organized by Maple Leaf Edu-Travel, the group's study-tour company, which has taken more than 20,000 students on trips abroad.</p>
   </div>
 </section>
 
@@ -100,7 +100,7 @@
   <div class="in c">
     <div class="rv"><div class="eyebrow">How it works</div><h2>Four steps to summer.</h2></div>
     <div class="steps" id="steps"></div>
-    <div style="margin-top:48px"><button class="pill big" data-view="apply">Plan your summer</button></div>
+    <div style="margin-top:48px"><a class="pill big" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register now</a></div>
   </div>
 </section>
 </main>
@@ -109,7 +109,7 @@
 <main id="v-shanghai" class="view" hidden>
 
 <section class="sh" id="cHero"><img class="bg" id="shImg" src="img/campus-green.jpg" alt="Maple Leaf Shanghai campus: red-brick buildings and green lawns"><div class="in"><small>East China · global city</small><h1 aria-label="Shanghai." id="shTitle"></h1><p class="sub">Live and learn at Maple Leaf International School Shanghai. Spend weekends in one of the world's great cities.</p><div class="chips"><span>18 July – 9 August 2027</span><span>1, 2 or 3 weeks</span><span>Ages 10–18</span><span>English or Chinese track</span><span>On-campus boarding</span></div></div></section>
-<nav class="lnav" aria-label="Sections on this page"><div class="in" id="cNav"><b>Shanghai</b><button data-go="c-overview">Overview</button><button data-go="c-day">A day</button><button data-go="c-courses">Courses</button><button data-go="c-campus">Campus</button><button data-go="c-video">Video tour</button><button data-go="c-life">Student life</button><button data-go="c-trips">Weekends</button><button class="pill" data-view="apply">Apply</button></div></nav>
+<nav class="lnav" aria-label="Sections on this page"><div class="in" id="cNav"><b>Shanghai</b><button data-go="c-overview">Overview</button><button data-go="c-day">A day</button><button data-go="c-courses">Courses</button><button data-go="c-campus">Campus</button><button data-go="c-video">Video tour</button><button data-go="c-life">Student life</button><button data-go="c-trips">Weekends</button><a class="pill" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register</a></div></nav>
 
 <section class="sec" id="c-overview" style="padding-bottom:clamp(40px,6vw,70px)">
   <div class="in"><div class="rv"><div class="eyebrow">Overview</div><h2>A garden campus in a global city.</h2><p class="sub">Students board on campus, study alongside Chinese students and explore Shanghai and Suzhou at weekends.</p></div><div class="hl" id="cHl"></div></div>
@@ -139,21 +139,21 @@
 
 <section class="tour" id="c-video" aria-label="Campus video tour">
   <div class="in c">
-    <div class="rv"><div class="eyebrow" style="color:#ff5a66">Campus tour</div><h2>Take a walk<br>around campus.</h2><p class="sub">From the main entrance to the dorms in 85 seconds, with English and Chinese subtitles.</p></div>
+    <div class="rv"><div class="eyebrow" style="color:#ff7a7a">Campus tour</div><h2>Take a walk<br>around campus.</h2><p class="sub">From the main entrance to the dorms in 85 seconds, with English and Chinese subtitles.</p></div>
     <div class="player"><video id="tourv" src="img/campus-tour.mp4" poster="img/campus-tour-cover.jpg" playsinline preload="none" controls></video><button class="go" id="tourgo" aria-label="Play the campus tour with sound"><i><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#fff"/></svg></i>Watch the tour · 1:25</button></div>
   </div>
 </section>
 
 <section class="sec" id="c-life">
-  <div class="in"><div class="rv"><div class="eyebrow">Student life</div><h2>Friends from<br>everywhere.</h2><p class="sub">Music, art, cooking, sport and teamwork with students from China and around the world, every day of the programme.</p></div><div class="life" id="life"></div></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Student life</div><h2>Friends from<br>everywhere.</h2><p class="sub">Music, art, cooking, sport and teamwork with students from China and around the world, every day of the program.</p></div><div class="life" id="life"></div></div>
 </section>
 
 <section class="sec" id="c-trips" style="background:var(--alt)">
-  <div class="in"><div class="rv"><div class="eyebrow">Weekend excursions</div><h2>Two full days out,<br>every weekend.</h2><p class="sub">Saturday and Sunday are full-day trips, set by your package. Every package includes City Highlights and Disneyland; longer stays add Suzhou, a university visit and more of the city.</p></div><div class="trips" id="trips"></div><p class="tiny">Every trip is staff-led, with transport included. Midday plans favour indoor venues in the summer heat.</p></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Weekend excursions</div><h2>Two full days out,<br>every weekend.</h2><p class="sub">Saturday and Sunday are full-day trips, set by your package. Every package includes City Highlights and Disneyland; longer stays add Suzhou, a university visit and more of the city.</p></div><div class="trips" id="trips"></div><p class="tiny">Every trip is staff-led, with transport included. Midday plans favor indoor venues in the summer heat.</p></div>
 </section>
 
 <section class="sec next" id="c-next">
-  <div class="in rv"><div class="eyebrow" style="color:#ff5a66">Next step</div><h2>Ready for Shanghai?</h2><p class="sub">Choose your track and package. It takes a minute, and our team replies with fees and next steps.</p><div class="row"><button class="pill big" data-view="apply">Plan your summer</button><button class="pill big ghost" data-view="dates">See dates &amp; packages</button></div></div>
+  <div class="in rv"><div class="eyebrow" style="color:#ff7a7a">Next step</div><h2>Ready for Shanghai?</h2><p class="sub">Register online with your language track and package. Our team replies with fees and next steps.</p><div class="row"><a class="pill big" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register now</a><button class="pill big ghost" data-view="dates">See dates &amp; packages</button></div></div>
 </section>
 </main>
 
@@ -170,37 +170,29 @@
     </div>
     <div class="plan" id="plan" aria-live="polite"></div>
     <div class="incl rv"><h3>Included in every package</h3><ul><li>Classes and course materials</li><li>On-campus boarding</li><li>Weekdays: breakfast, lunch and dinner on campus</li><li>Weekends: breakfast on campus, lunch and dinner out (two meal vouchers at Disneyland)</li><li>Weekend trips with staff and transport</li><li>One group airport pick-up and one group drop-off</li></ul><p class="tiny">Airport transfers are for the whole group arriving and leaving on the same flight. Extra transfers for separate flights are charged separately. Fees are confirmed by our team after your enquiry.</p></div>
+    <div class="enrol"><h2>Two ways to register.</h2><div class="eg" id="enrol"></div></div>
+    <div class="c" style="margin-top:48px"><a class="pill big" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register now</a></div>
   </div>
 </section>
 </main>
 
-<!-- ================= APPLY ================= -->
-<main id="v-apply" class="view" hidden>
-<section class="ap">
-  <div class="in">
-    <div class="eyebrow" style="color:#ff5a66">Plan your summer</div>
-    <h1>Build your summer<br>in three choices.</h1>
-    <p class="sub">Email your choices to our team. We reply with fees, the registration form and next steps.</p>
-    <div class="pg">
-      <form id="pf" onsubmit="return false">
-        <fieldset><legend><b>1</b>Language track</legend><div class="opts">
-          <label class="opt"><input type="radio" name="lang" id="p-en" value="English Track" checked><span>English Track</span></label>
-          <label class="opt"><input type="radio" name="lang" id="p-zh" value="Chinese Track"><span>Chinese Track</span></label></div></fieldset>
-        <fieldset><legend><b>2</b>Package</legend><div class="opts col" id="popts"></div></fieldset>
-        <fieldset><legend><b>3</b>Applying as</legend><div class="opts">
-          <label class="opt"><input type="radio" name="who" id="p-ind" value="Individual student" checked><span>Individual student</span></label>
-          <label class="opt"><input type="radio" name="who" id="p-grp" value="School or agency group"><span>School or agency group</span></label></div></fieldset>
-      </form>
-      <aside class="sum" aria-live="polite"><h3>Your summer</h3><dl id="sumdl"></dl><a class="pill" id="mail" href="mailto:edu-travel@mapleleaf.net.cn">Email our team</a><button class="pill ghost" id="copy" type="button">Copy summary</button><span id="copied" role="status"></span><p class="to">Or write to <a href="mailto:edu-travel@mapleleaf.net.cn">edu-travel@mapleleaf.net.cn</a></p><p class="tiny" style="color:#8e8e93">Fees are to be confirmed. Our team sends them after your enquiry.</p></aside>
-    </div>
-    <div class="steps" id="steps2"></div>
-    <div class="enrol"><h2>How to enrol.</h2><div class="eg" id="enrol"></div></div>
-  </div>
-</section>
-</main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx" aria-label="Close">✕</button><button class="l" id="lbl" aria-label="Previous">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="r" id="lbr" aria-label="Next">›</button></div>
-<footer><div class="in"><div><b>Maple Leaf Global Summer Academy 2027</b> · 枫叶文旅 Maple Leaf Edu-Travel · 18 July – 9 August 2027 · <a href="mailto:edu-travel@mapleleaf.net.cn">edu-travel@mapleleaf.net.cn</a> · <a href="/">mapleleafedutravel.com</a></div><nav aria-label="Footer"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dates">Dates</button><button data-view="apply">Apply</button></nav><div style="flex-basis:100%;font-size:12px">Trip photos from Wikimedia Commons: Humble Administrator&#39;s Garden by King of Hearts (CC BY-SA 4.0); Shanghai Disneyland castle by Jeremy Thompson (CC BY 2.0); Shanghai Jiao Tong University gate by 谢宇杰 (CC BY-SA 4.0). All other photos and video by Maple Leaf Edu-Travel.</div></div></footer>
+<footer class="ft"><div class="in">
+  <img class="ft-logo" src="/figma-assets/logo-footer.png" alt="" width="190" height="112" loading="lazy">
+  <div class="ft-main">
+    <div class="ft-about"><h2>Maple Leaf</h2><strong>EDU-TRAVEL</strong><p>Maple Leaf Global Summer Academy is run by Maple Leaf Edu-Travel. Backed by Maple Leaf Educational Systems, founded in 1995, we draw on over 30 years of K–12 education experience.</p></div>
+    <nav class="ft-col" aria-label="Summer Academy"><h3>Summer Academy 2027</h3><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dates">Dates &amp; packages</button><a data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20registration" target="_blank" rel="noopener">Register</a></nav>
+    <nav class="ft-col" aria-label="Maple Leaf Edu-Travel"><h3>Maple Leaf Edu-Travel</h3><a href="/">Home</a><a href="/programs/school-immersion/">School Immersion Program</a><a href="/programs/travel-to-china/">Travel to China Program</a><a href="/programs/chinese-language/">Chinese Language Programs</a><a href="/past-programs/">Past Programs</a></nav>
+    <div class="ft-col ft-contact"><h3>Contact &amp; Support</h3><a href="mailto:edu-travel@mapleleaf.net.cn"><img src="/figma-assets/mail.svg" alt="">edu-travel@mapleleaf.net.cn</a><a href="tel:+8675528998737"><img src="/figma-assets/phone.svg" alt="">+86 755 28998737</a>
+      <div class="ft-soc"><a href="https://www.youtube.com/@mapleleafedutravel" aria-label="YouTube" target="_blank" rel="noreferrer"><img src="/figma-assets/social-youtube.svg" alt=""></a><a href="https://www.facebook.com/profile.php?id=61591715675249" aria-label="Facebook" target="_blank" rel="noreferrer"><img src="/figma-assets/social-facebook.svg" alt=""></a><a href="https://www.instagram.com/mapleleafedt/" aria-label="Instagram" target="_blank" rel="noreferrer"><img src="/figma-assets/social-instagram.svg" alt=""></a><a href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" aria-label="WhatsApp" target="_blank" rel="noreferrer"><img src="/figma-assets/social-whatsapp.svg" alt=""></a></div>
+      <div class="ft-qr"><figure><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="88" height="88" loading="lazy"><figcaption>WeChat</figcaption></figure><figure><img src="/figma-assets/qr-whatsapp.png" alt="WhatsApp QR code" width="88" height="88" loading="lazy"><figcaption>WhatsApp</figcaption></figure></div>
+    </div>
+  </div>
+  <div class="ft-bottom"><p>© 2026 Maple Leaf Edu-Travel. All rights reserved.</p><p>Trip photos from Wikimedia Commons: Humble Administrator&#39;s Garden by King of Hearts (CC BY-SA 4.0); Shanghai Disneyland castle by Jeremy Thompson (CC BY 2.0); Shanghai Jiao Tong University gate by 谢宇杰 (CC BY-SA 4.0). All other photos and video by Maple Leaf Edu-Travel.</p></div>
+</div></footer>
+
+<div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
 <script src="app.js" defer></script>
 </body>
