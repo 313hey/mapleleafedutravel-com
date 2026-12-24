@@ -84,7 +84,19 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="about">
+  <div class="in">
+    <div class="rv"><div class="eyebrow">Behind the programme</div><h2>Three decades of<br>international education.</h2><p class="sub">Maple Leaf opened its first international school in 1995. Today its K–12 schools reach 20 cities in China and abroad.</p></div>
+    <div class="hl three">
+      <div class="rv"><b>A curriculum to build on</b><span>Summer courses draw on the Maple Leaf World School Program. Ecctis, the UK agency for international qualifications, has assessed its high school diploma as comparable to A Level standards.</span></div>
+      <div class="rv"><b>Levels for every learner</b><span>The English Track uses Maple Leaf English, with nine levels aligned to the CEFR and IELTS. The Chinese Track uses Maple Leaf's own K–12 Chinese programme.</span></div>
+      <div class="rv"><b>Qualified teachers</b><span>Lessons are taught by qualified full-time teachers from Maple Leaf schools.</span></div>
+    </div>
+    <p class="tiny">Organised by Maple Leaf Edu-Travel, the group's study-tour company, which has taken more than 20,000 students on trips abroad.</p>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--alt)">
   <div class="in c">
     <div class="rv"><div class="eyebrow">How it works</div><h2>Four steps to summer.</h2></div>
     <div class="steps" id="steps"></div>
@@ -105,7 +117,7 @@
 
 <section class="sec" id="c-day" style="background:var(--alt)">
   <div class="in day">
-    <div class="sticky rv"><div class="eyebrow">A day at summer school</div><h2>Learn. Make.<br>Play. Repeat.</h2><p class="sub">Three 45-minute language lessons every morning, three shared courses every afternoon, campus life every evening.</p><div class="ph"><img src="img/group-learning.jpg" alt="Students working together in class" loading="lazy"></div></div>
+    <div class="sticky rv"><div class="eyebrow">A day at summer school</div><h2>Learn. Make.<br>Play. Repeat.</h2><p class="sub">Three 45-minute language lessons every morning, three shared courses every afternoon, campus life every evening. Each week ends with a Friday project showcase.</p><div class="ph"><img src="img/group-learning.jpg" alt="Students working together in class" loading="lazy"></div></div>
     <ol class="tl" id="tl"></ol>
   </div>
 </section>
@@ -137,7 +149,7 @@
 </section>
 
 <section class="sec" id="c-trips" style="background:var(--alt)">
-  <div class="in"><div class="rv"><div class="eyebrow">Weekend excursions</div><h2>Two full days out,<br>every weekend.</h2><p class="sub">Saturday and Sunday are full-day trips, set by your package. Nothing to choose: your first weekend is always City Highlights and Suzhou, then Disneyland and the university visit, then business and culture.</p></div><div class="trips" id="trips"></div><p class="tiny">Every trip is staff-led, with transport included. Midday plans favour indoor venues in the summer heat.</p></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Weekend excursions</div><h2>Two full days out,<br>every weekend.</h2><p class="sub">Saturday and Sunday are full-day trips, set by your package. Every package includes City Highlights and Disneyland; longer stays add Suzhou, a university visit and more of the city.</p></div><div class="trips" id="trips"></div><p class="tiny">Every trip is staff-led, with transport included. Midday plans favour indoor venues in the summer heat.</p></div>
 </section>
 
 <section class="sec next" id="c-next">
@@ -154,7 +166,7 @@
   <div class="in">
     <div class="wtab" id="wtab"></div>
     <div class="pkgs" id="pkgs"></div>
-    <div class="incl rv"><h3>Included in every package</h3><ul><li>Classes and course materials</li><li>On-campus boarding</li><li>Three meals a day on weekdays, breakfast at weekends</li><li>Weekend trips with staff and transport</li><li>Airport pick-up and drop-off</li></ul><p class="tiny">Fees are confirmed by our team after your enquiry.</p></div>
+    <div class="incl rv"><h3>Included in every package</h3><ul><li>Classes and course materials</li><li>On-campus boarding</li><li>Weekdays: breakfast, lunch and dinner on campus</li><li>Weekends: breakfast on campus, lunch and dinner out (two meal vouchers at Disneyland)</li><li>Weekend trips with staff and transport</li><li>One group airport pick-up and one group drop-off</li></ul><p class="tiny">Airport transfers are for the whole group arriving and leaving on the same flight. Extra transfers for separate flights are charged separately. Fees are confirmed by our team after your enquiry.</p></div>
     <div class="c" style="margin-top:48px"><button class="pill big" data-view="apply">Plan your summer</button></div>
   </div>
 </section>
@@ -166,7 +178,7 @@
   <div class="in">
     <div class="eyebrow" style="color:#ff5a66">Plan your summer</div>
     <h1>Build your summer<br>in three choices.</h1>
-    <p class="sub">Copy the summary and send it to our team. We reply with fees, the registration form and next steps.</p>
+    <p class="sub">Email your choices to our team. We reply with fees, the registration form and next steps.</p>
     <div class="pg">
       <form id="pf" onsubmit="return false">
         <fieldset><legend><b>1</b>Language track</legend><div class="opts">
@@ -177,15 +189,16 @@
           <label class="opt"><input type="radio" name="who" id="p-ind" value="Individual student" checked><span>Individual student</span></label>
           <label class="opt"><input type="radio" name="who" id="p-grp" value="School or agency group"><span>School or agency group</span></label></div></fieldset>
       </form>
-      <aside class="sum" aria-live="polite"><h3>Your summer</h3><dl id="sumdl"></dl><button class="pill" id="copy" type="button">Copy summary</button><span id="copied"></span><p class="tiny" style="color:#8e8e93">Fees are to be confirmed. Our team sends them after your enquiry.</p></aside>
+      <aside class="sum" aria-live="polite"><h3>Your summer</h3><dl id="sumdl"></dl><a class="pill" id="mail" href="mailto:edu-travel@mapleleaf.net.cn">Email our team</a><button class="pill ghost" id="copy" type="button">Copy summary</button><span id="copied" role="status"></span><p class="to">Or write to <a href="mailto:edu-travel@mapleleaf.net.cn">edu-travel@mapleleaf.net.cn</a></p><p class="tiny" style="color:#8e8e93">Fees are to be confirmed. Our team sends them after your enquiry.</p></aside>
     </div>
     <div class="steps" id="steps2"></div>
+    <div class="enrol"><h2>How to enrol.</h2><div class="eg" id="enrol"></div></div>
   </div>
 </section>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbx" aria-label="Close">✕</button><button class="l" id="lbl" aria-label="Previous">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="r" id="lbr" aria-label="Next">›</button></div>
-<footer><div class="in"><div><b>Maple Leaf Global Summer Academy 2027</b> · 枫叶文旅 Maple Leaf Edu-Travel · 18 July – 9 August 2027 · <a href="/">mapleleafedutravel.com</a></div><nav aria-label="Footer"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dates">Dates</button><button data-view="apply">Apply</button></nav><div style="flex-basis:100%;font-size:12px">Trip photos from Wikimedia Commons: Humble Administrator&#39;s Garden by King of Hearts (CC BY-SA 4.0); Shanghai Disneyland castle by Jeremy Thompson (CC BY 2.0); Shanghai Jiao Tong University gate by 谢宇杰 (CC BY-SA 4.0). All other photos and video by Maple Leaf Edu-Travel.</div></div></footer>
+<footer><div class="in"><div><b>Maple Leaf Global Summer Academy 2027</b> · 枫叶文旅 Maple Leaf Edu-Travel · 18 July – 9 August 2027 · <a href="mailto:edu-travel@mapleleaf.net.cn">edu-travel@mapleleaf.net.cn</a> · <a href="/">mapleleafedutravel.com</a></div><nav aria-label="Footer"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dates">Dates</button><button data-view="apply">Apply</button></nav><div style="flex-basis:100%;font-size:12px">Trip photos from Wikimedia Commons: Humble Administrator&#39;s Garden by King of Hearts (CC BY-SA 4.0); Shanghai Disneyland castle by Jeremy Thompson (CC BY 2.0); Shanghai Jiao Tong University gate by 谢宇杰 (CC BY-SA 4.0). All other photos and video by Maple Leaf Edu-Travel.</div></div></footer>
 
 <script src="app.js" defer></script>
 </body>
