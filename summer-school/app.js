@@ -32,11 +32,11 @@ const CAMPUS=[['campus-green.jpg','The campus','Red-brick buildings set in green
 const LIFE=[['field-coaching.jpg','Team games','wide'],['keyboard.jpg','Music','tall'],['brush-guidance.jpg','Chinese painting',''],['cooking-smiles.jpg','Cooking class','tall'],['group-learning.jpg','Project work',''],['garden-group.jpg','Out in the city','wide'],['craft-group.jpg','Crafts',''],['staircase-wave.jpg','New friends','']];
 /* weekend n of a student's stay → two fixed day trips. Last item: which packages include the trip. */
 const TRIPS=[
- ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],['jinmao-tower','bund'],'All packages'],
+ ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],['jinmao-tower','lujiazui','nanjing-road','bund'],'All packages'],
  ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at the Suzhou Institute for Advanced Research, Harbin Institute of Technology','Pingjiang Road','Traditional boat ride'],['humble-garden','pingjiang','hit-suzhou'],'2 and 3-week packages'],
  ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],['disney'],'All packages · on Sunday of weekend 1 for 1-week students'],
- ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu'],'2 and 3-week packages'],
- ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],['company-visit','planning-hall','wukang-road'],'3-week package'],
+ ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu','xintiandi'],'2 and 3-week packages'],
+ ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],['company-visit','planning-hall','wukang-road','huaihai-road'],'3-week package'],
  ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],['yu-garden','old-street','science-museum'],'3-week package']
 ];
 const PKGS=[
@@ -49,14 +49,18 @@ const PKGS=[
 ];
 /* weekend places on the Shanghai page; the day-by-day trips are in TRIPS */
 const PLACES=[
- ['Jin Mao Tower','The observation deck and the Lujiazui skywalk.','weekend/jinmao-tower'],
+ ['Jin Mao Tower','The observation deck.','weekend/jinmao-tower'],
+ ['Lujiazui','The skywalk among the towers.','weekend/lujiazui'],
+ ['Nanjing Road','The pedestrian street and its shops.','weekend/nanjing-road'],
  ['The Bund','The riverfront at night.','weekend/bund'],
  ['Company visit','','weekend/company-visit'],
  ['Humble Administrator\u2019s Garden','A classical garden in Suzhou.','weekend/humble-garden'],
  ['Pingjiang Road','Old canals and a boat ride in Suzhou.','weekend/pingjiang'],
  ['Harbin Institute of Technology, Suzhou','A workshop at the research institute.','weekend/hit-suzhou'],
  ['Shanghai Jiao Tong University','A campus visit.','weekend/sjtu'],
+ ['Xintiandi','Shops and caf\u00e9s in the city centre.','weekend/xintiandi'],
  ['Wukang Road','A city walk past historic buildings.','weekend/wukang-road'],
+ ['Huaihai Road','One of the city\u2019s main shopping streets.','weekend/huaihai-road'],
  ['Yu Garden','A classical garden in the old city.','weekend/yu-garden'],
  ['City God Temple','The old street and its shops.','weekend/old-street'],
  ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
@@ -142,7 +146,8 @@ const showShot=k=>{const [c,trip]=shots[k],n=PLACES.find(x=>x[2]==='weekend/'+c)
  if(galSeen&&!RM){const v=clip(c);v.setAttribute('aria-label',n);gm.prepend(v);v.play().catch(()=>{});}};
 const showGallery=len=>{const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(b[3][0]==='disney')-(a[3][0]==='disney'));
  shots=t.flatMap(x=>x[3].map(c=>[c,x[0]]));
- gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${PLACES.find(q=>q[2]==='weekend/'+x[0])[0]}"><img src="img/weekend/${x[0]}-thumb.jpg" alt="" loading="lazy"></button>`).join('');gt.classList.toggle('few',shots.length<4);showShot(0);};
+ gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${PLACES.find(q=>q[2]==='weekend/'+x[0])[0]}"><img src="img/weekend/${x[0]}-thumb.jpg" alt="" loading="lazy"></button>`).join('');gt.classList.toggle('few',shots.length<5);gt.style.setProperty('--n',shots.length>8?Math.ceil(shots.length/2):shots.length);showShot(0);};
+new ResizeObserver(()=>gal.style.setProperty('--gh',gal.offsetHeight+'px')).observe(gal);
 if(HOVER&&!RM)gt.addEventListener('pointerover',e=>{const b=e.target.closest('[data-shot]');if(b)clip(shots[+b.dataset.shot][0]);});
 gt.addEventListener('click',e=>{const b=e.target.closest('[data-shot]');if(b)showShot(+b.dataset.shot);});
 new IntersectionObserver(es=>es.forEach(({isIntersecting:on})=>{const v=gm.querySelector('video');if(on&&!galSeen){galSeen=true;showShot(Math.max(0,[...gt.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));}else if(v)on?v.play().catch(()=>{}):v.pause();})).observe(gm);
