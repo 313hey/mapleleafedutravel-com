@@ -32,12 +32,12 @@ const CAMPUS=[['campus-green.jpg','The campus','Red-brick buildings set in green
 const LIFE=[['field-coaching.jpg','Team games','wide'],['keyboard.jpg','Music','tall'],['brush-guidance.jpg','Chinese painting',''],['cooking-smiles.jpg','Cooking class','tall'],['group-learning.jpg','Project work',''],['garden-group.jpg','Out in the city','wide'],['craft-group.jpg','Crafts',''],['staircase-wave.jpg','New friends','']];
 /* weekend n of a student's stay → two fixed day trips. Last item: which packages include the trip. */
 const TRIPS=[
- ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],'video:jinmao','All packages'],
- ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at the Suzhou Institute for Advanced Research, Harbin Institute of Technology','Pingjiang Road','Traditional boat ride'],'suzhou-garden.jpg','2 and 3-week packages'],
- ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],'disney-castle.jpg','All packages · on Sunday of weekend 1 for 1-week students'],
- ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],'sjtu-gate.jpg','2 and 3-week packages'],
- ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],'bund-skyline.jpg','3-week package'],
- ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],'old-street.jpg','3-week package']
+ ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],['jinmao-tower','bund'],'All packages'],
+ ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at the Suzhou Institute for Advanced Research, Harbin Institute of Technology','Pingjiang Road','Traditional boat ride'],['humble-garden','pingjiang','hit-suzhou'],'2 and 3-week packages'],
+ ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],['disney'],'All packages · on Sunday of weekend 1 for 1-week students'],
+ ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu'],'2 and 3-week packages'],
+ ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],['company-visit','planning-hall','wukang-road'],'3-week package'],
+ ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],['yu-garden','old-street','science-museum'],'3-week package']
 ];
 const PKGS=[
  {id:'1w1',len:1,weeks:[0],label:'1 week · Week 1',dates:'18 – 26 July',nights:'9 days, 8 nights'},
@@ -127,12 +127,30 @@ const showPlan=p=>{
  const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
- $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><time>${r[1]}</time><b>${r[2]}</b><div>${r[3]}</div></li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p><a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Inquire about these dates</a>${INQUIRY_URL?'':`<p class="tiny mailnote">This opens an email to us. You can also write to ${EMAIL}.</p>`}`;
+ $('#cta').innerHTML=`<a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Inquire about these dates</a>${INQUIRY_URL?'':`<p class="tiny mailnote">This opens an email to us. You can also write to ${EMAIL}.</p>`}`;
+ $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>`;
 };
+/* like a product page: the places of the chosen package on the left, options and plan on the right */
+$('#lens').innerHTML=[1,2,3].map(n=>{const p=PKGS.find(x=>x.len===n);return `<button type="button" data-len="${n-1}"><strong>${n} week${n>1?'s':''}</strong><span>${p.nights}</span><span>${n*2} day trips</span></button>`;}).join('');
+$('#lens').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(b)showLength(+b.dataset.len);});
+const gal=$('#gal'),gm=$('#galMain'),gt=$('#galThumbs');let galSeen=false,shots=[];
+/* one clip at a time: a clip is fetched when it is shown, or when the pointer reaches its thumbnail */
+const clips={},clip=c=>{if(!clips[c]){const v=clips[c]=document.createElement('video'),u='img/weekend/'+c;v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=u+'-poster.jpg';v.src=u+'.mp4';}return clips[c];};
+const showShot=k=>{const [c,trip]=shots[k],n=PLACES.find(x=>x[2]==='weekend/'+c)[0],old=gm.querySelector('video');if(old)old.pause();
+ gt.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ gm.innerHTML=(galSeen&&!RM?'':`<img src="img/weekend/${c}-poster.jpg" alt="${n}" loading="lazy">`)+`<p><b>${n}</b>${n===trip?'':`<span>${esc(trip)}</span>`}</p>`;
+ if(galSeen&&!RM){const v=clip(c);v.setAttribute('aria-label',n);gm.prepend(v);v.play().catch(()=>{});}};
+const showGallery=len=>{const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(b[3][0]==='disney')-(a[3][0]==='disney'));
+ shots=t.flatMap(x=>x[3].map(c=>[c,x[0]]));
+ gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${PLACES.find(q=>q[2]==='weekend/'+x[0])[0]}"><img src="img/weekend/${x[0]}-thumb.jpg" alt="" loading="lazy"></button>`).join('');gt.classList.toggle('few',shots.length<4);showShot(0);};
+if(HOVER&&!RM)gt.addEventListener('pointerover',e=>{const b=e.target.closest('[data-shot]');if(b)clip(shots[+b.dataset.shot][0]);});
+gt.addEventListener('click',e=>{const b=e.target.closest('[data-shot]');if(b)showShot(+b.dataset.shot);});
+new IntersectionObserver(es=>es.forEach(({isIntersecting:on})=>{const v=gm.querySelector('video');if(on&&!galSeen){galSeen=true;showShot(Math.max(0,[...gt.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));}else if(v)on?v.play().catch(()=>{}):v.pause();})).observe(gm);
 const showLength=i=>{const ps=PKGS.filter(p=>p.len===i+1);
+ $('#lens').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  $('#starts').innerHTML=ps.map(p=>`<button type="button" data-start="${p.id}">${p.dates}</button>`).join('');
  $('#q2').textContent=ps.length>1?`${ps.length} date options`:'1 date option';
- showPlan(ps[0]);};
+ showGallery(i+1);showPlan(ps[0]);};
 $('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan(PKGS.find(p=>p.id===b.dataset.start));});
 
 $('#enrol').innerHTML=ENROL.map(g=>`<li class="rv"><h3>${g[0]}</h3><p>${g[1]}</p></li>`).join('');
@@ -141,7 +159,7 @@ $('#enrol').innerHTML=ENROL.map(g=>`<li class="rv"><h3>${g[0]}</h3><p>${g[1]}</p
 const seg=(el,fn)=>{const bs=[...el.querySelectorAll('button')],k=el.querySelector('.knob');const place=b=>{if(b.offsetWidth){k.style.left=b.offsetLeft+'px';k.style.width=b.offsetWidth+'px';}};const set=b=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));place(b);fn(bs.indexOf(b));};bs.forEach(b=>b.addEventListener('click',()=>set(b)));const sync=()=>place(bs.find(x=>x.getAttribute('aria-selected')==='true'));new ResizeObserver(sync).observe(el);fn(0);return sync;};
 const s1=seg($('#seg1'),i=>showTrack(i?'zh':'en'));
 const s2=seg($('#seg2'),showWeek);
-const s3=seg($('#seg3'),showLength);
+showLength(0);
 
 /* ================= carousel + lightbox ================= */
 const car=$('#car');
@@ -192,7 +210,7 @@ const show=v=>{const n=VIEWS.includes(v)?v:'home';
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
  const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
  document.title=(TITLES[n]?TITLES[n]+' · Summer Academy 2027':'Summer School in China 2027, Shanghai')+' | Maple Leaf Global Summer Academy';
- requestAnimationFrame(()=>{s1();s2();s3();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
+ requestAnimationFrame(()=>{s1();s2();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
 const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
 const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
 document.addEventListener('click',e=>{
