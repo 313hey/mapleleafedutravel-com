@@ -10,11 +10,11 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* Registration form: put the form link here. While empty, Register buttons open an email to the team. */
 const REGISTER_URL='';
 const WEEKS=[
- {name:'Intercultural Communication & Self-Expression',ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July',
+ {name:'Intercultural Communication & Self-Expression',img:['portrait-exchange.jpg','Two students with a portrait one drew of the other'],ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July',
   hi:['Plant-dye tie-dye and straw pan pipes','AI self-introduction video','Perform a story from your culture']},
- {name:'Science & Innovation',ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July',
+ {name:'Science & Innovation',img:['model-building.jpg','Students building models together in class'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July',
   hi:['Paper bridge challenge','AI sketches to cardboard prototypes','Everyday inventions']},
- {name:'Sustainability & Global Citizenship',ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',classes:'Mon 2 – Fri 6 August',
+ {name:'Sustainability & Global Citizenship',img:['water-research.jpg','Two students presenting their water research poster'],ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',classes:'Mon 2 – Fri 6 August',
   hi:['Green campus model','Campus waste data with AI','Pitch a solution for one SDG']}
 ];
 const COURSES=[
@@ -57,13 +57,13 @@ const ENROL=[
 
 /* ================= overview ================= */
 const bento=[['t1','Language','English or Chinese, every morning.','Small classes by level, with speaking, presentation and real-life practice.','mandarin-practice.jpg','A teacher helping two students write Chinese on a whiteboard'],['t2','STEAM & AI','Build it. Then make it smarter.','Hands-on science and engineering, with AI tools applied to real challenges.','drone-practice.jpg','Students gathered around a drone controller'],['t3','Leadership','Personal & Global Leadership.','Self-awareness, teamwork and global citizenship.','staircase-wave.jpg','Students waving on a campus staircase'],['t4','Creative Thinking','Problem solving, by design.','Brainstorm, prototype and pitch ideas as a team.','kite-painting.jpg','Students painting a kite together'],['t5','Sports · Music · Art','Every week, every student.','Team sports, music and Chinese art to round out each day.','drumming.jpg','Students playing hand drums together']];
-$('#bento').innerHTML=bento.map(b=>`<article class="tile ${b[0]} rv"><img src="img/${b[4]}" alt="${b[5]}" loading="lazy"><small>${b[1]}</small><h3>${b[2]}</h3><p>${b[3]}</p></article>`).join('');
+$('#bento').innerHTML=bento.map(b=>`<article class="tile ${b[0]} rv"><img src="img/${b[4]}" alt="${b[5]}" loading="lazy"><div class="tx"><small>${b[1]}</small><h3>${b[2]}</h3><p>${b[3]}</p></div></article>`).join('');
 const tracks={en:{h:'English Track',img:'english-conversation.jpg',alt:'A student in conversation with an English teacher',items:[['English by level','Placement test on day one, then small classes for every level.'],['Speaking, presentation & writing','Debates, show-and-tell and academic writing.'],['English across the day','Used in project work, teamwork and campus life.']]},zh:{h:'Chinese Track',img:'calligraphy.jpg',alt:'A student practicing Chinese calligraphy',items:[['Mandarin from zero','Pinyin, characters and everyday conversation, by level.'],['Language through culture','Calligraphy, food and festival traditions.'],['Use it in the city','Order food, ask directions and explore Shanghai.']]}};
 const showTrack=k=>{const t=tracks[k];$('#tpanel').innerHTML=`<div class="ph"><img src="img/${t.img}" alt="${t.alt}"></div><div class="fade"><h3>${t.h}</h3><ul>${t.items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('')}</ul></div>`;};
-$('#wk').innerHTML=WEEKS.map((w,i)=>`<article class="wc rv"><span class="n">${i+1}</span><small>Week ${i+1} · ${w.classes}</small><h3>${esc(w.name)}</h3><p>${w.line}</p><ul>${w.hi.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#wk').innerHTML=WEEKS.map((w,i)=>`<article class="wc rv"><img src="img/${w.img[0]}" alt="${w.img[1]}" loading="lazy"><small>Week ${i+1} · ${w.classes}</small><h3>${esc(w.name)}</h3><p>${w.line}</p><ul>${w.hi.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const st=STEPS.map((s,i)=>`<div class="st rv"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#steps').innerHTML=st;
-{const a=['bund-skyline','campus-friends','field-coaching','old-street','tie-dye','brush-guidance','campus-green','cooking-smiles','tai-chi'],b=['clock-tower','music-ensemble','group-learning','gift-exchange','garden-group','craft-group','keyboard','icebreaker','lobby-group'];
+{const a=['bund-night-group','campus-friends','field-coaching','old-street','tie-dye','brush-guidance','campus-green','cooking-smiles','tai-chi'],b=['clock-tower','music-ensemble','group-learning','gift-exchange','garden-group','craft-group','keyboard','icebreaker','lobby-group'];
  const row=l=>{const h=l.map(n=>`<img src="img/${n}.jpg" alt="" loading="lazy">`).join('');return h+h;};$('#mq1').innerHTML=row(a);$('#mq2').innerHTML=row(b);}
 {const w=$('#words'),hot=['AI.','China.','everywhere.'];w.innerHTML=w.textContent.split(' ').map(x=>`<span${hot.includes(x)?' data-hot':''}>${x}</span>`).join(' ');}
 const wspans=[...$('#words').children];
@@ -151,7 +151,7 @@ const arm=()=>{if(RM)return;document.querySelectorAll('.view:not([hidden]) .rv')
 const prog=$('#prog'),frame=$('#heroFrame');let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?(y/h).toFixed(4):0})`;if(RM)return;
  if(!$('#v-home').hidden){const r=frame.parentElement.getBoundingClientRect();const p=Math.min(1,Math.max(0,1-(r.top+120)/innerHeight));frame.style.transform=`scale(${(0.9+0.1*p).toFixed(4)})`;
-  const pin=$('#pin').getBoundingClientRect();const q=Math.min(1,Math.max(0,(-pin.top)/(pin.height-innerHeight)));const n=Math.round(q*1.15*wspans.length);wspans.forEach((s,i)=>{const on=i<n;s.classList.toggle('on',on);s.classList.toggle('hot',on&&s.hasAttribute('data-hot'));});}
+  const pin=$('#pin').getBoundingClientRect();const q=Math.min(1,Math.max(0,(innerHeight*.9-pin.top)/(innerHeight*.55)));const n=Math.round(q*1.15*wspans.length);wspans.forEach((s,i)=>{const on=i<n;s.classList.toggle('on',on);s.classList.toggle('hot',on&&s.hasAttribute('data-hot'));});}
  if(!$('#v-shanghai').hidden){const im=$('#shImg');if(im)im.style.transform=`translateY(${Math.min(y*0.25,200).toFixed(1)}px)`;
   const ids=[...document.querySelectorAll('#cNav [data-go]')];let on=null;for(const b of ids){const s=document.getElementById(b.dataset.go);if(s&&s.getBoundingClientRect().top<160)on=b;}ids.forEach(b=>b.classList.toggle('on',b===on));}
 });};
