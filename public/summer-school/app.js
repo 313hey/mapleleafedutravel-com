@@ -8,11 +8,11 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ================= DATA ================= */
 /* Inquiry form: put the form link here. While empty, Inquire buttons open an email to the team. */
-const INQUIRY_URL='';
+const INQUIRY_URL='https://biaodan100.com/web/formview/6b2e548bf08020a4482b953f';
 /* The inquiry page (#inquire). FORM_ON=false hides it and the buttons open an email. FORM_POST is the address that receives a finished form; while it is empty nothing is sent and the last page says so. */
-const FORM_ON=true,FORM_POST='';
+const FORM_ON=false,FORM_POST='';
 /* While FORM_POST is empty the two choices open these forms instead; an empty one opens an email. */
-const FORM_LINK={group:'',parent:'https://biaodan100.com/web/formview/6b2cbdff3aa246a8fe7ec276'};
+const FORM_LINK={group:'https://biaodan100.com/web/formview/6b2e548bf08020a4482b953f',parent:'https://biaodan100.com/web/formview/6b2cbdff3aa246a8fe7ec276'};
 const WEEKS=[
  {name:'Intercultural Communication & Self-Expression',img:['portrait-exchange.jpg','Two students with a portrait one drew of the other'],ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July'},
  {name:'Science & Innovation',img:['science-lab.jpg','Students in lab coats and goggles doing a chemistry experiment'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July'},
