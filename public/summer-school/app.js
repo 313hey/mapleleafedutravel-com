@@ -12,7 +12,7 @@ const INQUIRY_URL='';
 const HOW=INQUIRY_URL?'Send the inquiry form':'Email us';
 const WEEKS=[
  {name:'Intercultural Communication & Self-Expression',img:['portrait-exchange.jpg','Two students with a portrait one drew of the other'],ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July'},
- {name:'Science & Innovation',img:['model-building.jpg','Students building models together in class'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July'},
+ {name:'Science & Innovation',img:['science-lab.jpg','Students in lab coats and goggles doing a chemistry experiment'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July'},
  {name:'Sustainability & Global Citizenship',img:['water-research.jpg','Two students presenting their water research poster'],ib:'Sharing the planet',line:'Explore a green city and campus, and work with friends from around the world on ideas for the planet.',classes:'Mon 2 – Fri 6 August'}
 ];
 const COURSES=['STEAM','AI','Personal & Global Leadership','Creative Thinking & Problem Solving'];
