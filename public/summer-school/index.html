@@ -14,8 +14,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* fetch only the first picture of the page being opened */
-(function(h){var d=document,v=/^#(shanghai|dalian|dates|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash);</script>
-<link rel="stylesheet" href="styles.css?v=3546a802">
+(function(h){var d=document,v=/^#(shanghai|dalian|dates|family|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash);</script>
+<link rel="stylesheet" href="styles.css?v=bd4fbb9c">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
 <header class="gn"><div class="in">
   <a class="brand" href="/" aria-label="Maple Leaf Edu-Travel home"><img src="/figma-assets/logo-nav.webp" alt="" width="85" height="50"><img class="wm" src="/figma-assets/logo-nav-new.webp" alt="" width="66" height="50"></a>
   <button class="logo" data-view="home">Summer Academy 2027</button>
-  <nav aria-label="Main"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dalian">Dalian</button><button data-view="dates">Packages</button></nav>
+  <nav aria-label="Main"><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dalian">Dalian</button><button data-view="dates">Packages</button><button data-view="family">Family camp</button></nav>
   <a class="pill" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20inquiry" target="_blank" rel="noopener">Inquire</a>
 </div></header>
 
@@ -84,6 +84,7 @@
       <button class="city rv" data-view="shanghai"><img src="img/campus-green.jpg" alt="Lawns and red-brick buildings on the Shanghai campus" loading="lazy"><small>East China · global city</small><h3>Shanghai</h3><p>Maple Leaf International School Shanghai. Weekends from the Bund to Suzhou's gardens and Disneyland.</p><span class="go">Explore Shanghai ›</span></button>
       <button class="city rv" data-view="dalian"><img src="img/dalian-library.jpg" alt="Library and red maple leaf sculpture on the Dalian campus" loading="lazy"><small>Northeast China · by the sea</small><h3>Dalian</h3><p>Maple Leaf's Golden Pebble Beach campus. Weekends for beaches, ocean life and the city.</p><span class="go">Explore Dalian ›</span></button>
     </div>
+    <button type="button" class="famlink rv" data-view="family"><span><b>Coming as a family?</b>Join the 1-week family camp in Shanghai with your child.</span><span class="go">See the family camp ›</span></button>
   </div>
 </section>
 
@@ -206,7 +207,7 @@
   <div class="in">
     <div class="who" role="group" aria-label="Who can join which package">
       <div><small>Schools and agencies</small><h2>Groups</h2><p>Every package on this page.</p><ul><li><b>Shanghai</b><span>1, 2 or 3 weeks</span></li><li><b>Dalian</b><span>2 weeks</span></li></ul></div>
-      <div><small>Families</small><h2>Individual students</h2><p>The 1-week program in Shanghai only.</p><ul><li><b>Coming from another country</b><span>Family camp only, with a parent or guardian</span></li><li><b>Chinese students and international families living in China</b><span>Family camp, or student only</span></li></ul><p class="wl"><button type="button" class="tl-link" id="whoWeek">See the 1-week dates</button><button type="button" class="tl-link" id="whoFam">See the family camp plan</button></p></div>
+      <div><small>Families</small><h2>Individual students</h2><p>The 1-week program in Shanghai only.</p><ul><li><b>Coming from another country</b><span>Family camp only, with a parent or guardian</span></li><li><b>Chinese students and international families living in China</b><span>Family camp, or student only</span></li></ul><p class="wl"><button type="button" class="tl-link" id="whoWeek">See the 1-week dates</button><button type="button" class="tl-link" data-view="family">See the family camp</button></p></div>
     </div>
     <div class="prod">
       <div class="gal" id="gal"><div class="gal-main" id="galMain"></div><div class="gal-thumbs" id="galThumbs" role="group" aria-label="Places in this package"></div></div>
@@ -219,15 +220,32 @@
       </div>
     </div>
     <div class="incl rv"><h3>Included in every group package</h3><ul><li><b>Classes</b><span>All lessons and course materials</span></li><li><b>Boarding</b><span>On campus, every night</span></li><li><b>Weekday meals</b><span>Breakfast, lunch and dinner on campus</span></li><li><b>Weekend meals</b><span id="wkMeals"></span></li><li><b>Weekend trips</b><span>Staff and transport included</span></li><li><b>Airport transfers</b><span>One group pick-up and one group drop-off</span></li></ul><p class="tiny">Airport transfers are for the whole group arriving and leaving on the same flight. Extra transfers for separate flights are charged separately. Fees are confirmed by our team after your inquiry.</p></div>
-    <div class="fam" id="family">
-      <h2>Family camp.</h2><p class="sub">One week in Shanghai for a student and a parent or guardian. Students take classes on weekdays while parents see the city. Weekends are together, and parents are welcome at the opening and closing ceremonies.</p>
-      <table class="fam-plan" id="famPlan"></table>
-      <p class="fam-eve"><b>Weekday evenings, together on campus</b>May include an ice-breaker, a campus treasure hunt, board games, a movie and a world cultures night.</p>
-      <div class="fam-inc"><div><h3>Where you stay</h3><p>Parents and students stay together in an apartment on campus.</p></div><div><h3>Getting here</h3><p>Families travel to and from the campus on their own.</p></div><div><h3>Students' meals</h3><p>Breakfast on campus every day. Lunch and dinner on campus from Monday to Friday.</p></div><div><h3>Parents' meals</h3><p>Breakfast on campus every day. Lunch and dinner on campus on Friday, and at your own cost from Monday to Thursday.</p></div><div><h3>Weekend meals</h3><p>Dinner on arrival day, and lunch and dinner on Saturday, at restaurants. Meal vouchers at Disneyland.</p></div></div>
-      <p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>
-    </div>
     <div class="enrol"><h2>How to bring a group.</h2><p class="sub">For schools and agencies.</p><ol class="eg" id="enrol"></ol></div>
     <div class="c" style="margin-top:48px"><a class="pill big" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20inquiry" target="_blank" rel="noopener">Inquire</a></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FAMILY CAMP ================= -->
+<main id="v-family" class="view" hidden>
+<section class="sec dhead">
+  <div class="in c"><div class="eyebrow">Family camp</div><h1 class="dt">Come to Shanghai together.</h1><p class="sub">One week for a student and a parent or guardian. Students take classes on weekdays while parents see the city. Weekends are together, and parents are welcome at the opening and closing ceremonies.</p>
+  <ul class="fam-dates" aria-label="Dates in 2027"><li>18 – 26 July</li><li>25 July – 2 August</li><li>1 – 9 August</li></ul></div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="in">
+    <div class="fam">
+      <h2>Stay together on campus.</h2><p class="sub">Parents and students share an apartment on campus.</p>
+      <div class="apt" id="apt"></div>
+    </div>
+    <div class="fam">
+      <h2>Your nine days.</h2>
+      <table class="fam-plan" id="famPlan"></table>
+      <p class="fam-eve"><b>Weekday evenings, together on campus</b>May include an ice-breaker, a campus treasure hunt, board games, a movie and a world cultures night.</p>
+      <div class="fam-inc"><div><h3>Pick-up and drop-off</h3><p>We arrange a driver for your arrival and departure.</p></div><div><h3>Students' meals</h3><p>Breakfast on campus every day. Lunch and dinner on campus from Monday to Friday.</p></div><div><h3>Parents' meals</h3><p>Breakfast on campus every day. Lunch and dinner on campus on Friday, and at your own cost from Monday to Thursday.</p></div><div><h3>Weekend meals</h3><p>Dinner on arrival day, and lunch and dinner on Saturday, at restaurants. Meal vouchers at Disneyland.</p></div></div>
+      <p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>
+    </div>
+    <div class="c" style="margin-top:48px"><a class="pill big" data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20inquiry" target="_blank" rel="noopener">Inquire</a><p style="margin:14px 0 0"><button type="button" class="tl-link" data-view="dates">See all packages</button></p></div>
   </div>
 </section>
 </main>
@@ -249,7 +267,7 @@
   <img class="ft-logo" src="/figma-assets/logo-footer.png" alt="" width="190" height="112" loading="lazy">
   <div class="ft-main">
     <div class="ft-about"><h2>Maple Leaf</h2><strong>EDU-TRAVEL</strong><p>Maple Leaf Global Summer Academy is run by Maple Leaf Edu-Travel. Backed by Maple Leaf Educational Systems, founded in 1995, we draw on over 30 years of K–12 education experience.</p></div>
-    <nav class="ft-col" aria-label="Summer Academy"><h3>Summer Academy 2027</h3><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dalian">Dalian</button><button data-view="dates">Packages</button><a data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20inquiry" target="_blank" rel="noopener">Inquire</a></nav>
+    <nav class="ft-col" aria-label="Summer Academy"><h3>Summer Academy 2027</h3><button data-view="home">Overview</button><button data-view="shanghai">Shanghai</button><button data-view="dalian">Dalian</button><button data-view="dates">Packages</button><button data-view="family">Family camp</button><a data-reg href="mailto:edu-travel@mapleleaf.net.cn?subject=MLGSA%202027%20inquiry" target="_blank" rel="noopener">Inquire</a></nav>
     <nav class="ft-col" aria-label="Maple Leaf Edu-Travel"><h3>Maple Leaf Edu-Travel</h3><a href="/">Home</a><a href="/programs/school-immersion/">School Immersion Program</a><a href="/programs/travel-to-china/">Travel to China Program</a><a href="/programs/chinese-language/">Chinese Language Programs</a><a href="/past-programs/">Past Programs</a></nav>
     <div class="ft-col ft-contact"><h3>Contact &amp; Support</h3><a href="mailto:edu-travel@mapleleaf.net.cn"><img src="/figma-assets/mail.svg" alt="">edu-travel@mapleleaf.net.cn</a><a href="tel:+8675528998737"><img src="/figma-assets/phone.svg" alt="">+86 755 28998737</a>
       <div class="ft-soc"><a href="https://www.youtube.com/@mapleleafedutravel" aria-label="YouTube" target="_blank" rel="noreferrer"><img src="/figma-assets/social-youtube.svg" alt=""></a><a href="https://www.facebook.com/profile.php?id=61591715675249" aria-label="Facebook" target="_blank" rel="noreferrer"><img src="/figma-assets/social-facebook.svg" alt=""></a><a href="https://www.instagram.com/mapleleafedt/" aria-label="Instagram" target="_blank" rel="noreferrer"><img src="/figma-assets/social-instagram.svg" alt=""></a><a href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" aria-label="WhatsApp" target="_blank" rel="noreferrer"><img src="/figma-assets/social-whatsapp.svg" alt=""></a></div>
@@ -261,6 +279,6 @@
 
 <div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
-<script src="app.js?v=7e6f1f4a" defer></script>
+<script src="app.js?v=fa376cdc" defer></script>
 </body>
 </html>
