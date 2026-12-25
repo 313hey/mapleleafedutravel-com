@@ -290,11 +290,12 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 .plan dd ul{margin-top:2px}
 .plan li ul li{display:list-item;padding:2px 0;border:0}
 .plan li ul li::marker{color:var(--red)}
+@media(hover:hover) and (min-width:861px){.plan [data-show]{cursor:pointer;transition:color .15s}.plan [data-show]:hover{color:var(--red2)}}
 .plan .pill{width:100%}
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 /* rests mid-screen below the 64px header; --gh is the gallery height, set in app.js */
 .gal{position:sticky;top:max(84px,calc((100vh + 64px - var(--gh,560px))/2))}
-.gal-main{position:relative;width:100%;border-radius:28px;overflow:hidden;aspect-ratio:1/1;max-height:max(280px,calc(100vh - 270px));background:var(--line)}
+.gal-main{position:relative;width:100%;border-radius:28px;overflow:hidden;aspect-ratio:1/1;max-height:max(280px,calc(100vh - 270px));background:var(--line) center/cover}
 .gal-main img,.gal-main video{width:100%;height:100%;object-fit:cover;display:block}
 .gal-main p{position:absolute;inset:auto 0 0;padding:64px 24px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
 .gal-main b{display:block;font-size:22px;letter-spacing:-.01em;line-height:1.2}
