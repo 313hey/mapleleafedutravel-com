@@ -201,6 +201,17 @@ const showLength=i=>{const ps=city==='dalian'?[DL_PKG]:PKGS.filter(p=>p.len===i+
  $('#q2').textContent=ps.length>1?`${ps.length} date options`:'1 date option';
  showGallery(i+1);showPlan(ps[0]);};
 const setCity=c=>{city=c;$('#cityPick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===c));$('#wkMeals').textContent=WK_MEALS[c];drawLens();$('#lens').classList.toggle('solo',c==='dalian');showLength(c==='dalian'?1:0);};
+/* family camp: when, what everyone does, or what students and parents do; a parent day has a photo */
+const FAM_DAYS=[['Monday','Wukang Road','wukang-road'],['Tuesday','Yu Garden','yu-garden'],['Wednesday','Humble Administrator\u2019s Garden, Pingjiang Road and a traditional boat ride in Suzhou','humble-garden'],['Thursday','Xintiandi','xintiandi']];
+const FAM=[
+ ['Sunday','Arrive','<p>Arrive on your own, settle in and rest.</p>'],
+ ['Monday \u2013 Thursday','Class and city',`<div class="two"><div><b>Students</b><p>Language lessons in the morning, shared courses in the afternoon.</p></div><div><b>Parents</b><p>A day out each day. In Shanghai, explore at your own pace from the drop-off point; pick-up is at the same place.</p></div></div><div class="fam-pics">${FAM_DAYS.map(d=>`<figure><img src="img/weekend/${d[2]}-poster.jpg" alt="" loading="lazy"><figcaption><small>${d[0]}</small>${d[1]}</figcaption></figure>`).join('')}</div>`],
+ ['Friday','Closing day','<div class="two"><div><b>Students</b><p>Language lessons in the morning, closing ceremony in the afternoon.</p></div><div><b>Parents</b><p>Free day. Join the students for the closing ceremony in the afternoon if you like.</p></div></div>'],
+ ['Saturday','Together: City Highlights','<p>Jin Mao Tower observation deck, Lujiazui skywalk, Nanjing Road, the POP MART global flagship store and the Bund at night.</p>'],
+ ['Sunday','Together: Shanghai Disneyland','<p>A full day at the park, with evening fireworks.</p>'],
+ ['Monday','Go home','<p>Travel home on your own after breakfast.</p>']];
+$('#famPlan').innerHTML=FAM.map(f=>`<li><p class="when"><b>${f[0]}</b></p><div><h3>${f[1]}</h3>${f[2]}</div></li>`).join('')+'<li><p class="when"><b>Weekday evenings</b></p><div><h3>Together on campus</h3><p>May include an ice-breaker, a campus treasure hunt, board games, a movie and a world cultures night.</p></div></li>';
+$('#whoFam').addEventListener('click',()=>$('#family').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
 $('#whoWeek').addEventListener('click',()=>{setCity('shanghai');$('.prod').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
 $('#cityPick').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b&&b.dataset.pick!==city)setCity(b.dataset.pick);});
 $('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan([...PKGS,DL_PKG].find(p=>p.id===b.dataset.start));});
