@@ -527,3 +527,14 @@ html:not([data-open=home]) #v-home{display:none}
 .credits summary{cursor:pointer;width:max-content}
 .credits p{margin:8px 0 0;font-size:13px;line-height:1.7}
 .credits a{color:inherit;text-decoration:underline}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.who>div{background:var(--alt);border-radius:28px;padding:28px 30px}
+.who small{font-size:14px;font-weight:600;color:var(--red2)}
+.who h2{font-size:26px;margin:4px 0 6px}
+.who p{margin:0;font-size:17px}
+.who ul{margin:18px 0 0;padding:0;list-style:none}
+.who li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.who li b{display:block;font-weight:600}
+.who li span{color:var(--mute)}
+.who .tl-link{margin-top:6px;font-size:15px}
+@media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}.who>div{padding:24px}}
