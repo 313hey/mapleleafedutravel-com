@@ -75,7 +75,7 @@ const ENROL=[
 const bento=[['t1','Language','English or Chinese, every morning.','Small classes by level, with speaking, presentation and real-life practice.','mandarin-practice.jpg','A teacher helping two students write Chinese on a whiteboard'],['t2','STEAM & AI','Build it. Then make it smarter.','Hands-on science and engineering, with AI tools applied to real challenges.','drone-practice.jpg','Students gathered around a drone controller'],['t3','Leadership','Personal & Global Leadership.','Self-awareness, teamwork and global citizenship.','staircase-wave.jpg','Students waving on a campus staircase'],['t4','Creative Thinking','Problem solving, by design.','Work through ideas and challenges as a team.','kite-painting.jpg','Students painting a kite together'],['t5','Sports · Music · Art','Every week, every student.','A balance of movement and creativity in every week.','drumming.jpg','Students playing hand drums together']];
 $('#bento').innerHTML=bento.map(b=>`<article class="tile ${b[0]} rv"><img src="img/${b[4]}" alt="${b[5]}" loading="lazy"><div class="tx"><small>${b[1]}</small><h3>${b[2]}</h3><p>${b[3]}</p></div></article>`).join('');
 const tracks={en:{h:'English Track',img:'english-conversation.jpg',alt:'A student in conversation with an English teacher',items:[['English by level','Placement test on day one, then small classes for every level.'],['Speaking, presentation & writing','Build confidence in using English.'],['English across the day','Used in project work, teamwork and campus life.']]},zh:{h:'Chinese Track',img:'calligraphy.jpg',alt:'A student practicing Chinese calligraphy',items:[['Mandarin from zero','Small classes by level. Beginners are welcome.'],['Language through culture','Learn the language and the culture together.'],['Use it in the city','Practice what you learn while exploring Shanghai.']]}};
-const showTrack=k=>{const t=tracks[k];$('#tpanel').innerHTML=`<div class="ph"><img src="img/${t.img}" alt="${t.alt}"></div><div class="fade"><h3>${t.h}</h3><ul>${t.items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('')}</ul></div>`;};
+const showTrack=k=>{const t=tracks[k];$('#tpanel').innerHTML=`<div class="ph"><img src="img/${t.img}" alt="${t.alt}" loading="lazy"></div><div class="fade"><h3>${t.h}</h3><ul>${t.items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('')}</ul></div>`;};
 $('#wk').innerHTML=WEEKS.map((w,i)=>`<article class="wc rv"><img src="img/${w.img[0]}" alt="${w.img[1]}" loading="lazy"><small>Week ${i+1} · ${w.classes}</small><h3>${esc(w.name)}</h3><p>${w.line}</p></article>`).join('');
 const st=STEPS.map((s,i)=>`<div class="st rv"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#steps').innerHTML=st;
@@ -100,6 +100,7 @@ vids.forEach(v=>{v.muted=true;near.observe(v);view.observe(v);if(HOVER){const c=
 const pics=[...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
 $('#cgrid').innerHTML=[...COURSES,'Sports','Music','Art'].map(c=>`<li class="cc rv">${esc(c)}</li>`).join('');
 const tourv=$('#tourv'),tourgo=$('#tourgo');
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){tourv.poster=tourv.dataset.poster;o.disconnect();}},{rootMargin:'900px 0px'}).observe(tourv);
 tourgo.addEventListener('click',()=>{tourgo.hidden=true;tourv.play().catch(()=>{tourgo.hidden=false;});});
 tourv.addEventListener('ended',()=>{tourgo.hidden=false;});
 
@@ -133,12 +134,17 @@ $('#lens').innerHTML=[1,2,3].map(n=>{const p=PKGS.find(x=>x.len===n);return `<bu
 $('#lens').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(b)showLength(+b.dataset.len);});
 const gal=$('#gal'),gm=$('#galMain'),gt=$('#galThumbs');let galSeen=false,shots=[],shot=0;
 /* one clip at a time: a clip is fetched when it is shown, or when the pointer reaches its thumbnail */
-const clips={},clip=c=>{if(!clips[c]){const v=clips[c]=document.createElement('video'),u='img/weekend/'+c;v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=u+'-poster.jpg';v.src=u+'.mp4';}return clips[c];};
+/* the gallery is square, so Disneyland uses a narrower and lighter copy of its wide clip */
+const file=c=>'img/weekend/'+(c==='disney'?'disney-sq':c);
+const clips={},clip=c=>{if(!clips[c]){const v=clips[c]=document.createElement('video'),u=file(c);v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=u+'-poster.jpg';v.src=u+'.mp4';}return clips[c];};
 const showShot=k=>{shot=k;const [c,trip]=shots[k],n=PLACES.find(x=>x[2]==='weekend/'+c)[0],old=gm.querySelector('video');if(old)old.pause();
  gt.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
  gm.style.backgroundImage=`url(img/weekend/${c}-thumb.jpg)`;
- gm.innerHTML=(galSeen&&!RM?'':`<img src="img/weekend/${c}-poster.jpg" alt="${n}" loading="lazy">`)+`<p><b>${n}</b>${n===trip?'':`<span>${esc(trip)}</span>`}</p>`;
- if(galSeen&&!RM){const v=clip(c);v.setAttribute('aria-label',n);gm.prepend(v);v.play().catch(()=>{});}};
+ gm.innerHTML=(galSeen&&!RM?'':`<img src="${file(c)}-poster.jpg" alt="${n}" loading="lazy">`)+`<p><b>${n}</b>${n===trip?'':`<span>${esc(trip)}</span>`}</p>`;
+ if(galSeen&&!RM){const v=clip(c);v.setAttribute('aria-label',n);gm.prepend(v);v.play().catch(()=>{});if(v.readyState>3)warm();else v.addEventListener('canplaythrough',warm,{once:true});}};
+/* once the clip on show has loaded, fetch the other stills of the package one by one, so pointing at a place shows it at once */
+let warming=false;const warmed=new Set();
+const warm=()=>{if(warming||!HOVER||(navigator.connection||{}).saveData)return;const x=shots.find(q=>!warmed.has(q[0]));if(!x)return;warming=true;warmed.add(x[0]);const p=new Image();p.onload=p.onerror=()=>{warming=false;warm();};p.src=file(x[0])+'-poster.jpg';};
 const showGallery=len=>{const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(b[3][0]==='disney')-(a[3][0]==='disney'));
  shots=t.flatMap(x=>x[3].map(c=>[c,x[0]]));
  gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${PLACES.find(q=>q[2]==='weekend/'+x[0])[0]}"><img src="img/weekend/${x[0]}-thumb.jpg" alt="" loading="lazy"></button>`).join('');gt.classList.toggle('few',shots.length<5);gt.style.setProperty('--n',shots.length>8?Math.ceil(shots.length/2):shots.length);showShot(0);};
@@ -206,7 +212,7 @@ addEventListener('scroll',onScroll,{passive:true});
 /* ================= routing: overview · shanghai · dates ================= */
 const VIEWS=['home','shanghai','dates'],TITLES={home:'',shanghai:'Shanghai',dates:'Packages & dates'};
 let cur='';
-const show=v=>{const n=VIEWS.includes(v)?v:'home';
+const show=v=>{const n=VIEWS.includes(v)?v:'home';document.documentElement.dataset.open=n;
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
  if(n!=='shanghai'){tourv.pause();}
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
