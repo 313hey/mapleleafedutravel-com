@@ -447,7 +447,7 @@ const languageFaqs = [
   },
   {
     question: 'Can individual students join?',
-    answer: 'Our programs are planned mainly for school and partner groups. Families and individual students are welcome to contact us, and we will let you know if there is a suitable option.',
+    answer: 'Our programs are planned mainly for school and partner groups. In summer, families can join our one-week family camp in Shanghai: see Summer School 2027 in the Programs menu. For other dates, contact us and we will let you know if there is a suitable option.',
   },
   {
     question: 'How many students are needed to start a class?',
@@ -601,6 +601,9 @@ function OtherPrograms({ current, label = 'More Programs', title = 'Explore Our 
         <Label>{label}</Label>
         <h2 id="other-programs-title">{title}</h2>
         <p>Programs can also be combined into one trip, for example school immersion with Chinese lessons.</p>
+        <p>
+          Coming in July or August? See <a className="text-link" href="/summer-school/">Summer School 2027</a>.
+        </p>
       </div>
       <div className="program-grid">
         {programs.filter((program) => program.href !== current).map((program) => (
@@ -1131,6 +1134,7 @@ function Footer() {
           <a href="/programs/school-immersion/">School Immersion Program</a>
           <a href="/programs/travel-to-china/">Travel to China Program</a>
           <a href="/programs/chinese-language/">Chinese Language Programs</a>
+          <a href="/summer-school/">Summer School 2027</a>
           <a href="/services/accommodation/">Accommodation</a>
           <a href="/past-programs/">Past Programs</a>
           <a href="/guides/plan-a-china-school-trip/">Trip Planning Guide</a>

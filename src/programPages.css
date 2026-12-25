@@ -188,3 +188,5 @@
 
 /* Links inside FAQ answers */
 .immersion-faq-answer .text-link { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+
+.other-programs-heading a { color: #a3171f; text-decoration: underline; text-underline-offset: 3px; }
