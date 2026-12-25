@@ -315,7 +315,6 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 .lens span{font-size:14px;color:var(--mute);line-height:1.35}
 #cta{margin-top:28px}
 #cta .pill{width:100%}
-#cta .mailnote{margin:12px 0 0;text-align:center}
 @media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}.gal{position:static}.gal-main{aspect-ratio:4/3;max-height:none;border-radius:22px}.gal-thumbs{display:flex;overflow-x:auto;scrollbar-width:none}.gal-thumbs button{flex:0 0 64px}.gal-thumbs.few button{flex:1}}
 @media(max-width:480px){.lens{gap:8px}.lens button{padding:12px 10px;border-radius:14px}.lens strong{font-size:18px}.lens span{font-size:13px}.gal-main p{padding:48px 18px 14px}.gal-main b{font-size:19px}}
 .incl{margin-top:16px;border-radius:28px;background:var(--alt);padding:30px}
@@ -426,7 +425,6 @@ legend b{display:inline-flex;width:26px;height:26px;border-radius:50%;background
 @media(max-width:560px){.gn .in{padding:0 14px;gap:2px}.gn nav{gap:0;flex:none}.gn nav button{padding:0 6px;font-size:13px;flex:none}.gn nav button[aria-current=page]::after{left:6px;right:6px}.gn .pill{flex:none;padding:0 11px;font-size:13px;margin-left:4px}.brand{gap:4px}.brand img{height:32px}.seg button{white-space:nowrap}}
 @media(max-width:359px){.gn .in{padding:0 8px}.gn nav button{padding:0 4px;font-size:12px}.gn nav button[aria-current=page]::after{left:4px;right:4px}.gn .pill{padding:0 9px;font-size:12px}.brand img{height:26px}.seg button{padding:0 16px}}
 .incl{margin-top:clamp(32px,4vw,48px)}
-.plan .mailnote{margin:14px 0 0;padding:0;border:0;text-align:center}
 .sh small{color:#fff}
 .next{background:#8c1d24}
 .next .eyebrow{color:#ffc9bf!important}
