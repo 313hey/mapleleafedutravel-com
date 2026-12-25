@@ -113,7 +113,10 @@ const dayOf=n=>{const t=new Date(DAY0+n*864e5);return {wd:['Sun','Mon','Tue','We
 const fmt=n=>{const x=dayOf(n);return `${x.wd} ${x.d} ${x.m}`;};
 /* course names for a week of classes, and where a day trip goes */
 const classCell=w=>`<strong>${esc(WEEKS[w].name)}</strong><dl><dt>Mornings</dt><dd>English or Chinese language</dd><dt>Afternoons</dt><dd><ul>${[...COURSES,'Sports, music and art'].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></dl>`;
-const tripCell=t=>`<strong>${esc(t[0])}</strong><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+/* which clip each line of a day trip shows; a trip with one clip uses it for every line, a line not listed shows none */
+const CLIP_OF=[['Jin Mao','jinmao-tower'],['Lujiazui','lujiazui'],['Nanjing Road','nanjing-road'],['The Bund','bund'],['Humble','humble-garden'],['Pingjiang','pingjiang'],['boat ride','pingjiang'],['Harbin Institute','hit-suzhou'],['Jiao Tong','sjtu'],['Xintiandi','xintiandi'],['Tianzifang','tianzifang'],['Company visit','company-visit'],['Planning','planning-hall'],['Wukang','wukang-road'],['Huaihai','huaihai-road'],['Dome theater','dome-theater'],['Science and Technology','science-museum'],['Global Harbor','global-harbor']];
+const clipOf=(t,x)=>t[3].length<2?t[3][0]:(CLIP_OF.find(c=>t[3].includes(c[1])&&x.includes(c[0]))||[])[1];
+const tripCell=t=>`<strong data-show="${t[3][0]}">${esc(t[0])}</strong><ul>${t[2].map(x=>{const c=clipOf(t,x);return `<li${c?` data-show="${c}"`:''}>${esc(x)}</li>`;}).join('')}</ul>`;
 const showPlan=p=>{
  const n0=p.weeks[0]*7,trips=TRIPS_BY_LEN[p.len].map(i=>TRIPS[i]),rows=[['go',fmt(n0),'Arrive','Airport pick-up and check-in']];
  p.weeks.forEach((w,i)=>{const m=w*7;
@@ -128,11 +131,12 @@ const showPlan=p=>{
 /* like a product page: the places of the chosen package on the left, options and plan on the right */
 $('#lens').innerHTML=[1,2,3].map(n=>{const p=PKGS.find(x=>x.len===n);return `<button type="button" data-len="${n-1}"><strong>${n} week${n>1?'s':''}</strong><span>${p.nights}</span><span>${n*2} day trips</span></button>`;}).join('');
 $('#lens').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(b)showLength(+b.dataset.len);});
-const gal=$('#gal'),gm=$('#galMain'),gt=$('#galThumbs');let galSeen=false,shots=[];
+const gal=$('#gal'),gm=$('#galMain'),gt=$('#galThumbs');let galSeen=false,shots=[],shot=0;
 /* one clip at a time: a clip is fetched when it is shown, or when the pointer reaches its thumbnail */
 const clips={},clip=c=>{if(!clips[c]){const v=clips[c]=document.createElement('video'),u='img/weekend/'+c;v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=u+'-poster.jpg';v.src=u+'.mp4';}return clips[c];};
-const showShot=k=>{const [c,trip]=shots[k],n=PLACES.find(x=>x[2]==='weekend/'+c)[0],old=gm.querySelector('video');if(old)old.pause();
+const showShot=k=>{shot=k;const [c,trip]=shots[k],n=PLACES.find(x=>x[2]==='weekend/'+c)[0],old=gm.querySelector('video');if(old)old.pause();
  gt.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ gm.style.backgroundImage=`url(img/weekend/${c}-thumb.jpg)`;
  gm.innerHTML=(galSeen&&!RM?'':`<img src="img/weekend/${c}-poster.jpg" alt="${n}" loading="lazy">`)+`<p><b>${n}</b>${n===trip?'':`<span>${esc(trip)}</span>`}</p>`;
  if(galSeen&&!RM){const v=clip(c);v.setAttribute('aria-label',n);gm.prepend(v);v.play().catch(()=>{});}};
 const showGallery=len=>{const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(b[3][0]==='disney')-(a[3][0]==='disney'));
@@ -141,6 +145,9 @@ const showGallery=len=>{const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(
 new ResizeObserver(()=>gal.style.setProperty('--gh',gal.offsetHeight+'px')).observe(gal);
 if(HOVER&&!RM)gt.addEventListener('pointerover',e=>{const b=e.target.closest('[data-shot]');if(b)clip(shots[+b.dataset.shot][0]);});
 gt.addEventListener('click',e=>{const b=e.target.closest('[data-shot]');if(b)showShot(+b.dataset.shot);});
+/* pointing at a place in the plan shows it on the left; the short wait skips places the pointer only passes over */
+{let wait;const show=e=>{const b=e.target.closest('[data-show]');clearTimeout(wait);if(!b)return;const k=shots.findIndex(x=>x[0]===b.dataset.show);if(k>=0&&k!==shot)wait=setTimeout(()=>showShot(k),e.type==='click'?0:120);};
+$('#plan').addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(e);});$('#plan').addEventListener('pointerleave',()=>clearTimeout(wait));$('#plan').addEventListener('click',show);}
 new IntersectionObserver(es=>es.forEach(({isIntersecting:on})=>{const v=gm.querySelector('video');if(on&&!galSeen){galSeen=true;showShot(Math.max(0,[...gt.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));}else if(v)on?v.play().catch(()=>{}):v.pause();})).observe(gm);
 const showLength=i=>{const ps=PKGS.filter(p=>p.len===i+1);
  $('#lens').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
