@@ -9,7 +9,6 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* ================= DATA ================= */
 /* Inquiry form: put the form link here. While empty, Inquire buttons open an email to the team. */
 const INQUIRY_URL='';
-const HOW=INQUIRY_URL?'Send the inquiry form':'Email us';
 const WEEKS=[
  {name:'Intercultural Communication & Self-Expression',img:['portrait-exchange.jpg','Two students with a portrait one drew of the other'],ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July'},
  {name:'Science & Innovation',img:['science-lab.jpg','Students in lab coats and goggles doing a chemistry experiment'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July'},
@@ -17,7 +16,7 @@ const WEEKS=[
 ];
 const COURSES=['STEAM','AI','Personal & Global Leadership','Creative Thinking & Problem Solving'];
 const DAY=[['07:30','Wake up',''],['08:00','Breakfast','In the campus dining hall.'],['09:00 – 11:45','Language lessons','Three 45-minute lessons in the English or Chinese track, in small classes by level.',1],['11:45','Lunch & rest',''],['14:00 – 16:45','Shared courses','Three 45-minute lessons: STEAM, AI, Leadership, Creative Thinking, sports, music and art.',1],['16:45','Free time',''],['18:00','Dinner',''],['19:00 – 20:30','Evening activities','May include icebreakers, sports, a treasure hunt, board games, film night or culture night.',1],['20:30','Free time','Tidy up and call home.'],['21:30','Lights out','Residential staff on duty overnight.']];
-const STEPS=[['Inquire',HOW+' with your package and group size.'],['Get a quote','We reply with a quote, dates and the registration form.'],['Register','Confirm your places with a deposit, then sign the contract.'],['Arrive','Sunday airport pick-up, Monday opening ceremony.']];
+const STEPS=[['Inquire','Submit the inquiry form with your package and group size.'],['Get a quote','We reply with a quote, dates and the registration form.'],['Register','Confirm your places with a deposit, then sign the contract.'],['Arrive','Sunday airport pick-up, Monday opening ceremony.']];
 const HL=[['Boarding campus','Four-person rooms with bunk beds; separate residences for boys and girls.'],['Full facilities','Multimedia rooms, teaching kitchen, music and art rooms, sports hall and track.'],['Learn with locals','Classes and activities with Chinese students from Maple Leaf and other schools.'],['Care on site','School clinic and residential staff on duty overnight.']];
 const CAMPUS=[['campus-green.jpg','The campus','Red-brick buildings set in green lawns.'],['clock-tower.jpg','Clock tower','The landmark at the heart of campus.'],['lobby-group.jpg','Main lobby','Where every program begins.'],['classroom.jpg','Classrooms','Bright rooms for small-group lessons.'],['multimedia-room.jpg','Multimedia room','Screens and flexible seating for STEAM.'],['four-person-room.jpg','Boarding','Four-person rooms with bunk beds.'],['cafeteria.jpg','Dining hall','Three meals a day on weekdays, breakfast at weekends.'],['athletics-field.jpg','Athletics field','Full track and football pitch.'],['basketball-hall.jpg','Sports hall','Indoor courts for any weather.'],['auditorium.jpg','Auditorium','Opening and closing ceremonies.'],['teaching-kitchen.jpg','Teaching kitchen','A kitchen classroom on campus.'],['clinic.jpg','School clinic','Medical care on campus.'],['school-gate.jpg','School gate','Secure, staffed campus entrance.']];
 const LIFE=[['field-coaching.jpg','Team games','wide'],['keyboard.jpg','Music','tall'],['brush-guidance.jpg','Chinese painting',''],['cooking-smiles.jpg','Cooking class','tall'],['group-learning.jpg','Project work',''],['garden-group.jpg','Out in the city','wide'],['craft-group.jpg','Crafts',''],['staircase-wave.jpg','New friends','']];
@@ -64,7 +63,7 @@ const TRIPS_BY_LEN={1:[0,2],2:[0,1,2,3],3:[0,1,2,3,4,5]};
 const tripsFor=p=>TRIPS_BY_LEN[p.len].map(i=>TRIPS[i][0]);
 const EMAIL='edu-travel@mapleleaf.net.cn';
 const ENROL=[
- ['Inquire',HOW+' with your package, dates and group size.'],
+ ['Inquire','Submit the inquiry form with your package, dates and group size.'],
  ['Get a quote','We reply with a quote, dates and the registration form.'],
  ['Register','Confirm your places with a signed confirmation and deposit, then sign the contract.'],
  ['Names and visas','Send the name list and passport details. We issue invitation letters for visa applications.'],
@@ -126,7 +125,7 @@ const showPlan=p=>{
  const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
- $('#cta').innerHTML=`<a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Inquire about these dates</a>${INQUIRY_URL?'':`<p class="tiny mailnote">This opens an email to us. You can also write to ${EMAIL}.</p>`}`;
+ $('#cta').innerHTML=`<a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Inquire</a>`;
  $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>`;
 };
 /* like a product page: the places of the chosen package on the left, options and plan on the right */
