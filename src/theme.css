@@ -1017,6 +1017,6 @@ body,
     object-fit: contain;
   }
   .footer-main { top: 230px; }
-  .footer-bottom { top: 511px; border-top-color: var(--line); }
-  .footer-section { height: 626px; }
+  .footer-bottom { top: 541px; border-top-color: var(--line); }
+  .footer-section { height: 656px; }
 }
