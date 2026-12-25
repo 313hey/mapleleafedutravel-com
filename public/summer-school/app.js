@@ -11,6 +11,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const INQUIRY_URL='https://biaodan100.com/web/formview/6b2e548bf08020a4482b953f';
 /* The inquiry page (#inquire). FORM_ON=false hides it and the buttons open an email. FORM_POST is the address that receives a finished form; while it is empty nothing is sent and the last page says so. */
 const FORM_ON=false,FORM_POST='';
+/* INQ_EMBED=true opens the online form (INQUIRY_URL) inside this site at #inquire; false opens it in a new tab. */
+const INQ_EMBED=true,INQ_ON=FORM_ON||INQ_EMBED;
 /* While FORM_POST is empty the two choices open these forms instead; an empty one opens an email. */
 const FORM_LINK={group:'https://biaodan100.com/web/formview/6b2e548bf08020a4482b953f',parent:'https://biaodan100.com/web/formview/6b2cbdff3aa246a8fe7ec276'};
 const WEEKS=[
@@ -109,8 +111,8 @@ tourv.addEventListener('ended',()=>{tourgo.hidden=false;});
 
 /* ================= inquiry links: the online form once INQUIRY_URL is set, an email until then ================= */
 const mailHref=p=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('MLGSA 2027 inquiry'+(p?': '+p.label:''))+'&body='+encodeURIComponent(['Hello Maple Leaf Edu-Travel team,','',...(p?['We would like to ask about this summer package for our group:','','Package: '+p.label,'Dates: '+p.dates+' 2027 ('+p.nights+')','Weekend trips: '+tripsFor(p).join(', ')]:['We would like to ask about Summer Academy 2027 for our group.','','Package (1, 2 or 3 weeks) and dates:']),'','School or organization:','Country:','Number of students:','Student ages:','Number of teachers:','Language track (English, Chinese or both):','','Thank you,'].join('\r\n'));
-const regHref=p=>FORM_ON?'#inquire':INQUIRY_URL||mailHref(p);
-document.querySelectorAll('[data-reg]').forEach(a=>{a.href=regHref();if(FORM_ON){a.removeAttribute('target');a.removeAttribute('rel');}});
+const regHref=p=>INQ_ON?'#inquire':INQUIRY_URL||mailHref(p);
+document.querySelectorAll('[data-reg]').forEach(a=>{a.href=regHref();if(INQ_ON){a.removeAttribute('target');a.removeAttribute('rel');}});
 
 /* ================= dates page: length → date options → day-by-day plan ================= */
 const DAY0=Date.UTC(2027,6,18);
@@ -130,7 +132,7 @@ const showPlan=p=>{
  const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
- $('#cta').innerHTML=`<a class="pill big" data-reg data-pkg="${p.id}" href="${regHref(p)}"${FORM_ON?'':' target="_blank" rel="noopener"'}>Inquire</a>`;
+ $('#cta').innerHTML=`<a class="pill big" data-reg data-pkg="${p.id}" href="${regHref(p)}"${INQ_ON?'':' target="_blank" rel="noopener"'}>Inquire</a>`;
  $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>`;
 };
 /* like a product page: the places of the chosen package on the left, options and plan on the right */
@@ -371,15 +373,16 @@ addEventListener('scroll',onScroll,{passive:true});
 /* ================= routing: overview · shanghai · dates ================= */
 const VIEWS=['home','shanghai','dates','inquire'],TITLES={home:'',shanghai:'Shanghai',dates:'Packages & dates',inquire:'Inquire'};
 let cur='';
-const show=v=>{const n=VIEWS.includes(v)&&(FORM_ON||v!=='inquire')?v:'home';document.documentElement.dataset.open=n;
+const show=v=>{const n=VIEWS.includes(v)&&(INQ_ON||v!=='inquire')?v:'home';document.documentElement.dataset.open=n;
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
+ if(n==='inquire'&&!FORM_ON&&!$('#iqFrame'))$('#v-inquire').innerHTML=`<iframe id="iqFrame" src="${INQUIRY_URL}" title="Inquiry form"></iframe>`;
  if(n!=='shanghai'){tourv.pause();}
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
  const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
  document.title=(TITLES[n]?TITLES[n]+' · Summer Academy 2027':'Summer School in China 2027, Shanghai')+' | Maple Leaf Global Summer Academy';
  requestAnimationFrame(()=>{s1();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
 const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
-const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)&&(FORM_ON||h!=='inquire')?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
+const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)&&(INQ_ON||h!=='inquire')?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
 document.addEventListener('click',e=>{
  const lbB=e.target.closest('[data-lb]');if(lbB){open(pics.findIndex(p=>p[0]===lbB.dataset.lb));return;}
  const b=e.target.closest('[data-view],[data-go]');if(!b)return;
