@@ -35,7 +35,7 @@ const TRIPS=[
  ['City Highlights','Weekend 1 · Saturday',['Jin Mao Tower observation deck','Lujiazui skywalk','Nanjing Road and the POP MART global flagship store','The Bund at night'],['jinmao-tower','lujiazui','nanjing-road','bund'],'All packages'],
  ['Suzhou: Gardens & Science','Weekend 1 · Sunday',['Humble Administrator\u2019s Garden','Workshop at the Suzhou Institute for Advanced Research, Harbin Institute of Technology','Pingjiang Road','Traditional boat ride'],['humble-garden','pingjiang','hit-suzhou'],'2 and 3-week packages'],
  ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],['disney'],'All packages · on Sunday of weekend 1 for 1-week students'],
- ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu','xintiandi'],'2 and 3-week packages'],
+ ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu','xintiandi','tianzifang'],'2 and 3-week packages'],
  ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],['company-visit','planning-hall','wukang-road','huaihai-road'],'3-week package'],
  ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],['yu-garden','old-street','science-museum'],'3-week package']
 ];
@@ -59,6 +59,7 @@ const PLACES=[
  ['Harbin Institute of Technology, Suzhou','A workshop at the research institute.','weekend/hit-suzhou'],
  ['Shanghai Jiao Tong University','A campus visit.','weekend/sjtu'],
  ['Xintiandi','Shops and caf\u00e9s in the city centre.','weekend/xintiandi'],
+ ['Tianzifang','Old lanes with small shops and studios.','weekend/tianzifang'],
  ['Wukang Road','A city walk past historic buildings.','weekend/wukang-road'],
  ['Huaihai Road','One of the city\u2019s main shopping streets.','weekend/huaihai-road'],
  ['Yu Garden','A classical garden in the old city.','weekend/yu-garden'],
