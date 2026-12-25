@@ -494,3 +494,36 @@ html:not([data-open=home]) #v-home{display:none}
 .iq-who a{text-decoration:none}
 .iq-who em{font-style:normal;font-weight:600;font-size:16px;color:var(--red2);margin-top:8px;align-self:end}
 .iq-who em .zh{color:inherit}
+
+/* Dalian page */
+.dlw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;text-align:left}
+.dlw>div,.dlt article{background:var(--alt);border-radius:24px;padding:28px}
+.dlw small,.dlt small{font-size:14px;font-weight:600;color:var(--red2)}
+.dlw h3,.dlt h3{font-size:23px;margin:6px 0 10px}
+.dlw p{color:var(--mute);font-size:16px;margin:0}
+.dlt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
+.dlt ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:17px}
+.dlt li{padding:10px 0;border-top:1px solid var(--line)}
+.dlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
+.dlg button{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;background:var(--line);aspect-ratio:16/9}
+.dlg button:first-child{grid-column:1/-1;aspect-ratio:21/10}
+.dlg img{width:100%;height:100%;object-fit:cover;display:block}
+.dlg span{position:absolute;inset:auto 0 0;padding:48px 22px 18px;text-align:left;color:#fff;font-size:19px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.lens.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.dlw,.dlt,.dlg{grid-template-columns:minmax(0,1fr)}.dlg button:first-child{aspect-ratio:16/10}}
+#cityPick{margin-bottom:26px}
+#v-dalian .sh::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.8) 100%),linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 70%)}
+/* four menu items on a phone */
+@media(max-width:420px){.gn .in{padding:0 8px}.gn nav button{padding:0 4px;font-size:12px}.gn nav button[aria-current=page]::after{left:4px;right:4px}.gn .pill{padding:0 10px;font-size:12px}.brand img{height:26px}}
+@media(max-width:352px){.brand{display:none}.gn .in{justify-content:space-between}}
+/* two narrow campus cards: darken the bottom, where the text is */
+.cities .city::before{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78) 88%)}
+.city small{color:#fff}
+.dlt article{overflow:hidden}
+.dlt figure{position:relative;margin:-28px -28px 24px;aspect-ratio:3/2;overflow:hidden;background:var(--line)}
+.dlt figure img{width:100%;height:100%;object-fit:cover;display:block}
+.dlt figcaption{position:absolute;inset:auto 0 0;padding:44px 28px 14px;color:#fff;font-size:15px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.credits{margin-top:14px;font-size:13px;color:var(--mute);text-align:left}
+.credits summary{cursor:pointer;width:max-content}
+.credits p{margin:8px 0 0;font-size:13px;line-height:1.7}
+.credits a{color:inherit;text-decoration:underline}
