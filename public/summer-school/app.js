@@ -9,6 +9,10 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* ================= DATA ================= */
 /* Inquiry form: put the form link here. While empty, Inquire buttons open an email to the team. */
 const INQUIRY_URL='';
+/* The inquiry page (#inquire). FORM_ON=false hides it and the buttons open an email. FORM_POST is the address that receives a finished form; while it is empty nothing is sent and the last page says so. */
+const FORM_ON=true,FORM_POST='';
+/* While FORM_POST is empty the two choices open these forms instead; an empty one opens an email. */
+const FORM_LINK={group:'',parent:'https://biaodan100.com/web/formview/6b2cbdff3aa246a8fe7ec276'};
 const WEEKS=[
  {name:'Intercultural Communication & Self-Expression',img:['portrait-exchange.jpg','Two students with a portrait one drew of the other'],ib:'How we express ourselves',line:'Meet new friends, share your culture, and tell your own story in a new language.',classes:'Mon 19 – Fri 23 July'},
  {name:'Science & Innovation',img:['science-lab.jpg','Students in lab coats and goggles doing a chemistry experiment'],ib:'How the world works',line:'Explore how things work, then design, test and improve your own solutions.',classes:'Mon 26 – Fri 30 July'},
@@ -104,8 +108,9 @@ tourgo.addEventListener('click',()=>{tourgo.hidden=true;tourv.play().catch(()=>{
 tourv.addEventListener('ended',()=>{tourgo.hidden=false;});
 
 /* ================= inquiry links: the online form once INQUIRY_URL is set, an email until then ================= */
-const regHref=p=>INQUIRY_URL||'mailto:'+EMAIL+'?subject='+encodeURIComponent('MLGSA 2027 inquiry'+(p?': '+p.label:''))+'&body='+encodeURIComponent(['Hello Maple Leaf Edu-Travel team,','',...(p?['We would like to ask about this summer package for our group:','','Package: '+p.label,'Dates: '+p.dates+' 2027 ('+p.nights+')','Weekend trips: '+tripsFor(p).join(', ')]:['We would like to ask about Summer Academy 2027 for our group.','','Package (1, 2 or 3 weeks) and dates:']),'','School or organization:','Country:','Number of students:','Student ages:','Number of teachers:','Language track (English, Chinese or both):','','Thank you,'].join('\r\n'));
-document.querySelectorAll('[data-reg]').forEach(a=>{a.href=regHref();});
+const mailHref=p=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('MLGSA 2027 inquiry'+(p?': '+p.label:''))+'&body='+encodeURIComponent(['Hello Maple Leaf Edu-Travel team,','',...(p?['We would like to ask about this summer package for our group:','','Package: '+p.label,'Dates: '+p.dates+' 2027 ('+p.nights+')','Weekend trips: '+tripsFor(p).join(', ')]:['We would like to ask about Summer Academy 2027 for our group.','','Package (1, 2 or 3 weeks) and dates:']),'','School or organization:','Country:','Number of students:','Student ages:','Number of teachers:','Language track (English, Chinese or both):','','Thank you,'].join('\r\n'));
+const regHref=p=>FORM_ON?'#inquire':INQUIRY_URL||mailHref(p);
+document.querySelectorAll('[data-reg]').forEach(a=>{a.href=regHref();if(FORM_ON){a.removeAttribute('target');a.removeAttribute('rel');}});
 
 /* ================= dates page: length → date options → day-by-day plan ================= */
 const DAY0=Date.UTC(2027,6,18);
@@ -125,7 +130,7 @@ const showPlan=p=>{
  const end=n0+p.len*7+1;rows.push(['go',fmt(end),'Go home','Airport drop-off']);
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
- $('#cta').innerHTML=`<a class="pill big" data-reg href="${regHref(p)}" target="_blank" rel="noopener">Inquire</a>`;
+ $('#cta').innerHTML=`<a class="pill big" data-reg data-pkg="${p.id}" href="${regHref(p)}"${FORM_ON?'':' target="_blank" rel="noopener"'}>Inquire</a>`;
  $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>`;
 };
 /* like a product page: the places of the chosen package on the left, options and plan on the right */
@@ -162,6 +167,161 @@ const showLength=i=>{const ps=PKGS.filter(p=>p.len===i+1);
 $('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan(PKGS.find(p=>p.id===b.dataset.start));});
 
 $('#enrol').innerHTML=ENROL.map(g=>`<li class="rv"><h3>${g[0]}</h3><p>${g[1]}</p></li>`).join('');
+
+/* ================= inquiry page: group or parent, then a form in four steps ================= */
+if(FORM_ON){
+const W3=['1 week','2 weeks','3 weeks'],UNSURE='Not sure yet',AGES=['8 or under',...Array.from({length:9},(_,i)=>String(i+9)),'18 or older'];
+const HEARD=['Google or another search engine','Instagram','Facebook','YouTube','TikTok','WhatsApp','Education agency or agent','Friend or relative','School website','Other'];
+const HOWTO={k:'contact',l:'How would you like to receive program information?',t:'radio',r:1,o:['Email','WhatsApp','Email and WhatsApp']};
+const PHONE={k:'whatsapp',l:'WhatsApp Number',t:'tel',h:'Include the country code, for example +1 202 555 0100.'};
+const EXTRA=o=>[{k:'topics',l:'What would you like to know more about?',t:'checks',o},{k:'questions',l:'Do you have any other questions?',t:'area',h:'Please tell us any questions or requirements you may have.'},{k:'heard',l:'How did you hear about us?',t:'checks',o:HEARD}];
+/* k = name sent with the form, l = label, t = type, r = required, o = options, h = hint, half = shares a row */
+const FORMS={
+ group:{name:'School or agency group',line:'You are bringing students from a school, agency or other organization.',steps:[
+  ['Organization Information',[{k:'orgType',l:'What type of organization are you from?',t:'radio',r:1,o:['School','Education agency','Other organization']},{k:'org',l:'School or Organization Name',r:1,half:1,a:'organization'},{k:'country',l:'Country or Region',r:1,half:1,a:'country-name'}]],
+  ['Group and Program Preferences',[{k:'length',l:'How long would you like to attend?',t:'radio',r:1,o:[...W3,UNSURE]},{k:'dates',l:'Which dates do you prefer?',t:'radio',r:1,o:[]},{k:'students',l:'Number of Students',h:'An estimate is fine.',t:'number',r:1,half:1,min:1},{k:'teachers',l:'Number of Teachers',t:'number',half:1,min:0},{k:'ageFrom',l:'Age of Youngest Student',t:'select',r:1,half:1,o:AGES.slice(2,-1).concat('18')},{k:'ageTo',l:'Age of Oldest Student',t:'select',r:1,half:1,o:AGES.slice(2,-1).concat('18')},{k:'track',l:'Which language course are you interested in?',t:'radio',r:1,o:['English','Chinese','Both',UNSURE]}]],
+  ['Contact Details',[{k:'name',l:'Contact Name',r:1,half:1,a:'name'},{k:'role',l:'Job Title',half:1,a:'organization-title'},{k:'email',l:'Email Address',t:'email',r:1,half:1,a:'email'},{...PHONE,half:1,a:'tel'},HOWTO]],
+  ['Additional Information',EXTRA(['Program and classes','Weekend trips','Program fees','Accommodation','Visa support','How to apply','Other'])]]},
+ parent:{name:'Parent or guardian',line:'You are asking for your own child.',steps:[
+  ['Student Information',[{k:'student',l:'Student\u2019s Full Name',r:1,half:1},{k:'age',l:'Student\u2019s Age',t:'select',r:1,half:1,o:AGES},{k:'nationality',l:'Nationality',r:1,half:1},{k:'residence',l:'Current Country or Region of Residence',r:1,half:1}]],
+  ['Program Preferences',[{k:'campus',l:'Which campus are you interested in?',t:'radio',r:1,o:['Shanghai Campus','Dalian Campus','Not sure yet \u2014 I\u2019d like to learn more']},{k:'duration',l:'How long would you like to attend?',t:'radio',r:1,o:[]}]],
+  ['Parent or Guardian Contact Details',[{k:'parent',l:'Parent / Guardian Name',r:1,half:1,a:'name'},{k:'email',l:'Email Address',t:'email',r:1,half:1,a:'email'},{...PHONE,r:1,a:'tel'},HOWTO]],
+  ['Additional Information',EXTRA(['Program and classes','Shanghai Campus','Dalian Campus','Program fees','Accommodation','Visa support','How to apply','Other'])]]}
+};
+const who=$('#iqWho'),card=$('#iqCard'),sub=$('#iqSub'),START=FORM_POST?'Choose who you are and we\u2019ll show you the right form.':'Choose who you are to get started.';
+let kind='',at=0,preset=null;
+/* Chinese under the English on this page; the values sent with the form stay in English */
+const ZH={
+'Choose who you are to get started.':'请先选择您的身份。',
+'Open the form':'打开表单',
+'Write to us by email':'发邮件联系我们',
+'1 week':'1 周',
+'2 weeks':'2 周',
+'3 weeks':'3 周',
+'Not sure yet':'还不确定',
+'8 or under':'8 岁及以下',
+'18 or older':'18 岁及以上',
+'Google or another search engine':'Google 或其他搜索引擎',
+'Education agency or agent':'教育机构或代理',
+'Friend or relative':'朋友或亲属推荐',
+'School website':'学校官网',
+'Other':'其他',
+'Email':'电子邮件',
+'Email and WhatsApp':'电子邮件和 WhatsApp',
+'Include the country code, for example +1 202 555 0100.':'请填写带 + 号和国家或地区代码的号码。',
+'What would you like to know more about?':'您目前最想了解哪些内容？',
+'How did you hear about us?':'您是通过什么渠道了解到我们的？',
+'School or agency group':'学校或机构团队',
+'You are bringing students from a school, agency or other organization.':'您代表学校、教育机构或其他组织带学生参加。',
+'School':'学校',
+'Education agency':'教育机构',
+'Other organization':'其他组织',
+'Number of students':'学生人数',
+'Number of teachers':'带队老师人数',
+'Language track':'语言课程',
+'English':'英语',
+'Chinese':'中文',
+'Both':'两种都要',
+'Classes':'课程',
+'Weekend trips':'周末出行',
+'Boarding':'住宿',
+'Visa support':'签证支持',
+'Parent or guardian':'家长或监护人',
+'You are asking for your own child.':'您为自己的孩子咨询。',
+'Nationality':'学生国籍',
+'Which campus are you interested in?':'您对哪个校区感兴趣？',
+'Shanghai Campus':'上海校区',
+'Dalian Campus':'大连校区',
+'Not sure yet — I’d like to learn more':'还不确定，希望了解更多',
+'How long would you like to attend?':'您计划参加多长时间？',
+'Program and classes':'项目课程',
+'Program fees':'项目费用',
+'Accommodation':'住宿安排',
+'How to apply':'报名流程',
+'Select':'请选择',
+'Change':'更换',
+'Back':'上一步',
+'Continue':'继续',
+'Submit':'提交',
+'Thank you.':'感谢您的咨询。',
+'Our team will contact you by email or WhatsApp.':'我们的团队将通过邮件或 WhatsApp 与您联系。',
+'Preview only: nothing was sent.':'仅为预览，内容没有发送。',
+'Back to overview':'返回首页',
+'Fields marked * are required.':'带 * 的为必填项。',
+'Choose who you are and we’ll show you the right form.':'请选择您的身份，我们会显示对应的表单。',
+'Sending…':'正在提交…',
+'Organization Information':'机构信息',
+'What type of organization are you from?':'您来自哪类机构？',
+'School or Organization Name':'学校或机构名称',
+'Country or Region':'国家或地区',
+'Group and Program Preferences':'团队与项目意向',
+'Number of Students':'学生人数',
+'An estimate is fine.':'可以填写预估人数。',
+'Number of Teachers':'带队老师人数',
+'Age of Youngest Student':'最小学生年龄',
+'Age of Oldest Student':'最大学生年龄',
+'Which language course are you interested in?':'您对哪门语言课程感兴趣？',
+'Contact Details':'联系信息',
+'Contact Name':'联系人姓名',
+'Job Title':'职位',
+'Email Address':'电子邮箱',
+'WhatsApp Number':'WhatsApp 号码',
+'How would you like to receive program information?':'您希望通过哪种方式接收项目信息？',
+'Additional Information':'补充需求',
+'Do you have any other questions?':'您还有其他问题吗？',
+'Please tell us any questions or requirements you may have.':'请告诉我们您的问题或需求。',
+'Which dates do you prefer?':'您希望哪个日期参加？',
+'Student’s Full Name':'学生姓名',
+'Student’s Age':'学生年龄',
+'Current Country or Region of Residence':'学生目前居住国家或地区',
+'Student Information':'学生信息',
+'Program Preferences':'项目意向',
+'Parent or Guardian Contact Details':'家长或监护人联系信息',
+'Parent / Guardian Name':'家长或监护人姓名'
+};
+const zhOf=t=>{const m=/^(\d+)(?: (July|August))? \u2013 (\d+) (July|August) 2027$/.exec(t),n={July:7,August:8};return m?`2027年${n[m[2]||m[4]]}月${m[1]}日\u2013${n[m[4]]}月${m[3]}日`:ZH[t]||'';};
+const bi=(t,x='')=>esc(t)+x+(zhOf(t)?`<small class="zh" lang="zh-CN">${zhOf(t)}</small>`:'');
+const opt=x=>`<option value="${esc(x)}">${esc(x)}${zhOf(x)?' / '+zhOf(x):''}</option>`;
+const opts=(f,id,o)=>o.map((x,i)=>`<label class="opt"><input type="${f.t==='checks'?'checkbox':'radio'}" name="${id}" value="${esc(x)}"${f.r?' required':''}><span>${bi(x)}</span></label>`).join('');
+const field=(f,p)=>{const id=p+'-'+f.k,star=f.r?' <i aria-hidden="true">*</i>':'',cl='fd'+(f.half?' half':'');
+ if(f.t==='radio'||f.t==='checks')return `<fieldset class="${cl}" data-f="${f.k}"><legend>${bi(f.l,star)}</legend><div class="opts">${opts(f,id,f.o)}</div></fieldset>`;
+ const at=`id="${id}" name="${f.k}"${f.r?' required':''}${f.a?` autocomplete="${f.a}"`:''}${f.h?` aria-describedby="${id}-h"`:''}`;
+ const c=f.t==='select'?`<select ${at}><option value="">Select / 请选择</option>${f.o.map(opt).join('')}</select>`:f.t==='area'?`<textarea ${at} rows="4" maxlength="1000"></textarea>`:`<input type="${f.t||'text'}" ${at}${f.t==='number'?` min="${f.min}" max="2000" step="1" inputmode="numeric"`:' maxlength="200"'}${f.t==='tel'?' pattern="\\+[0-9][0-9 \\(\\)\\-]{6,20}" title="Start with + and the country code / 请以 + 号和国家代码开头"':''}>`;
+ return `<div class="${cl}" data-f="${f.k}"><label for="${id}">${bi(f.l,star)}</label>${c}${f.h?`<small id="${id}-h">${bi(f.h)}</small>`:''}</div>`;};
+const choices=()=>{if(FORM_POST)return;who.innerHTML=Object.entries(FORMS).map(([k,f])=>`<a href="${esc(FORM_LINK[k]||mailHref(preset))}" target="_blank" rel="noopener"><strong>${bi(f.name)}</strong><span>${bi(f.line)}</span><em>${bi(FORM_LINK[k]?'Open the form':'Write to us by email')}</em></a>`).join('');};
+if(FORM_POST)who.innerHTML=Object.entries(FORMS).map(([k,f])=>`<button type="button" data-who="${k}"><strong>${bi(f.name)}</strong><span>${bi(f.line)}</span></button>`).join('');
+card.innerHTML=`<div class="iq-top"><p><b></b><button type="button" class="tl-link" id="iqChange">${bi('Change')}</button></p><span id="iqCount" aria-live="polite"></span><div class="iq-bar"><i></i></div></div>`+Object.entries(FORMS).map(([k,f])=>`<form data-form="${k}" hidden>${f.steps.map(([t,fs],i)=>`<section data-step="${i}" hidden><h2 tabindex="-1">${bi(t)}</h2><div class="fds">${fs.map(x=>field(x,k)).join('')}</div></section>`).join('')}<p class="iq-msg" role="alert" hidden></p><div class="iq-nav"><button type="button" class="pill big ghost" data-back>${bi('Back')}</button><button type="submit" class="pill big" data-next>${bi('Continue')}</button></div></form>`).join('')+`<div class="iq-done" hidden><h2 tabindex="-1">${bi('Thank you.')}</h2><p class="sub">${bi('Our team will contact you by email or WhatsApp.')}</p>${FORM_POST?'':`<p class="iq-test">${bi('Preview only: nothing was sent.')}</p>`}<button type="button" class="pill big ghost" data-view="home">${bi('Back to overview')}</button></div>`;
+const form=()=>card.querySelector(`[data-form="${kind}"]`),box=(k,p=kind)=>card.querySelector(`[data-form="${p}"] [data-f="${k}"]`);
+const val=(k,p=kind)=>{const b=box(k,p),c=b.querySelector('input:checked');return b.tagName==='FIELDSET'?(c?c.value:''):b.querySelector('input,select,textarea').value;};
+/* choices that depend on an earlier answer; a choice that still fits is kept */
+const refill=(p,k,o)=>{const b=box(k,p),old=val(k,p);b.hidden=!o.length;b.querySelector('.opts').innerHTML=opts({t:'radio',r:1},p+'-'+k,o);const keep=[...b.querySelectorAll('input')].find(x=>x.value===old);if(keep)keep.checked=true;};
+const datesOf=l=>{const n=W3.indexOf(l)+1;return n?[...PKGS.filter(x=>x.len===n).map(x=>x.dates+' 2027'),...(n<3?[UNSURE]:[])]:[];};
+const depend=()=>{if(kind==='group'){box('whatsapp').querySelector('input').required=/WhatsApp/.test(val('contact'));}
+ const c=val('campus','parent');if(box('duration','parent').dataset.c!==c){box('duration','parent').dataset.c=c;refill('parent','duration',c.startsWith('Shanghai')?W3:c.startsWith('Dalian')?W3.slice(0,2):[]);}
+ const l=val('length','group');if(box('dates','group').dataset.c!==l){box('dates','group').dataset.c=l;refill('group','dates',datesOf(l));if(l===W3[2])box('dates','group').querySelector('input').checked=true;}
+ const a=box('ageFrom','group').querySelector('select'),b=box('ageTo','group').querySelector('select');b.setCustomValidity(a.value&&b.value&&+b.value<+a.value?'The oldest student cannot be younger than the youngest. / 最大年龄不能小于最小年龄。':'');
+ if(kind)form().querySelectorAll('section').forEach((x,i)=>x.querySelectorAll('input,select,textarea').forEach(e=>{e.disabled=i!==at||!!e.closest('[data-f][hidden]');}));};
+const step=(i,focus)=>{at=i;const f=form(),n=FORMS[kind].steps.length;f.querySelectorAll('section').forEach((x,j)=>{x.hidden=j!==i;});f.querySelector('.iq-msg').hidden=true;f.querySelector('[data-next]').innerHTML=bi(i===n-1?'Submit':'Continue');
+ $('#iqCount').innerHTML=`Step ${i+1} of ${n}<small class="zh" lang="zh-CN">第 ${i+1} 步，共 ${n} 步</small>`;card.querySelector('.iq-bar i').style.width=(i+1)/n*100+'%';depend();
+ if(focus){f.querySelector(`[data-step="${i}"] h2`).focus({preventScroll:true});const y=card.getBoundingClientRect().top;if(y<70)scrollTo({top:scrollY+y-90,behavior:RM?'auto':'smooth'});}};
+const pick=k=>{kind=k;who.hidden=!!k;card.hidden=!k;sub.innerHTML=bi(k?'Fields marked * are required.':START);card.querySelectorAll('form').forEach(f=>{f.hidden=f.dataset.form!==k;});card.querySelector('.iq-top').hidden=false;card.querySelector('.iq-done').hidden=true;
+ if(!k)return;card.querySelector('.iq-top b').innerHTML=bi(FORMS[k].name);
+ if(k==='group'&&preset){const l=box('length').querySelector(`input[value="${W3[preset.len-1]}"]`);l.checked=true;depend();const d=[...box('dates').querySelectorAll('input')].find(x=>x.value===preset.dates+' 2027');if(d)d.checked=true;}
+ step(0,true);};
+const answers=()=>{const o={form:kind};FORMS[kind].steps.forEach(s=>s[1].forEach(f=>{if(box(f.k).hidden)return;o[f.k]=f.t==='checks'?[...box(f.k).querySelectorAll('input:checked')].map(x=>x.value):val(f.k).trim();}));return o;};
+who.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)pick(b.dataset.who);});
+$('#iqChange').addEventListener('click',()=>{pick('');who.querySelector('button').focus();});
+card.addEventListener('change',depend);
+card.addEventListener('click',e=>{if(e.target.closest('[data-back]')){if(at)step(at-1,true);else pick('');}});
+card.addEventListener('submit',async e=>{e.preventDefault();const f=form(),msg=f.querySelector('.iq-msg'),go=f.querySelector('[data-next]');
+ if(at<FORMS[kind].steps.length-1){step(at+1,true);return;}
+ if(FORM_POST){go.disabled=true;let ok=false;msg.hidden=false;msg.innerHTML=bi('Sending\u2026');try{const r=await fetch(FORM_POST,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers()),signal:AbortSignal.timeout(25000)});ok=r.ok&&(await r.json()).received===true;}catch(x){}go.disabled=false;
+  if(!ok){msg.innerHTML=`We could not confirm that your form arrived. Please email us at ${EMAIL}.<small class="zh" lang="zh-CN">暂时无法确认是否收到，请发邮件至 ${EMAIL}。</small>`;return;}}
+ f.reset();f.hidden=true;preset=null;depend();card.querySelector('.iq-top').hidden=true;sub.textContent='';const d=card.querySelector('.iq-done');d.hidden=false;d.querySelector('h2').focus({preventScroll:true});scrollTo({top:0,behavior:RM?'auto':'smooth'});});
+/* Inquire on the packages page brings the chosen package along */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-reg]');if(!a)return;preset=PKGS.find(p=>p.id===a.dataset.pkg)||preset;choices();if(!card.querySelector('.iq-done').hidden)pick('');else if(kind==='group'&&a.dataset.pkg)pick('group');});
+pick('');choices();
+}
 
 /* ================= segmented controls ================= */
 const seg=(el,fn)=>{const bs=[...el.querySelectorAll('button')],k=el.querySelector('.knob');const place=b=>{if(b.offsetWidth){k.style.left=b.offsetLeft+'px';k.style.width=b.offsetWidth+'px';}};const set=b=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));place(b);fn(bs.indexOf(b));};bs.forEach(b=>b.addEventListener('click',()=>set(b)));const sync=()=>place(bs.find(x=>x.getAttribute('aria-selected')==='true'));new ResizeObserver(sync).observe(el);fn(0);return sync;};
@@ -209,9 +369,9 @@ const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=fal
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ================= routing: overview · shanghai · dates ================= */
-const VIEWS=['home','shanghai','dates'],TITLES={home:'',shanghai:'Shanghai',dates:'Packages & dates'};
+const VIEWS=['home','shanghai','dates','inquire'],TITLES={home:'',shanghai:'Shanghai',dates:'Packages & dates',inquire:'Inquire'};
 let cur='';
-const show=v=>{const n=VIEWS.includes(v)?v:'home';document.documentElement.dataset.open=n;
+const show=v=>{const n=VIEWS.includes(v)&&(FORM_ON||v!=='inquire')?v:'home';document.documentElement.dataset.open=n;
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
  if(n!=='shanghai'){tourv.pause();}
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
@@ -219,7 +379,7 @@ const show=v=>{const n=VIEWS.includes(v)?v:'home';document.documentElement.datas
  document.title=(TITLES[n]?TITLES[n]+' · Summer Academy 2027':'Summer School in China 2027, Shanghai')+' | Maple Leaf Global Summer Academy';
  requestAnimationFrame(()=>{s1();arm();addTilt();onScroll();if(n==='home'&&window.__leaves)window.__leaves();});return n;};
 const setView=v=>{if(v!==cur){cur=show(v);try{history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v);}catch(e){}}scrollTo({top:0,behavior:'auto'});};
-const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
+const route=()=>{const h=location.hash.slice(1);const n=VIEWS.includes(h)&&(FORM_ON||h!=='inquire')?h:'home';if(n===cur)return;cur=show(n);scrollTo(0,0);};
 document.addEventListener('click',e=>{
  const lbB=e.target.closest('[data-lb]');if(lbB){open(pics.findIndex(p=>p[0]===lbB.dataset.lb));return;}
  const b=e.target.closest('[data-view],[data-go]');if(!b)return;
