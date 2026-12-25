@@ -201,6 +201,7 @@ const showLength=i=>{const ps=city==='dalian'?[DL_PKG]:PKGS.filter(p=>p.len===i+
  $('#q2').textContent=ps.length>1?`${ps.length} date options`:'1 date option';
  showGallery(i+1);showPlan(ps[0]);};
 const setCity=c=>{city=c;$('#cityPick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===c));$('#wkMeals').textContent=WK_MEALS[c];drawLens();$('#lens').classList.toggle('solo',c==='dalian');showLength(c==='dalian'?1:0);};
+$('#whoWeek').addEventListener('click',()=>{setCity('shanghai');$('.prod').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
 $('#cityPick').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b&&b.dataset.pick!==city)setCity(b.dataset.pick);});
 $('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan([...PKGS,DL_PKG].find(p=>p.id===b.dataset.start));});
 
