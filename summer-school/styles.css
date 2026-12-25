@@ -580,3 +580,4 @@ html:not([data-open=home]) #v-home{display:none}
 @media(max-width:960px){html{scroll-padding-top:156px}.gn .in{flex-wrap:wrap;height:100px;align-content:flex-start;padding:0 22px;gap:0}.gn .in>*{flex:none}.brand,.logo{display:flex}.brand{height:56px;margin-right:12px}.brand img{height:36px}.logo{font-size:15px;margin-right:auto}.gn .pill{padding:0 16px;font-size:14px;margin:0}.gn .in>nav{order:3;flex:0 0 100%;justify-content:space-between;gap:0}.gn nav button{padding:0;font-size:15px}.gn nav button[aria-current=page]::after{left:0;right:0}.lnav{top:100px!important}.gal{top:120px}}
 @media(max-width:420px){.gn .in{padding:0 16px}.gn nav button{font-size:14px;letter-spacing:-.01em}.logo{font-size:14px;padding-left:10px}.brand{margin-right:10px}.brand img{height:32px}}
 @media(max-width:350px){.gn nav button{font-size:12px}.logo{display:none}.brand{margin-right:auto}}
+.fam-age{margin:16px 0 0;font-size:15px;color:var(--mute)}
