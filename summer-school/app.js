@@ -37,7 +37,7 @@ const TRIPS=[
  ['Shanghai Disneyland','Weekend 2 · Saturday',['Full day at Shanghai Disney Resort','Indoor shows and attractions at midday','Evening fireworks','Lunch and dinner vouchers provided'],['disney'],'All packages · on Sunday of weekend 1 for 1-week students'],
  ['University & City','Weekend 2 · Sunday',['Shanghai Jiao Tong University campus visit','Lunch out in the city','Xintiandi','Tianzifang lanes'],['sjtu','xintiandi','tianzifang'],'2 and 3-week packages'],
  ['Business & City','Weekend 3 · Saturday',['Company visit','Shanghai Urban Planning Exhibition Hall','Wukang Road city walk','Huaihai Road'],['company-visit','planning-hall','wukang-road','huaihai-road'],'3-week package'],
- ['Culture & Science','Weekend 3 · Sunday',['Yu Garden and City God Temple old street','Shanghai Science and Technology Museum','Shopping at AP Plaza'],['yu-garden','old-street','science-museum'],'3-week package']
+ ['Science & City','Weekend 3 · Sunday',['Shanghai Science and Technology Museum','Dome theater film at the museum','Shopping at Global Harbor'],['science-museum','dome-theater','global-harbor'],'3-week package']
 ];
 const PKGS=[
  {id:'1w1',len:1,weeks:[0],label:'1 week · Week 1',dates:'18 – 26 July',nights:'9 days, 8 nights'},
@@ -58,13 +58,13 @@ const PLACES=[
  ['Pingjiang Road','Old canals and a boat ride in Suzhou.','weekend/pingjiang'],
  ['Harbin Institute of Technology, Suzhou','A workshop at the research institute.','weekend/hit-suzhou'],
  ['Shanghai Jiao Tong University','A campus visit.','weekend/sjtu'],
- ['Xintiandi','Shops and caf\u00e9s in the city centre.','weekend/xintiandi'],
+ ['Xintiandi','Shops and caf\u00e9s in the city center.','weekend/xintiandi'],
  ['Tianzifang','Old lanes with small shops and studios.','weekend/tianzifang'],
  ['Wukang Road','A city walk past historic buildings.','weekend/wukang-road'],
  ['Huaihai Road','One of the city\u2019s main shopping streets.','weekend/huaihai-road'],
- ['Yu Garden','A classical garden in the old city.','weekend/yu-garden'],
- ['City God Temple','The old street and its shops.','weekend/old-street'],
  ['Science and Technology Museum','Science and technology exhibits.','weekend/science-museum'],
+ ['Dome theater','A film on a giant curved screen.','weekend/dome-theater'],
+ ['Global Harbor','A large shopping mall under glass domes.','weekend/global-harbor'],
  ['Urban Planning Exhibition Hall','How Shanghai was planned and built.','weekend/planning-hall'],
  ['Shanghai Disneyland','A full day at the park.','weekend/disney']
 ];
