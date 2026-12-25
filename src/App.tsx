@@ -927,17 +927,18 @@ function ProgramVideo() {
   return (
     <section className="program-video-section" aria-labelledby="program-video-title">
       <div className="program-video-header">
-        <h2 id="program-video-title">See Our Programs in Action</h2>
-        <p>Hear from students and explore moments from our past programs in China.</p>
+        <h2 id="program-video-title">Welcome to Maple Leaf</h2>
+        <p>Meet our team and see what school life in China is like.</p>
       </div>
       <div className="program-video-frame">
         <video
           controls
           preload="metadata"
-          poster={asset('programs-in-action-poster.jpg')}
-          aria-label="Maple Leaf Edu-Travel program video"
+          poster={asset('welcome-video-poster.jpg')}
+          playsInline
+          aria-label="Maple Leaf welcome video, with English subtitles"
         >
-          <source src={asset('programs-in-action.mp4')} type="video/mp4" />
+          <source src={asset('welcome-video.mp4')} type="video/mp4" />
         </video>
       </div>
     </section>
