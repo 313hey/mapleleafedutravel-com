@@ -17,7 +17,7 @@
 (function(h){var d=document,v=/^#(shanghai|dalian|dates|family|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash);</script>
 <script>/* language: ?lang=th in the link, else the last choice; hold the page for a moment so it does not flash in English */
 (function(){var r=document.documentElement,l=(/[?&]lang=([a-z]{2})\b/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('mlgsa-lang');}catch(e){}if(l&&l!=='en'){r.dataset.lang=l;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait');},2500);}})();</script>
-<link rel="stylesheet" href="styles.css?v=50867731">
+<link rel="stylesheet" href="styles.css?v=4f340bf7">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
     <div class="eyebrow">Maple Leaf Global Summer Academy</div>
     <h1 aria-label="Summer 2027. Made in China."><span class="ln" aria-hidden="true"><i>Summer</i> <i>2027.</i></span><span class="ln grad" aria-hidden="true"><i>Made</i> <i>in</i> <i>China.</i></span></h1>
     <p class="sub">A 1–3 week international summer school at Maple Leaf campuses in Shanghai and Dalian, starting 18 July 2027. For school and agency groups, with a 1-week program in Shanghai for families and individual students. Language in the morning, STEAM, AI and leadership in the afternoon.</p>
-    <div class="ctas"><button class="pill" data-go="campuses">See the campuses</button><button class="pill ghost" data-view="dates">View packages</button></div>
+    <div class="ctas"><button class="pill" data-go="campuses">See the campuses</button><button class="pill ghost" data-view="dates">View packages</button><button class="pill ghost" id="filmHome"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Watch the Shanghai video</button></div>
   </div>
   <div class="stage"><figure class="frame" id="heroFrame"><img src="img/bund-day-group.jpg" alt="Maple Leaf students on the Bund with the Shanghai skyline behind them" loading="lazy" fetchpriority="high"></figure></div>
 </section>
@@ -116,6 +116,13 @@
 
 <section class="sh" id="cHero"><img class="bg" id="shImg" loading="lazy" src="img/campus-green.jpg" alt="Maple Leaf Shanghai campus: red-brick buildings and green lawns"><div class="in"><small>East China · global city</small><h1 aria-label="Shanghai." id="shTitle"></h1><p class="sub">Live and learn at Maple Leaf International School Shanghai. Spend weekends in one of the world's great cities.</p><div class="chips"><span>18 July – 9 August 2027</span><span>1, 2 or 3 weeks</span><span>Ages 10–18</span><span>English or Chinese track</span><span>On-campus boarding</span></div></div></section>
 <nav class="lnav" aria-label="Sections on this page"><div class="in" id="cNav"><b>Shanghai</b><button data-go="c-overview">Overview</button><button data-go="c-day">A day</button><button data-go="c-courses">Courses</button><button data-go="c-campus">Campus</button><button data-go="c-video">Video tour</button><button data-go="c-life">Student life</button><button data-go="c-trips">Weekends</button></div></nav>
+
+<section class="sec film" id="c-film">
+  <div class="in c">
+    <div><div class="eyebrow">Shanghai video</div><h2>Your summer in Shanghai.</h2><p class="sub">Classes, campus life and weekends in two minutes, with English and Chinese subtitles.</p></div>
+    <div class="player"><video id="filmv" data-poster="img/shanghai-film-cover.jpg" playsinline preload="none" controls aria-label="Shanghai video"></video><button class="go" id="filmgo"><i><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#fff"/></svg></i>Watch the video · 2:02</button></div>
+  </div>
+</section>
 
 <section class="sec" id="c-overview" style="padding-bottom:clamp(40px,6vw,70px)">
   <div class="in"><div class="rv"><div class="eyebrow">Overview</div><h2>Weekdays on campus,<br>weekends in the city.</h2><p class="sub">Students board on campus, study alongside Chinese students and explore Shanghai and Suzhou at weekends.</p></div><div class="hl" id="cHl"></div></div>
@@ -282,7 +289,7 @@
 
 <div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
-<script src="app.js?v=b0786480" defer></script>
-<script src="i18n.js?v=3bd8ee17" data-v="38e9fcb2" defer></script>
+<script src="app.js?v=b1a043dd" defer></script>
+<script src="i18n.js?v=3bd8ee17" data-v="7daeebdd" defer></script>
 </body>
 </html>

@@ -606,3 +606,8 @@ html:not(:lang(en)) :is(h2,h3){hyphens:auto;overflow-wrap:break-word}
 @media(max-width:560px){html:not(:lang(en)) .seg{max-width:100%}html:not(:lang(en)) .seg button{white-space:normal;padding:4px 14px;line-height:1.25;flex:0 1 auto}}
 @media(max-width:374px){html:not(:lang(en)) .gn nav button{font-size:12px;letter-spacing:-.02em}html:not(:lang(en)) .gn .in{padding:0 12px}html:lang(en) .lang{padding:0 3px;margin-inline-end:2px}html:not(:lang(en)) .cc{font-size:16px}html:not(:lang(en)) .lens strong{font-size:16px}}
 .hero h1 i:empty,.sh h1 span:empty{display:none}
+
+/* Shanghai video */
+.film .player{max-width:1040px}
+.hero .ctas svg{margin-inline-end:7px;flex:none}
+@media(max-width:700px){.film .player{aspect-ratio:9/16;max-width:360px}}
