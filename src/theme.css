@@ -269,6 +269,7 @@ body,
 
 .hero-lede {
   width: min(680px, 100%);
+  text-wrap: balance;
   margin: 0 auto 32px;
   color: rgba(255, 255, 255, 0.88);
   font-size: clamp(17px, 1.6vw, 21px);
