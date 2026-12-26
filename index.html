@@ -15,6 +15,7 @@
       try {
         if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ml-globe-intro-seen')) {
           document.documentElement.classList.add('globe-pending')
+          /* globe-preload */
         }
       } catch (e) {}
     </script>

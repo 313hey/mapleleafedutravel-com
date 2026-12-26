@@ -6,7 +6,9 @@ import './GlobeIntro.css'
    session, can be skipped, and is never shown with reduced motion. */
 
 const STORAGE_KEY = 'ml-globe-intro-seen'
-const LOAD_BUDGET = 2500
+/* The page is covered from the first paint. Never keep a visitor on a slow
+   connection waiting for the scene longer than this, counted from the start. */
+const MAX_WAIT = 4500
 
 function webglAvailable() {
   try {
@@ -35,7 +37,7 @@ function shouldPlay() {
   } catch {
     return false
   }
-  if (lowEndDevice()) return false
+  if (lowEndDevice() || performance.now() > MAX_WAIT - 500) return false
   return webglAvailable()
 }
 
@@ -44,7 +46,9 @@ export default function GlobeIntro() {
   // first browser render match. index.html covers the page meanwhile.
   const [visible, setVisible] = useState(false)
   const [running, setRunning] = useState(false)
+  const [still, setStill] = useState(false)
   const [leaving, setLeaving] = useState(false)
+  const labelsRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const finishRef = useRef<() => void>(() => {})
 
@@ -68,19 +72,26 @@ export default function GlobeIntro() {
       if (finished) return
       finished = true
       setLeaving(true)
-      html.classList.remove('globe-intro-playing')
-      window.setTimeout(() => { dispose?.(); setVisible(false) }, 800)
+      // The intro's words leave first, then the hero's words arrive
+      window.setTimeout(() => html.classList.remove('globe-intro-playing'), 320)
+      window.setTimeout(() => { dispose?.(); setVisible(false) }, 900)
     }
     finishRef.current = finish
 
     // If the scene cannot load quickly, get out of the way
-    const budget = window.setTimeout(() => { if (!dispose) finish() }, LOAD_BUDGET)
+    const budget = window.setTimeout(() => { if (!dispose) finish() }, Math.max(500, MAX_WAIT - performance.now()))
 
     import('./globeScene')
       .then(({ startGlobeScene }) => {
-        if (disposed || finished || !canvasRef.current) return
+        if (disposed || finished || !canvasRef.current || !labelsRef.current) return
         window.clearTimeout(budget)
-        dispose = startGlobeScene(canvasRef.current, finish)
+        dispose = startGlobeScene(canvasRef.current, labelsRef.current, {
+          onDone: finish,
+          onStill: () => {
+            setStill(true)
+            window.setTimeout(finish, 2000)
+          },
+        })
         setRunning(true)
       })
       .catch(() => finish())
@@ -100,13 +111,13 @@ export default function GlobeIntro() {
 
   return (
     <div
-      className={'globe-intro' + (running ? ' is-running' : '') + (leaving ? ' is-leaving' : '')}
+      className={'globe-intro' + (running ? ' is-running' : '') + (still ? ' is-still' : '') + (leaving ? ' is-leaving' : '')}
       role="presentation"
       onClick={() => finishRef.current()}
     >
       <canvas ref={canvasRef} className="globe-intro-canvas" aria-hidden="true" />
+      <div ref={labelsRef} className="globe-intro-labels" aria-hidden="true" />
       <div className="globe-intro-copy">
-        <p className="globe-intro-kicker">Maple Leaf Edu-Travel</p>
         <p className="globe-intro-line">From every corner of the world,</p>
         <p className="globe-intro-line globe-intro-dest">to China.</p>
       </div>

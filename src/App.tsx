@@ -829,7 +829,7 @@ function Hero() {
           Educational Travel in China
         </h1>
         <p className="hero-lede">
-          School Trips · School Immersion · Chinese Language Programs · Travel to China Program
+          School Immersion · Travel to China · Chinese Language · Summer School
         </p>
         <div className="hero-actions">
           <a className="button-primary" href="#footer">

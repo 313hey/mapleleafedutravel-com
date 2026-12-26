@@ -36,6 +36,13 @@ for (const { route, faq } of pages) {
   if (words < 150) throw new Error(`/${route} rendered only ${words} words`)
   html = html.replace(emptyRoot, `<div id="root" data-route="/${route}">${body}</div>`)
 
+  // Fetch the opening globe together with the app instead of after it
+  if (route === '') {
+    const scene = fs.readdirSync(path.join(distDir, 'assets')).filter((name) => /^globeScene-.*\.js$/.test(name))
+    if (scene.length !== 1 || !html.includes('/* globe-preload */')) throw new Error('cannot preload the globe scene')
+    html = html.replace('/* globe-preload */', `if (!(navigator.connection || {}).saveData) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: '/assets/${scene[0]}' }))`)
+  }
+
   if (faq) {
     const data = faqPageData(document, faq)
     if (!data) throw new Error(`/${route} has no FAQ in ${faq}`)

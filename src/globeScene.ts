@@ -20,30 +20,58 @@ import {
 } from 'three'
 import { CHINA_MASK, LAND_MASK } from './globeMask'
 
-export const SCENE_DURATION = 6200
+// Scene time runs a little faster than real time: the whole intro takes about 4.7 s
+const SPEED = 1.2
+const SCENE_END = 5600
+// The frame shown when the device is too slow to play the scene
+const STILL_TIME = 5400
 
 type LonLat = [number, number]
 
-const DESTINATION: LonLat = [114.1, 22.6] // Shenzhen
+// Where the camera ends up: the middle of China
+const CENTER: LonLat = [106, 33]
+
+const CITIES = {
+  beijing: [116.4, 39.9],
+  dalian: [121.6, 38.9],
+  shanghai: [121.5, 31.2],
+  shenzhen: [114.1, 22.6],
+  xian: [108.9, 34.3],
+  wuhan: [114.3, 30.6],
+  chongqing: [106.5, 29.6],
+  haikou: [110.3, 20.0],
+  hohhot: [111.7, 40.8],
+  chengdu: [104.1, 30.7],
+  fuzhou: [119.3, 26.1],
+} satisfies Record<string, LonLat>
+type City = keyof typeof CITIES
+
+const LABELS: Array<{ city: City; text: string; side: 'left' | 'right' | 'top' }> = [
+  { city: 'beijing', text: 'Beijing', side: 'top' },
+  { city: 'dalian', text: 'Dalian', side: 'right' },
+  { city: 'xian', text: 'Xi’an', side: 'left' },
+  { city: 'shanghai', text: 'Shanghai', side: 'right' },
+  { city: 'shenzhen', text: 'Shenzhen', side: 'right' },
+]
 
 /* Regions launch in the order the camera passes over them */
-const ROUTES: Array<{ from: LonLat; at: number }> = [
-  { from: [-118.2, 34.1], at: 250 }, // Los Angeles
-  { from: [-123.1, 49.3], at: 380 }, // Vancouver
-  { from: [-74.0, 40.7], at: 520 }, // New York
-  { from: [-79.4, 43.7], at: 640 }, // Toronto
-  { from: [-46.6, -23.5], at: 760 }, // São Paulo
-  { from: [-0.1, 51.5], at: 1250 }, // London
-  { from: [2.35, 48.9], at: 1360 }, // Paris
-  { from: [13.4, 52.5], at: 1470 }, // Berlin
-  { from: [-3.7, 40.4], at: 1560 }, // Madrid
-  { from: [37.6, 55.8], at: 1750 }, // Moscow
-  { from: [28.0, -26.2], at: 1950 }, // Johannesburg
-  { from: [55.3, 25.2], at: 2150 }, // Dubai
-  { from: [151.2, -33.9], at: 2450 }, // Sydney
-  { from: [174.8, -36.8], at: 2550 }, // Auckland
-  { from: [103.8, 1.35], at: 2700 }, // Singapore
-  { from: [139.7, 35.7], at: 2850 }, // Tokyo
+const ROUTES: Array<{ from: LonLat; to: City; at: number }> = [
+  { from: [-118.2, 34.1], to: 'shanghai', at: 250 }, // Los Angeles
+  { from: [-123.1, 49.3], to: 'dalian', at: 380 }, // Vancouver
+  { from: [-74.0, 40.7], to: 'beijing', at: 520 }, // New York
+  { from: [-79.4, 43.7], to: 'shanghai', at: 640 }, // Toronto
+  { from: [-46.6, -23.5], to: 'shenzhen', at: 760 }, // São Paulo
+  { from: [-0.1, 51.5], to: 'beijing', at: 1250 }, // London
+  { from: [2.35, 48.9], to: 'shanghai', at: 1360 }, // Paris
+  { from: [13.4, 52.5], to: 'xian', at: 1470 }, // Berlin
+  { from: [-3.7, 40.4], to: 'wuhan', at: 1560 }, // Madrid
+  { from: [37.6, 55.8], to: 'beijing', at: 1750 }, // Moscow
+  { from: [28.0, -26.2], to: 'shenzhen', at: 1950 }, // Johannesburg
+  { from: [55.3, 25.2], to: 'chongqing', at: 2150 }, // Dubai
+  { from: [151.2, -33.9], to: 'shenzhen', at: 2450 }, // Sydney
+  { from: [174.8, -36.8], to: 'shanghai', at: 2550 }, // Auckland
+  { from: [103.8, 1.35], to: 'haikou', at: 2700 }, // Singapore
+  { from: [139.7, 35.7], to: 'dalian', at: 2850 }, // Tokyo
 ]
 const FLIGHT_TIME = 1700
 
@@ -146,9 +174,13 @@ const arcFragment = /* glsl */ `
   }
 `
 
-export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
+export function startGlobeScene(
+  canvas: HTMLCanvasElement,
+  labelLayer: HTMLElement,
+  { onDone, onStill }: { onDone: () => void; onStill: () => void },
+) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  let dpr = Math.min(window.devicePixelRatio || 1, 2)
   renderer.setPixelRatio(dpr)
   renderer.setClearColor(0x000000, 0)
 
@@ -291,7 +323,7 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
   const tail = new Color('#ff3b30')
   const tip = new Color('#ffe2b0')
   const flights = ROUTES.map((route) => {
-    const curve = buildArc(route.from, DESTINATION)
+    const curve = buildArc(route.from, CITIES[route.to])
     const make = (radius: number, intensity: number) => {
       const material = new ShaderMaterial({
         transparent: true,
@@ -322,19 +354,35 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
   })
 
   // Landing shockwaves at the destination
-  const destVec = toVec(DESTINATION, 1.004)
-  const shocks = Array.from({ length: 5 }, () => {
+  const placeRing = (ring: Mesh, vec: Vector3) => {
+    ring.position.copy(vec)
+    ring.lookAt(vec.clone().multiplyScalar(2))
+  }
+  const shocks = flights.map((flight) => {
     const ring = makeRing(0.9, 1, '#ff7a5c')
-    ring.position.copy(destVec)
-    ring.lookAt(destVec.clone().multiplyScalar(2))
+    placeRing(ring, toVec(CITIES[flight.to], 1.004))
     globe.add(ring)
-    return { ring, start: -1 }
+    return ring
   })
-  let shockIndex = 0
-  const beacon = makeRing(0, 1, '#ffd2b8')
-  beacon.position.copy(destVec)
-  beacon.lookAt(destVec.clone().multiplyScalar(2))
-  globe.add(beacon)
+  // City lights: on when the first flight lands, the others as the camera moves in
+  const cities = (Object.keys(CITIES) as City[]).map((city, index) => {
+    const vec = toVec(CITIES[city], 1.005)
+    const light = makeRing(0, 1, '#fff1d6')
+    const glow = makeRing(0, 1, '#ffb27a')
+    placeRing(light, vec)
+    placeRing(glow, vec)
+    globe.add(glow, light)
+    const arrivals = ROUTES.filter((route) => route.to === city).map((route) => route.at + FLIGHT_TIME)
+    return { light, glow, on: arrivals.length ? Math.min(...arrivals) : 4300 + index * 40 }
+  })
+  const labels = LABELS.map(({ city, text, side }) => {
+    const element = document.createElement('span')
+    element.textContent = text
+    element.className = `is-${side}`
+    labelLayer.append(element)
+    return { element, vec: toVec(CITIES[city], 1.005) }
+  })
+  const projected = new Vector3()
 
   const resize = () => {
     const w = canvas.clientWidth || window.innerWidth
@@ -350,39 +398,53 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
   let frame = 0
   let doneCalled = false
   let china = 0
-  // Frame-rate check: if the device cannot keep up (under ~20 fps once the
-  // shaders are warm), end the intro early instead of stuttering through it.
+  // Frame-rate check: if the device cannot keep up (under ~22 fps once the
+  // shaders are warm), draw fewer pixels; if that is not enough, show the last
+  // picture as a still instead of stuttering through the scene.
   let frames = 0
   let sampleStart = 0
+  let still = false
 
   const render = (now: number) => {
-    const t = now - start
+    const t = still ? STILL_TIME : (now - start) * SPEED
     frames++
     if (frames === 4) sampleStart = now
-    if (!doneCalled && frames > 4 && now - sampleStart >= 1200) {
+    if (!doneCalled && frames > 4 && now - sampleStart >= 700) {
       const fps = ((frames - 4) * 1000) / (now - sampleStart)
-      if (fps < 20) {
+      if (fps >= 22) {
+        sampleStart = Number.POSITIVE_INFINITY
+      } else if (dpr > 1) {
+        const scale = 1 / dpr
+        dpr = 1
+        renderer.setPixelRatio(1)
+        dotMaterial.uniforms.uSize.value *= scale
+        starMat.uniforms.uSize.value *= scale
+        resize()
+        frames = 0
+      } else {
+        still = true
         doneCalled = true
-        onDone()
+        frame = requestAnimationFrame(render)
+        return
       }
-      sampleStart = Number.POSITIVE_INFINITY
     }
     const narrow = camera.aspect < 0.8
 
     // Camera journey: Americas → Europe → Africa/Middle East → Asia, then push in on China
     const travel = easeInOutSine(clamp01(t / 4300))
-    const lon = -100 + (DESTINATION[0] + 100) * travel
-    const lat = 14 + (DESTINATION[1] + 6 - 14) * easeInOut(clamp01((t - 2200) / 2100))
+    const lon = -100 + (CENTER[0] + 100) * travel
+    const lat = 14 + (CENTER[1] - 14) * easeInOut(clamp01((t - 2200) / 2300))
     globe.rotation.set(lat * rad, -lon * rad, 0)
 
     const intro = easeOutExpo(clamp01(t / 1400))
-    const push = easeInOut(clamp01((t - 4200) / 1700))
+    const push = easeInOut(clamp01((t - 3800) / 1700))
     // Keep the globe comfortably inside the frame on any aspect ratio
     const halfTan = Math.tan(18 * rad)
     const baseDistance = Math.max(5.5, 1 / (0.8 * halfTan * camera.aspect))
-    camera.position.set(0, push * 0.08, baseDistance + (1 - intro) * 2.2 - push * baseDistance * 0.62)
-    camera.lookAt(0, push * 0.05, 0)
-    globe.position.y = (narrow ? 0.26 : 0.4) * (1 - push)
+    // End on the whole of China, above the headline
+    const closeDistance = Math.max(2.62, 0.95 + 0.47 / (halfTan * camera.aspect))
+    camera.position.set(0, 0, baseDistance + (1 - intro) * 2.2 - push * (baseDistance - closeDistance))
+    globe.position.y = (narrow ? 0.26 : 0.4) * (1 - push) + (narrow ? 0.2 : 0.07) * push
     atmosphere.position.y = globe.position.y
 
     atmosphere.material.uniforms.uStrength.value = intro
@@ -390,10 +452,10 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
     dotMaterial.uniforms.uTime.value = t / 1000
 
     // Flights
-    for (const flight of flights) {
+    flights.forEach((flight, index) => {
       const local = (t - flight.at) / FLIGHT_TIME
       const head = clamp01(local) <= 0 ? 0 : easeInOut(clamp01(local)) * 1.0 + (local > 1 ? 0.4 : 0)
-      const fade = 1 - clamp01((t - 4700) / 900)
+      const fade = 1 - clamp01((t - 4300) / 900)
       for (const mat of [flight.halo, flight.core]) {
         mat.uniforms.uHead.value = Math.min(head, 1.4)
         mat.uniforms.uFade.value = fade
@@ -403,37 +465,51 @@ export function startGlobeScene(canvas: HTMLCanvasElement, onDone: () => void) {
       ;(flight.origin.material as ShaderMaterial).uniforms.uAlpha.value = originT > 0 ? (1 - originT) * 0.9 : 0
       if (!flight.landed && local >= 1) {
         flight.landed = true
-        shocks[shockIndex % shocks.length].start = t
-        shockIndex++
         china = Math.min(1, china + 0.12)
       }
-    }
+      const s = clamp01((local - 1) * (FLIGHT_TIME / 1100))
+      shocks[index].scale.setScalar(0.01 + easeOutExpo(s) * 0.07)
+      ;(shocks[index].material as ShaderMaterial).uniforms.uAlpha.value = local < 1 ? 0 : (1 - s) * (1 - s) * 0.8
+    })
     dotMaterial.uniforms.uChina.value = china * (0.85 + 0.15 * Math.sin(t / 180))
 
-    for (const shock of shocks) {
-      const mat = shock.ring.material as ShaderMaterial
-      if (shock.start < 0) { mat.uniforms.uAlpha.value = 0; continue }
-      const s = clamp01((t - shock.start) / 1100)
-      shock.ring.scale.setScalar(0.01 + easeOutExpo(s) * 0.09)
-      mat.uniforms.uAlpha.value = (1 - s) * (1 - s) * 0.9
+    for (const city of cities) {
+      const on = easeOutExpo(clamp01((t - city.on) / 600))
+      const size = 1 - push * 0.45
+      city.light.scale.setScalar(0.001 + 0.0105 * size * on)
+      city.glow.scale.setScalar(0.001 + (0.025 + 0.005 * Math.sin((t - city.on) / 260)) * size * on)
+      ;(city.light.material as ShaderMaterial).uniforms.uAlpha.value = on
+      ;(city.glow.material as ShaderMaterial).uniforms.uAlpha.value = on * 0.35
     }
-    const beaconPulse = (t % 900) / 900
-    beacon.scale.setScalar(0.006 + 0.004 * Math.sin(beaconPulse * Math.PI))
-    ;(beacon.material as ShaderMaterial).uniforms.uAlpha.value = t > 1800 ? 0.95 : 0
 
     renderer.render(scene, camera)
 
-    if (!doneCalled && t >= SCENE_DURATION - 700) {
+    const w = canvas.clientWidth
+    const h = canvas.clientHeight
+    labels.forEach(({ element, vec }, index) => {
+      const shown = clamp01((t - 4650 - index * 70) / 350)
+      element.style.opacity = String(shown)
+      if (!shown) return
+      globe.localToWorld(projected.copy(vec)).project(camera)
+      element.style.translate = `${((projected.x + 1) / 2) * w}px ${((1 - projected.y) / 2) * h}px`
+    })
+
+    if (still) {
+      onStill()
+      return
+    }
+    if (!doneCalled && t >= SCENE_END) {
       doneCalled = true
       onDone()
     }
-    if (t < SCENE_DURATION + 200) frame = requestAnimationFrame(render)
+    if (t < SCENE_END + 1100) frame = requestAnimationFrame(render)
   }
   frame = requestAnimationFrame(render)
 
   return () => {
     cancelAnimationFrame(frame)
     window.removeEventListener('resize', resize)
+    labelLayer.replaceChildren()
     scene.traverse((object) => {
       const mesh = object as Mesh
       mesh.geometry?.dispose()
