@@ -386,7 +386,7 @@ setCity('shanghai');
 
 /* ================= carousel + lightbox ================= */
 const car=$('#car');
-const step=d=>{const s=car.querySelector('.slide');if(s)car.scrollBy({left:d*(s.offsetWidth+16),behavior:'smooth'});};
+const step=d=>{const s=car.querySelector('.slide');if(s)car.scrollBy({left:(document.documentElement.dir==='rtl'?-d:d)*(s.offsetWidth+16),behavior:'smooth'});};
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 let li=0;const lb=$('#lb');
