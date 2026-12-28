@@ -17,7 +17,7 @@
 (function(h){var d=document,v=/^#(shanghai|dalian|dates|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash.replace('#family','#dates'));</script>
 <script>/* language: ?lang=th in the link, else the last choice; hold the page for a moment so it does not flash in English */
 (function(){var r=document.documentElement,l=(/[?&]lang=([a-z]{2})\b/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('mlgsa-lang');}catch(e){}if(l&&l!=='en'){r.dataset.lang=l;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait');},2500);}})();</script>
-<link rel="stylesheet" href="styles.css?v=487622db">
+<link rel="stylesheet" href="styles.css?v=6cab67bf">
 </head>
 <body>
 
@@ -122,7 +122,7 @@
 <main id="v-shanghai" class="view" hidden>
 
 <section class="sh" id="cHero"><img class="bg" id="shImg" loading="lazy" src="img/campus-green.jpg" alt="Maple Leaf Shanghai campus: red-brick buildings and green lawns"><div class="in"><small>East China · global city</small><h1 aria-label="Shanghai." id="shTitle"></h1><p class="sub">Live and learn at Maple Leaf International School Shanghai. Spend weekends in one of the world's great cities.</p><div class="chips"><span>18 July – 9 August 2027</span><span>1, 2 or 3 weeks</span><span>Ages 10–18</span><span>English or Chinese track</span><span>On-campus boarding</span></div></div></section>
-<nav class="lnav" aria-label="Sections on this page"><div class="in" id="cNav"><b>Shanghai</b><button data-go="c-overview">Overview</button><button data-go="c-day">A day</button><button data-go="c-courses">Courses</button><button data-go="c-campus">Campus</button><button data-go="c-video">Video tour</button><button data-go="c-life">Student life</button><button data-go="c-trips">Weekends</button></div></nav>
+<nav class="lnav" aria-label="Sections on this page"><div class="in" id="cNav"><b>Shanghai</b><button data-go="c-overview">Overview</button><button data-go="c-day">A day</button><button data-go="c-courses">Courses</button><button data-go="c-campus">Campus</button><button data-go="c-stay">Boarding</button><button data-go="c-video">Video tour</button><button data-go="c-life">Student life</button><button data-go="c-trips">Weekends</button></div></nav>
 
 <section class="sec film" id="c-film">
   <div class="in c">
@@ -151,9 +151,10 @@
 </section>
 
 <section class="sec" id="c-campus" style="background:var(--alt);padding-bottom:clamp(48px,7vw,90px)">
-  <div class="in rv"><div class="eyebrow">Campus &amp; boarding</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one Maple Leaf campus with full-time staff on site.</p></div>
+  <div class="in rv"><div class="eyebrow">Campus</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one Maple Leaf campus with full-time staff on site.</p></div>
   <div class="car" id="car" tabindex="0" aria-label="Campus photos"></div>
   <div class="in carnav"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
+  <div class="in stay" id="c-stay"><div class="rv"><div class="eyebrow">Boarding</div><h2>Where students stay.</h2><p class="sub">Four-person rooms with air conditioning, in separate residences for boys and girls. Bedding is provided, and residential staff are on duty overnight.</p></div><div class="stay-ph" id="stay-sh"></div></div>
 </section>
 
 <section class="tour" id="c-video" aria-label="Campus video tour">
@@ -180,7 +181,7 @@
 <main id="v-dalian" class="view" hidden>
 
 <section class="sh"><img class="bg" loading="lazy" src="img/dalian-library.jpg" alt="Students in front of the library and the red maple leaf sculpture on the Dalian campus"><div class="in"><small>Northeast China · by the sea</small><h1 aria-label="Dalian." id="dlTitle"></h1><p class="sub">Two weeks at Maple Leaf's Golden Pebble Beach campus, close to the coast. Weekends for beaches, ocean life and the city.</p><div class="chips"><span>Groups and individual students</span><span>18 July – 2 August 2027</span><span>2 weeks</span><span>Ages 10–18</span><span>English or Chinese track</span><span>On-campus boarding</span></div></div></section>
-<nav class="lnav" aria-label="Sections on this page"><div class="in"><b>Dalian</b><button data-go="d-overview">Overview</button><button data-go="d-day">A day</button><button data-go="d-courses">Courses</button><button data-go="d-campus">Campus</button><button data-go="d-trips">Weekends</button></div></nav>
+<nav class="lnav" aria-label="Sections on this page"><div class="in"><b>Dalian</b><button data-go="d-overview">Overview</button><button data-go="d-day">A day</button><button data-go="d-courses">Courses</button><button data-go="d-campus">Campus</button><button data-go="d-stay">Boarding</button><button data-go="d-trips">Weekends</button></div></nav>
 
 <section class="sec" id="d-overview" style="padding-bottom:clamp(40px,6vw,70px)">
   <div class="in"><div class="rv"><div class="eyebrow">Overview</div><h2>Weekdays on campus,<br>weekends by the sea.</h2><p class="sub">Dalian is where Maple Leaf began in 1995. Students board on campus, study alongside Chinese students and explore the coast at weekends.</p></div><div class="hl three" id="dHl"></div></div>
@@ -203,9 +204,10 @@
 </section>
 
 <section class="sec" id="d-campus" style="background:var(--alt)">
-  <div class="in"><div class="rv"><div class="eyebrow">Campus &amp; boarding</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one campus at Golden Pebble Beach.</p></div></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Campus</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one campus at Golden Pebble Beach.</p></div></div>
   <div class="car" id="dPics" tabindex="0" aria-label="Campus photos"></div>
   <div class="in carnav"><button id="dPrev" aria-label="Previous photo">‹</button><button id="dNext" aria-label="Next photo">›</button></div>
+  <div class="in stay" id="d-stay"><div class="rv"><div class="eyebrow">Boarding</div><h2>Where students stay.</h2><p class="sub">Four-person rooms with electric fans, in separate buildings for boys and girls. Bedding is provided, and residential staff are on duty overnight.</p></div><div class="stay-ph" id="stay-dl"></div></div>
 </section>
 
 <section class="sec" id="d-trips">
@@ -270,7 +272,7 @@
 
 <div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
-<script src="app.js?v=184ddca7" defer></script>
-<script src="i18n.js?v=3bd8ee17" data-v="59389506" defer></script>
+<script src="app.js?v=f3a46c95" defer></script>
+<script src="i18n.js?v=3bd8ee17" data-v="b4d36c0e" defer></script>
 </body>
 </html>
