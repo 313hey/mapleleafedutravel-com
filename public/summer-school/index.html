@@ -17,7 +17,7 @@
 (function(h){var d=document,v=/^#(shanghai|dalian|dates|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash.replace('#family','#dates'));</script>
 <script>/* language: ?lang=th in the link, else the last choice; hold the page for a moment so it does not flash in English */
 (function(){var r=document.documentElement,l=(/[?&]lang=([a-z]{2})\b/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('mlgsa-lang');}catch(e){}if(l&&l!=='en'){r.dataset.lang=l;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait');},2500);}})();</script>
-<link rel="stylesheet" href="styles.css?v=f012b78c">
+<link rel="stylesheet" href="styles.css?v=048cdc1e">
 </head>
 <body>
 
@@ -78,6 +78,15 @@
   </div>
 </section>
 
+<section class="sec" id="teachers" style="background:var(--alt)">
+  <div class="in">
+    <div class="tch">
+      <div class="tch-ph rv"><img src="img/teacher-talk.jpg" alt="An international teacher leading a class at a Maple Leaf school" loading="lazy"><img src="img/brush-guidance.jpg" alt="A Chinese teacher guiding a student in a painting class" loading="lazy"></div>
+      <div class="rv"><div class="eyebrow">Your teachers</div><h2>Taught by Maple Leaf teachers.</h2><ul><li><b>Full-time teachers</b><span>Every lesson is taught by qualified full-time teachers from Maple Leaf schools.</span></li><li><b>One international team</b><span>International and Chinese teachers teach side by side.</span></li><li><b>Shared courses in English</b><span>All seven shared courses are taught in English.</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="mq" aria-label="Photos from past Maple Leaf programs"><div class="row" id="mq1"></div><div class="row r2" id="mq2"></div><p class="tiny c">Photos from Maple Leaf schools and past programs.</p></section>
 
 <section class="sec" id="campuses" style="background:var(--alt)">
@@ -93,10 +102,9 @@
 <section class="sec" id="about">
   <div class="in">
     <div class="rv"><div class="eyebrow">Behind the program</div><h2>Three decades of<br>international education.</h2><p class="sub">Maple Leaf opened its first international school in 1995. Today its K–12 schools reach 20 cities in China and abroad.</p></div>
-    <div class="hl three">
+    <div class="hl two">
       <div class="rv"><b>A curriculum to build on</b><span>Summer courses draw on the Maple Leaf World School Program. Ecctis, the UK agency for international qualifications, has assessed its high school diploma as comparable to A Level standards.</span></div>
       <div class="rv"><b>Levels for every learner</b><span>The English Track uses Maple Leaf English, with nine levels aligned to the CEFR and IELTS. The Chinese Track uses Maple Leaf's own K–12 Chinese program.</span></div>
-      <div class="rv"><b>Qualified teachers</b><span>Lessons are taught by qualified full-time teachers from Maple Leaf schools.</span></div>
     </div>
   </div>
 </section>
@@ -260,7 +268,7 @@
 
 <div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
-<script src="app.js?v=5e65138b" defer></script>
-<script src="i18n.js?v=3bd8ee17" data-v="6fafb225" defer></script>
+<script src="app.js?v=50c2a0a3" defer></script>
+<script src="i18n.js?v=3bd8ee17" data-v="4cc562d1" defer></script>
 </body>
 </html>
