@@ -66,8 +66,8 @@ const PLACES=[
 ];
 /* Dalian: one 2-week package, same dates and themes as Weeks 1 + 2. Only settled facts go here: no prices, room types, boat trip, second mall or fireworks until they are confirmed. */
 const DL_PKG={id:'dl2',city:'dalian',len:2,weeks:[0,1],label:'Dalian \u00b7 2 weeks',dates:'18 July \u2013 2 August',nights:'16 days, 15 nights'};
-const DL_HL=[['By the sea','The campus is close to Golden Coast beach and Discoveryland theme park.'],['Full facilities','STEAM rooms, cooking classroom, library, auditorium, indoor sports hall and track.'],['Learn with locals','Classes and activities with Chinese students from Maple Leaf and other schools.'],['Mild summers','Average temperatures of about 24\u201325\u00b0C in July and August.']];
-const DL_PICS=[['dalian-library.jpg','The library','With the red maple leaf sculpture in front.'],['dalian-campus.jpg','The campus','Red-brick buildings around a central garden.'],['dalian-field.jpg','Athletics field','Full track and football pitch.'],['dalian/gate.jpg','Main gate','The entrance to the Maple Leaf campus.'],['dalian/arch.jpg','The arch','The curved main building.'],['dalian/court.jpg','Sports courts','Outdoor basketball courts beside the buildings.'],['dalian/fountain.jpg','The square at night','Fountain lights around the maple leaf sculpture.']];
+const DL_HL=[['By the sea','The campus is close to Golden Coast beach and Discoveryland theme park.'],['Full facilities','STEAM rooms, cooking classroom, library, auditorium, indoor sports hall and track.'],['Boarding on campus','Separate buildings for boys and girls. Rooms have a toilet and a balcony; showers are on each floor.'],['Care on site','School clinic, residential staff on duty overnight, and a hospital about 1 km away.'],['Learn with locals','Classes and activities with Chinese students from Maple Leaf and other schools.'],['Mild summers','Average temperatures of about 24\u201325\u00b0C in July and August.']];
+const DL_PICS=[['dalian-campus.jpg','The campus','Red-brick buildings around a central garden.'],['dalian/room.jpg','Boarding','Four-person rooms with bunk beds.'],['dalian/dining.jpg','Dining hall','Three meals a day on weekdays, breakfast at weekends.'],['dalian/classroom.jpg','Classrooms','Bright rooms for small-group lessons.'],['dalian/steam.jpg','STEAM room','Workbenches and screens for hands-on projects.'],['dalian/cooking.jpg','Teaching kitchen','A kitchen classroom on campus.'],['dalian/gym.jpg','Sports hall','Indoor courts for any weather.'],['dalian/auditorium.jpg','Auditorium','Opening and closing ceremonies.'],['dalian-library.jpg','The library','With the red maple leaf sculpture in front.'],['dalian/library-inside.jpg','Inside the library','Open space to read and work together.'],['dalian-field.jpg','Athletics field','Full track and football pitch.'],['dalian/court.jpg','Sports courts','Outdoor basketball courts beside the buildings.'],['dalian/gate.jpg','Main gate','The entrance to the Maple Leaf campus.'],['dalian/arch.jpg','The arch','The curved main building.'],['dalian/fountain.jpg','The square at night','Fountain lights around the maple leaf sculpture.']];
 /* photos of the weekend places: words in the plan line, file in img/dalian/, name, trip. Stand-ins until we have our own photos: ocean, seashore, sunset; their names say what the photo shows, not the place. */
 const DL_SHOTS=[['Natural History','museum','Dalian Natural History Museum','Ocean & Nature'],['Ocean World','ocean','Ocean life','Ocean & Nature'],['Xinghai','xinghai','Xinghai Square','Ocean & Nature'],['Geopark','geopark','Dalian Coastal National Geopark','Geology by the Sea'],['','coast','Golden Pebble Beach coast','Geology by the Sea'],['Silver Sand','seashore','The Dalian coast','Beach & City Evening'],['canals','sunset','Sunset in Dalian','Beach & City Evening'],['Golden Coast','beach','Golden Pebble Beach','Golden Coast & Discoveryland'],['Discoveryland','discoveryland','Discoveryland theme park','Golden Coast & Discoveryland']];
 /* the photo on each weekend card and its caption */
@@ -112,7 +112,8 @@ const wspans=[...$('#words').children];
 $('#shTitle').innerHTML=[...'Shanghai.'].map((ch,i)=>`<span aria-hidden="true" style="animation-delay:${(0.1+i*0.05).toFixed(2)}s">${ch}</span>`).join('');
 $('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
 $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
-$('#car').innerHTML=CAMPUS.map((p,i)=>`<button class="slide" data-lb="c${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
+const slides=(ps,k)=>ps.map((p,i)=>`<button class="slide" data-lb="${k}${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
+$('#car').innerHTML=slides(CAMPUS,'c');$('#dPics').innerHTML=slides(DL_PICS,'d');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
 $('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`).join('');
 /* as a card comes near its still loads, then its clip, so the clip starts at once; with a mouse a clip plays only while the pointer is on its card, on touch screens while in view */
@@ -126,7 +127,6 @@ $('#dlTitle').innerHTML=[...'Dalian.'].map((ch,i)=>`<span aria-hidden="true" sty
 $('#dHl').innerHTML=DL_HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
 $('#dTl').innerHTML=$('#tl').innerHTML;
 $('#dWk').innerHTML=DL_PKG.weeks.map(w=>`<div class="rv"><small>Week ${w+1} \u00b7 ${WEEKS[w].classes}</small><h3>${esc(WEEKS[w].name)}</h3><p>${WEEKS[w].line}</p></div>`).join('');
-$('#dPics').innerHTML=DL_PICS.map((p,i)=>`<button data-lb="d${i}"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"><span>${p[1]}</span></button>`).join('');
 $('#dTrips').innerHTML=DL_TRIPS.map((t,i)=>`<article class="rv"><figure><img src="img/dalian/${DL_CARD[i][0]}.jpg" alt="${DL_CARD[i][1]}" loading="lazy"><figcaption>${DL_CARD[i][1]}</figcaption></figure><small>${t[1]}</small><h3>${esc(t[0])}</h3><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 $('#dCredit').innerHTML=DL_CREDIT;
 const pics=[...DL_PICS.map((p,i)=>['d'+i,p[0],p[1]+' — '+p[2]]),...CAMPUS.map((p,i)=>['c'+i,p[0],p[1]+' — '+p[2]]),...LIFE.map((l,i)=>['l'+i,l[0],l[1]])];
@@ -373,10 +373,10 @@ const s1=seg($('#seg1'),i=>showTrack(i?'zh':'en'));
 setCity('shanghai');
 
 /* ================= carousel + lightbox ================= */
-const car=$('#car');
+[['#car','#prev','#next'],['#dPics','#dPrev','#dNext']].forEach(([c,p,n])=>{const car=$(c);
 const step=d=>{const s=car.querySelector('.slide');if(s)car.scrollBy({left:(document.documentElement.dir==='rtl'?-d:d)*(s.offsetWidth+16),behavior:'smooth'});};
-$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
-car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+$(p).addEventListener('click',()=>step(-1));$(n).addEventListener('click',()=>step(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});});
 let li=0;const lb=$('#lb');
 const open=i=>{if(!pics.length)return;li=(i+pics.length)%pics.length;$('#lbi').src='img/'+pics[li][1];$('#lbi').alt=pics[li][2];$('#lbc').textContent=pics[li][2];lb.classList.add('on');$('#lbx').focus();};
 const close=()=>lb.classList.remove('on');

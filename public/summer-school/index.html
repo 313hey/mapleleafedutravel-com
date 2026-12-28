@@ -17,7 +17,7 @@
 (function(h){var d=document,v=/^#(shanghai|dalian|dates|inquire)$/.test(h)?h.slice(1):'home',p={home:'bund-day-group',shanghai:'campus-green',dalian:'dalian-library'}[v],l;d.documentElement.dataset.open=v;if(p){l=d.createElement('link');l.rel='preload';l.as='image';l.href='img/'+p+'.jpg';l.fetchPriority='high';d.head.appendChild(l);}})(location.hash.replace('#family','#dates'));</script>
 <script>/* language: ?lang=th in the link, else the last choice; hold the page for a moment so it does not flash in English */
 (function(){var r=document.documentElement,l=(/[?&]lang=([a-z]{2})\b/.exec(location.search)||[])[1];try{l=l||localStorage.getItem('mlgsa-lang');}catch(e){}if(l&&l!=='en'){r.dataset.lang=l;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait');},2500);}})();</script>
-<link rel="stylesheet" href="styles.css?v=863ff29c">
+<link rel="stylesheet" href="styles.css?v=487622db">
 </head>
 <body>
 
@@ -183,7 +183,7 @@
 <nav class="lnav" aria-label="Sections on this page"><div class="in"><b>Dalian</b><button data-go="d-overview">Overview</button><button data-go="d-day">A day</button><button data-go="d-courses">Courses</button><button data-go="d-campus">Campus</button><button data-go="d-trips">Weekends</button></div></nav>
 
 <section class="sec" id="d-overview" style="padding-bottom:clamp(40px,6vw,70px)">
-  <div class="in"><div class="rv"><div class="eyebrow">Overview</div><h2>Weekdays on campus,<br>weekends by the sea.</h2><p class="sub">Dalian is where Maple Leaf began in 1995. Students board on campus, study alongside Chinese students and explore the coast at weekends.</p></div><div class="hl" id="dHl"></div></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Overview</div><h2>Weekdays on campus,<br>weekends by the sea.</h2><p class="sub">Dalian is where Maple Leaf began in 1995. Students board on campus, study alongside Chinese students and explore the coast at weekends.</p></div><div class="hl three" id="dHl"></div></div>
 </section>
 
 <section class="sec" id="d-day" style="background:var(--alt)">
@@ -203,7 +203,9 @@
 </section>
 
 <section class="sec" id="d-campus" style="background:var(--alt)">
-  <div class="in"><div class="rv"><div class="eyebrow">Campus &amp; boarding</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one campus at Golden Pebble Beach.</p></div><div class="dlg" id="dPics"></div></div>
+  <div class="in"><div class="rv"><div class="eyebrow">Campus &amp; boarding</div><h2>Get to know the campus.</h2><p class="sub">Classrooms, sports, dining and boarding, all on one campus at Golden Pebble Beach.</p></div></div>
+  <div class="car" id="dPics" tabindex="0" aria-label="Campus photos"></div>
+  <div class="in carnav"><button id="dPrev" aria-label="Previous photo">‹</button><button id="dNext" aria-label="Next photo">›</button></div>
 </section>
 
 <section class="sec" id="d-trips">
@@ -268,7 +270,7 @@
 
 <div class="fc tuck" id="fc"><a class="fci" href="https://wa.me/8619860142818?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20Maple%20Leaf%20Global%20Summer%20Academy%202027" target="_blank" rel="noreferrer" aria-label="Open WhatsApp conversation"><span class="fic"><img src="/figma-assets/social-whatsapp.svg" alt=""></span><span>WhatsApp</span></a><button class="fci" type="button" id="fcw" aria-expanded="false" aria-label="Show WeChat QR code"><span class="fic"><img class="wx" src="/figma-assets/wechat.png" alt=""></span><span>WeChat</span></button><div class="wxp" id="wxp" role="dialog" aria-label="Connect on WeChat" hidden><button class="wxp-x" type="button" id="wxx" aria-label="Close WeChat QR code">×</button><strong>Connect on WeChat</strong><img src="/figma-assets/qr-wechat.png" alt="WeChat QR code" width="172" height="172" loading="lazy"><p>Scan to connect with Maple Leaf Edu-Travel</p></div></div>
 
-<script src="app.js?v=5e65138b" defer></script>
-<script src="i18n.js?v=3bd8ee17" data-v="5fe373a3" defer></script>
+<script src="app.js?v=184ddca7" defer></script>
+<script src="i18n.js?v=3bd8ee17" data-v="59389506" defer></script>
 </body>
 </html>
