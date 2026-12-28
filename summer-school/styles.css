@@ -504,13 +504,8 @@ html:not([data-open=home]) #v-home{display:none}
 .dlt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
 .dlt ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:17px}
 .dlt li{padding:10px 0;border-top:1px solid var(--line)}
-.dlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
-.dlg button{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;background:var(--line);aspect-ratio:16/9}
-.dlg button:first-child{grid-column:1/-1;aspect-ratio:21/10}
-.dlg img{width:100%;height:100%;object-fit:cover;display:block}
-.dlg span{position:absolute;inset:auto 0 0;padding:48px 22px 18px;text-align:start;color:#fff;font-size:19px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .lens.solo{grid-template-columns:minmax(0,1fr)}
-@media(max-width:700px){.dlw,.dlt,.dlg{grid-template-columns:minmax(0,1fr)}.dlg button:first-child{aspect-ratio:16/10}}
+@media(max-width:700px){.dlw,.dlt{grid-template-columns:minmax(0,1fr)}}
 #cityPick{margin-bottom:26px}
 #v-dalian .sh::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.8) 100%),linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 70%)}
 /* four menu items on a phone */
