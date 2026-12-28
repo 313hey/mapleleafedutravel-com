@@ -113,7 +113,7 @@ $('#shTitle').innerHTML=[...'Shanghai.'].map((ch,i)=>`<span aria-hidden="true" s
 $('#cHl').innerHTML=HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
 $('#tl').innerHTML=DAY.map(t=>`<li class="${t[3]?'big':''}"><time>${t[0]}</time><h3>${t[1]}</h3>${t[2]?`<p>${t[2]}</p>`:''}</li>`).join('');
 /* where students stay: the first photo is large */
-const STAY={sh:[['room','Four-person room'],['desks','Wardrobes and desks'],['bath','Bathroom'],['study','Study room'],['hall','Residence hallway']],dl:[['room','Four-person room'],['desks','Beds and desks'],['bath','Bathroom'],['laundry','Laundry room'],['hall','Residence hallway']]};
+const STAY={sh:[['room','Four-person room'],['desks','Wardrobes and desks'],['bath','Bathroom'],['study','Study room'],['hall','Residence hallway']],dl:[['twin','Twin room'],['twin-desks','Wardrobes and desks'],['bath','Bathroom'],['laundry','Laundry room'],['hall','Residence hallway']]};
 Object.entries(STAY).forEach(([c,ps])=>{$('#stay-'+c).innerHTML=ps.map((p,i)=>`<button data-lb="${c}${i}"><img src="img/stay/${c}-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span>${p[1]}</span></button>`).join('');});
 const slides=(ps,k)=>ps.map((p,i)=>`<button class="slide" data-lb="${k}${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#car').innerHTML=slides(CAMPUS,'c');$('#dPics').innerHTML=slides(DL_PICS,'d');
