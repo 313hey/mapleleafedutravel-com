@@ -69,29 +69,27 @@ const DL_PKG={id:'dl2',city:'dalian',len:2,weeks:[0,1],label:'Dalian \u00b7 2 we
 const DL_HL=[['By the sea','The campus is close to Golden Coast beach and Discoveryland theme park.'],['Full facilities','STEAM rooms, cooking classroom, library, auditorium, indoor sports hall and track.'],['Boarding on campus','Separate buildings for boys and girls. Rooms have a toilet and a balcony; showers are on each floor.'],['Care on site','School clinic, residential staff on duty overnight, and a hospital about 1 km away.'],['Learn with locals','Classes and activities with Chinese students from Maple Leaf and other schools.'],['Mild summers','Average temperatures of about 24\u201325\u00b0C in July and August.']];
 const DL_PICS=[['dalian-campus.webp','The campus','Red-brick buildings around a central garden.'],['dalian/dining.webp','Dining hall','Three meals a day on weekdays, breakfast at weekends.'],['dalian/classroom.webp','Classrooms','Bright rooms for small-group lessons.'],['dalian/steam.webp','STEAM room','Workbenches and screens for hands-on projects.'],['dalian/cooking.webp','Teaching kitchen','A kitchen classroom on campus.'],['dalian/gym.webp','Sports hall','Indoor courts for any weather.'],['dalian/auditorium.webp','Auditorium','Opening and closing ceremonies.'],['dalian-library.webp','The library','With the red maple leaf sculpture in front.'],['dalian/library-inside.webp','Inside the library','Open space to read and work together.'],['dalian-field.webp','Athletics field','Full track and football pitch.'],['dalian/court.webp','Sports courts','Outdoor basketball courts beside the buildings.'],['dalian/gate.webp','Main gate','The entrance to the Maple Leaf campus.'],['dalian/arch.webp','The arch','The curved main building.'],['dalian/fountain.webp','The square at night','Fountain lights around the maple leaf sculpture.']];
 /* the weekend places: words in the plan line, clip in img/weekend/ ('@' marks a photo in img/), name, trip. Discoveryland comes first in the gallery. */
-const DL_SHOTS=[['Discoveryland','dl-discoveryland','Discoveryland theme park','Golden Coast & Discoveryland'],['fireworks','dl-fireworks','Evening fireworks show','Golden Coast & Discoveryland'],['Golden Coast','dl-golden-coast','Golden Coast beach','Golden Coast & Discoveryland'],['Ocean World','dl-ocean','Sunasia Ocean World','Ocean & Nature'],['Xinghai','dl-xinghai','Xinghai Square','Ocean & Nature'],['Natural History','@dalian/museum.webp','Dalian Natural History Museum','Ocean & Nature'],['Geopark','dl-geopark','Dalian Coastal National Geopark','Geology by the Sea'],['Boat trip','dl-boat','Boat trip at sea','Geology by the Sea'],['Silver Sand','dl-silver-sand','Silver Sand Beach','Beach & City Evening'],['city center','dl-city','Shopping in the city center','Beach & City Evening'],['canals','dl-canals','Venice-style canals with a gondola ride','Beach & City Evening']];
+const DL_SHOTS=[['Discoveryland','dl-discoveryland','Discoveryland theme park','Golden Coast & Discoveryland'],['fireworks','dl-fireworks','Evening fireworks show','Golden Coast & Discoveryland'],['Golden Coast','dl-golden-coast','Golden Coast beach','Golden Coast & Discoveryland'],['Ocean World','dl-ocean','Sunasia Ocean World','Ocean & Nature'],['Xinghai','dl-xinghai','Xinghai Square','Ocean & Nature'],['Natural History','dl-museum','Dalian Natural History Museum','Ocean & Nature'],['Geopark','dl-geopark','Dalian Coastal National Geopark','Geology by the Sea'],['Boat trip','dl-boat','Boat trip at sea','Geology by the Sea'],['Silver Sand','dl-silver-sand','Silver Sand Beach','Beach & City Evening'],['city center','dl-city','Shopping in the city center','Beach & City Evening'],['canals','dl-canals','Venice-style canals with a gondola ride','Beach & City Evening']];
 /* every weekend place, as on the Shanghai page; '@' marks a photo in img/ */
 const DL_PLACES=[
  ['Sunasia Ocean World', 'Sea life up close.', 'weekend/dl-ocean'],
  ['Xinghai Square', 'A seaside square in the city.', 'weekend/dl-xinghai'],
- ['Dalian Natural History Museum', 'Fossils and sea animals.', '@dalian/museum.webp'],
+ ['Dalian Natural History Museum', 'Fossils and sea animals.', 'weekend/dl-museum'],
  ['Dalian Coastal National Geopark', 'Sea caves and coastal rocks.', 'weekend/dl-geopark'],
- ['Boat trip at sea', 'See the coast from the water.', 'weekend/dl-boat'],
+ ['Boat trip at sea', 'Weather and local arrangements permitting.', 'weekend/dl-boat'],
  ['Silver Sand Beach', 'Sand, sea and waves.', 'weekend/dl-silver-sand'],
  ['City center', 'An afternoon of shopping.', 'weekend/dl-city'],
  ['Venice-style canals', 'With a gondola ride.', 'weekend/dl-canals'],
  ['Golden Coast beach', 'Close to the campus.', 'weekend/dl-golden-coast'],
- ['Evening fireworks show', 'At Discoveryland.', 'weekend/dl-fireworks'],
+ ['Evening fireworks show', 'At Discoveryland, when the park holds one.', 'weekend/dl-fireworks'],
  ['Discoveryland theme park', 'Rides and roller coasters.', 'weekend/dl-discoveryland-wide']
 ];
 /* the licences ask for the author, the licence and a note of changes */
-const CC=(v,s='')=>`<a href="https://creativecommons.org/licenses/by${s}/${v}/" target="_blank" rel="noopener">CC BY${s.toUpperCase()} ${v}</a>`,CW=(f,t)=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${t}</a>`,FL=(i,t)=>`<a href="https://www.flickr.com/photo.gne?id=${i}" target="_blank" rel="noopener">${t}</a>`;
-const DL_CREDIT=`<details class="credits"><summary>Photo credits</summary><p>${[[CW('Dalian_Nature_History_Museum.JPG','Natural History Museum'),'Yhz1221',CC('3.0','-sa')]].map(x=>`${x[0]}: ${x[1]}, ${x[2]}`).join(' \u00b7 ')}. Photos resized, some cropped.</p></details>`;
 const DL_TRIPS=[
  ['Ocean & Nature','Weekend 1 \u00b7 Saturday',['Dalian Natural History Museum','Sunasia Ocean World','Xinghai Square'],[]],
- ['Geology by the Sea','Weekend 1 \u00b7 Sunday',['Dalian Coastal National Geopark at Golden Pebble Beach','Boat trip at sea'],[]],
+ ['Geology by the Sea','Weekend 1 \u00b7 Sunday',['Dalian Coastal National Geopark at Golden Pebble Beach','Boat trip at sea (weather and local arrangements permitting)'],[]],
  ['Beach & City Evening','Weekend 2 \u00b7 Saturday',['Silver Sand Beach','Shopping in the city center','Venice-style canals with a gondola ride'],[]],
- ['Golden Coast & Discoveryland','Weekend 2 \u00b7 Sunday',['Golden Coast beach','Discoveryland theme park','Evening fireworks show'],[]]
+ ['Golden Coast & Discoveryland','Weekend 2 \u00b7 Sunday',['Golden Coast beach','Discoveryland theme park','Evening fireworks show (when the park holds one)'],[]]
 ];
 const WK_MEALS={shanghai:'Breakfast on campus, lunch and dinner out (two meal vouchers at Disneyland)',dalian:'Breakfast on campus, lunch and dinner out (dinner at Discoveryland is not included)'};
 /* 1 week: City Highlights + Disneyland. 2 weeks: the first four trips. 3 weeks: all six. */
@@ -183,7 +181,7 @@ const showPlan=p=>{
  $('#starts').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.start===p.id));
  const a=dayOf(n0),z=dayOf(end);
  $('#cta').innerHTML=`<a class="pill big" data-reg data-pkg="${p.id}" href="${regHref(p)}"${INQ_ON?'':' target="_blank" rel="noopener"'}>Inquire</a>`;
- $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan \u00b7 ${p.city==='dalian'?'Dalian':'Shanghai'}</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>${p.city==='dalian'?DL_CREDIT:''}`;
+ $('#plan').innerHTML=`<div class="ph"><div><small>Your ${p.len}-week plan \u00b7 ${p.city==='dalian'?'Dalian':'Shanghai'}</small><h2>${a.d} ${a.m} – ${z.d} ${z.m}</h2></div><span>${p.nights}</span></div><ol>${rows.map(r=>`<li class="${r[0]}"><p class="when"><b>${r[2]}</b><time>${r[1]}</time></p>${r[3]}</li>`).join('')}</ol><p class="tiny">This is a sample plan. Courses, trips and their order may change with weather, venue availability and other arrangements.</p>`;
 };
 /* like a product page: the places of the chosen package on the left, options and plan on the right */
 const drawLens=()=>$('#lens').innerHTML=(city==='dalian'?[2]:[1,2,3]).map(n=>{const p=city==='dalian'?DL_PKG:PKGS.find(x=>x.len===n);return `<button type="button" data-len="${n-1}"><strong>${n} week${n>1?'s':''}</strong><span>${p.nights}</span><span>${n*2} day trips</span></button>`;}).join('');
@@ -205,7 +203,7 @@ const showShot=k=>{shot=k;const [c,trip]=shots[k],dl=city==='dalian';
 let warming=false;const warmed=new Set();
 const warm=()=>{if(warming||!HOVER||(navigator.connection||{}).saveData)return;const x=shots.find(q=>q[0][0]!=='@'&&!warmed.has(q[0]));if(!x)return;warming=true;warmed.add(x[0]);const p=new Image();p.onload=p.onerror=()=>{warming=false;warm();};p.src=file(x[0])+'-poster.webp';};
 const showGallery=len=>{
- if(city==='dalian'){shots=[...DL_SHOTS.map(s=>[s[1],s[2],s[3],s[1][0]==='@'?'dalian/museum-t':'weekend/'+s[1]+'-thumb']),['@dalian-library.webp','The library','Dalian campus','dalian/library-t'],['@dalian-field.webp','Athletics field','Dalian campus','dalian/field-t']];gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${x[1]}"><img src="img/${x[3]}.webp" alt="" loading="lazy"></button>`).join('');gt.setAttribute('aria-label','Places in this package');gt.classList.remove('few');gt.style.setProperty('--n',Math.ceil(shots.length/2));showShot(0);return;}
+ if(city==='dalian'){shots=[...DL_SHOTS.map(s=>[s[1],s[2],s[3],'weekend/'+s[1]+'-thumb']),['@dalian-library.webp','The library','Dalian campus','dalian/library-t'],['@dalian-field.webp','Athletics field','Dalian campus','dalian/field-t']];gt.innerHTML=shots.map((x,i)=>`<button type="button" data-shot="${i}" aria-label="Show ${x[1]}"><img src="img/${x[3]}.webp" alt="" loading="lazy"></button>`).join('');gt.setAttribute('aria-label','Places in this package');gt.classList.remove('few');gt.style.setProperty('--n',Math.ceil(shots.length/2));showShot(0);return;}
  gt.setAttribute('aria-label','Places in this package');
  const t=TRIPS_BY_LEN[len].map(i=>TRIPS[i]).sort((a,b)=>(b[3][0]==='disney')-(a[3][0]==='disney'));
  shots=t.flatMap(x=>x[3].map(c=>[c,x[0]]));
