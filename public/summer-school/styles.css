@@ -516,7 +516,7 @@ html:not([data-open=home]) #v-home{display:none}
 .city small{color:#fff}
 .dlt article{overflow:hidden}
 .dlt figure{position:relative;margin:-28px -28px 24px;aspect-ratio:3/2;overflow:hidden;background:var(--line)}
-.dlt figure img{width:100%;height:100%;object-fit:cover;display:block}
+.dlt figure img,.dlt figure video{width:100%;height:100%;object-fit:cover;display:block}
 .dlt figcaption{position:absolute;inset:auto 0 0;padding:44px 28px 14px;color:#fff;font-size:15px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .credits{margin-top:14px;font-size:13px;color:var(--mute);text-align:start}
 .credits summary{cursor:pointer;width:max-content}
