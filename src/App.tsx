@@ -447,7 +447,7 @@ const languageFaqs = [
   },
   {
     question: 'Can individual students join?',
-    answer: 'Our programs are planned mainly for school and partner groups. In summer, families can join our one-week family camp in Shanghai: see Summer School 2027 in the Programs menu. For other dates, contact us and we will let you know if there is a suitable option.',
+    answer: 'Yes, in summer. Individual students can join Maple Leaf Global Summer Academy in Shanghai or Dalian: see Summer School 2027 in the Programs menu. Our other programs are planned mainly for school and partner groups. For other dates, contact us and we will let you know if there is a suitable option.',
   },
   {
     question: 'How many students are needed to start a class?',

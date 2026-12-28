@@ -62,7 +62,7 @@
 
 .summer-feature-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   margin: 16px 0 0;
   padding: 0;

@@ -207,24 +207,6 @@ const showLength=i=>{const ps=city==='dalian'?[DL_PKG]:PKGS.filter(p=>p.len===i+
  $('#q2').textContent=ps.length>1?`${ps.length} date options`:'1 date option';
  showGallery(i+1);showPlan(ps[0]);};
 const setCity=c=>{city=c;$('#cityPick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===c));$('#wkMeals').textContent=WK_MEALS[c];drawLens();$('#lens').classList.toggle('solo',c==='dalian');showLength(c==='dalian'?1:0);};
-/* family camp: one row a day. Two cells = students | parents, one cell = everyone together. A cell is [title, text, photo in img/weekend/] */
-const FAM_CLASS=['Classes','Morning: language lessons<br>Afternoon: shared courses'],FAM_OWN='Explore at your own pace. Drop-off and pick-up here.';
-const FAM=[
- ['Sunday',['Arrive','Our driver picks you up and brings you to campus. Settle in and rest.']],
- ['Monday',['Opening ceremony and classes','Morning: opening ceremony and placement test<br>Afternoon: shared courses'],['Opening ceremony and Wukang Road','Join the opening ceremony in the morning, then explore Wukang Road at your own pace. Drop-off and pick-up there.','wukang-road']],
- ['Tuesday',FAM_CLASS,['Yu Garden',FAM_OWN,'yu-garden']],
- ['Wednesday',FAM_CLASS,['Day trip to Suzhou','Humble Administrator\u2019s Garden, Pingjiang Road and a traditional boat ride.','humble-garden']],
- ['Thursday',FAM_CLASS,['Xintiandi',FAM_OWN,'xintiandi']],
- ['Friday',['Classes and closing ceremony','Morning: language lessons<br>Afternoon: closing ceremony'],['Free day','Join the closing ceremony in the afternoon if you like.']],
- ['Saturday',['City Highlights','Jin Mao Tower observation deck, Lujiazui skywalk, Nanjing Road, the POP MART global flagship store and the Bund at night.','bund']],
- ['Sunday',['Shanghai Disneyland','A full day at the park, with evening fireworks.','disney']],
- ['Monday',['Go home','Our driver drops you off after breakfast.']]];
-const famCell=(c,who,span)=>`<td data-who="${who}"${span?' colspan="2" class="all"':''}><div>${c[2]?`<img src="img/weekend/${c[2]}-thumb.jpg" alt="" loading="lazy">`:''}<p><b>${c[0]}</b>${c[1]}</p></div></td>`;
-$('#famPlan').innerHTML='<thead><tr><th scope="col">Day</th><th scope="col">Students</th><th scope="col">Parents</th></tr></thead><tbody>'+FAM.map((d,i)=>`<tr><th scope="row"><small>Day ${i+1}</small>${d[0]}</th>${d[2]?famCell(d[1],'Students')+famCell(d[2],'Parents'):famCell(d[1],'Together',1)}</tr>`).join('')+'</tbody>';
-/* family camp photos: [file in img/, caption]. The first one is large. Campus photos for now, to be replaced with the apartment. */
-const APT=[['campus-green.jpg','The campus'],['school-gate.jpg','School gate'],['clock-tower.jpg','Clock tower'],['cafeteria.jpg','Dining hall'],['athletics-field.jpg','Athletics field']];
-$('#apt').innerHTML=APT.map(a=>`<figure><img src="img/${a[0]}" alt="" loading="lazy"><figcaption>${a[1]}</figcaption></figure>`).join('');
-$('#whoWeek').addEventListener('click',()=>{setCity('shanghai');$('.prod').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
 $('#cityPick').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b&&b.dataset.pick!==city)setCity(b.dataset.pick);});
 $('#starts').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)showPlan([...PKGS,DL_PKG].find(p=>p.id===b.dataset.start));});
 
@@ -431,8 +413,9 @@ const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=fal
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ================= routing: overview · shanghai · dalian · dates ================= */
-const VIEWS=['home','shanghai','dalian','dates','family','inquire'],TITLES={home:'',shanghai:'Shanghai',dalian:'Dalian',dates:'Packages & dates',family:'Family camp',inquire:'Inquire'};
+const VIEWS=['home','shanghai','dalian','dates','inquire'],TITLES={home:'',shanghai:'Shanghai',dalian:'Dalian',dates:'Packages & dates',inquire:'Inquire'};
 let cur='';
+if(location.hash==='#family')history.replaceState(null,'','#dates'); /* old family camp links */
 const show=v=>{const n=VIEWS.includes(v)&&(INQ_ON||v!=='inquire')?v:'home';document.documentElement.dataset.open=n;
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
  if(n==='inquire'&&!FORM_ON&&!$('#iqFrame'))$('#v-inquire').innerHTML=`<iframe id="iqFrame" src="${INQUIRY_URL}" title="Inquiry form"></iframe>`;

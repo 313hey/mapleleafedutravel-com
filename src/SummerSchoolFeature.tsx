@@ -4,7 +4,6 @@ import './SummerSchoolFeature.css'
 const summerLinks = [
   { title: 'Shanghai', text: '1–3 weeks, 18 July – 9 August', href: '/summer-school/#shanghai' },
   { title: 'Dalian', text: '2 weeks, 18 July – 2 August', href: '/summer-school/#dalian' },
-  { title: 'Family camp', text: '1 week in Shanghai with a parent', href: '/summer-school/#family' },
 ]
 
 export default function SummerSchoolFeature() {
