@@ -70,8 +70,20 @@ const DL_HL=[['By the sea','The campus is close to Golden Coast beach and Discov
 const DL_PICS=[['dalian-campus.jpg','The campus','Red-brick buildings around a central garden.'],['dalian/dining.jpg','Dining hall','Three meals a day on weekdays, breakfast at weekends.'],['dalian/classroom.jpg','Classrooms','Bright rooms for small-group lessons.'],['dalian/steam.jpg','STEAM room','Workbenches and screens for hands-on projects.'],['dalian/cooking.jpg','Teaching kitchen','A kitchen classroom on campus.'],['dalian/gym.jpg','Sports hall','Indoor courts for any weather.'],['dalian/auditorium.jpg','Auditorium','Opening and closing ceremonies.'],['dalian-library.jpg','The library','With the red maple leaf sculpture in front.'],['dalian/library-inside.jpg','Inside the library','Open space to read and work together.'],['dalian-field.jpg','Athletics field','Full track and football pitch.'],['dalian/court.jpg','Sports courts','Outdoor basketball courts beside the buildings.'],['dalian/gate.jpg','Main gate','The entrance to the Maple Leaf campus.'],['dalian/arch.jpg','The arch','The curved main building.'],['dalian/fountain.jpg','The square at night','Fountain lights around the maple leaf sculpture.']];
 /* the weekend places: words in the plan line, clip in img/weekend/ ('@' marks a photo in img/), name, trip. Discoveryland comes first in the gallery. */
 const DL_SHOTS=[['Discoveryland','dl-discoveryland','Discoveryland theme park','Golden Coast & Discoveryland'],['fireworks','dl-fireworks','Evening fireworks show','Golden Coast & Discoveryland'],['Golden Coast','dl-golden-coast','Golden Coast beach','Golden Coast & Discoveryland'],['Ocean World','dl-ocean','Sunasia Ocean World','Ocean & Nature'],['Xinghai','dl-xinghai','Xinghai Square','Ocean & Nature'],['Natural History','@dalian/museum.jpg','Dalian Natural History Museum','Ocean & Nature'],['Geopark','dl-geopark','Dalian Coastal National Geopark','Geology by the Sea'],['Boat trip','dl-boat','Boat trip at sea','Geology by the Sea'],['Silver Sand','dl-silver-sand','Silver Sand Beach','Beach & City Evening'],['city center','dl-city','Shopping in the city center','Beach & City Evening'],['canals','dl-canals','Venice-style canals with a gondola ride','Beach & City Evening']];
-/* the clips of a weekend card, played one after another */
-const DL_CLIPS=t=>DL_SHOTS.filter(s=>s[3]===t[0]&&s[1][0]!=='@');
+/* every weekend place, as on the Shanghai page; '@' marks a photo in img/ */
+const DL_PLACES=[
+ ['Sunasia Ocean World', 'Sea life up close.', 'weekend/dl-ocean'],
+ ['Xinghai Square', 'A seaside square in the city.', 'weekend/dl-xinghai'],
+ ['Dalian Natural History Museum', 'Fossils and sea animals.', '@dalian/museum.jpg'],
+ ['Dalian Coastal National Geopark', 'Sea caves and coastal rocks.', 'weekend/dl-geopark'],
+ ['Boat trip at sea', 'See the coast from the water.', 'weekend/dl-boat'],
+ ['Silver Sand Beach', 'Sand, sea and waves.', 'weekend/dl-silver-sand'],
+ ['City center', 'An afternoon of shopping.', 'weekend/dl-city'],
+ ['Venice-style canals', 'With a gondola ride.', 'weekend/dl-canals'],
+ ['Golden Coast beach', 'Close to the campus.', 'weekend/dl-golden-coast'],
+ ['Evening fireworks show', 'At Discoveryland.', 'weekend/dl-fireworks'],
+ ['Discoveryland theme park', 'Rides and roller coasters.', 'weekend/dl-discoveryland-wide']
+];
 /* the licences ask for the author, the licence and a note of changes */
 const CC=(v,s='')=>`<a href="https://creativecommons.org/licenses/by${s}/${v}/" target="_blank" rel="noopener">CC BY${s.toUpperCase()} ${v}</a>`,CW=(f,t)=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${t}</a>`,FL=(i,t)=>`<a href="https://www.flickr.com/photo.gne?id=${i}" target="_blank" rel="noopener">${t}</a>`;
 const DL_CREDIT=`<details class="credits"><summary>Photo credits</summary><p>${[[CW('Dalian_Nature_History_Museum.JPG','Natural History Museum'),'Yhz1221',CC('3.0','-sa')]].map(x=>`${x[0]}: ${x[1]}, ${x[2]}`).join(' \u00b7 ')}. Photos resized, some cropped.</p></details>`;
@@ -118,20 +130,14 @@ Object.entries(STAY).forEach(([c,ps])=>{$('#stay-'+c).innerHTML=ps.map((p,i)=>`<
 const slides=(ps,k)=>ps.map((p,i)=>`<button class="slide" data-lb="${k}${i}"><div class="im"><img src="img/${p[0]}" alt="${p[1]}: ${p[2]}" loading="lazy"></div><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
 $('#car').innerHTML=slides(CAMPUS,'c');$('#dPics').innerHTML=slides(DL_PICS,'d');
 $('#life').innerHTML=LIFE.map((l,i)=>`<button class="${l[2]}" data-lb="l${i}"><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"><span>${l[1]}</span></button>`).join('');
-$('#trips').innerHTML=PLACES.map(t=>`<article class="trip rv"><div class="top">${RM?`<img src="img/${t[2]}-poster.jpg" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`).join('');
-$('#dTrips').innerHTML=DL_TRIPS.map((t,i)=>{const [,c,n]=DL_CLIPS(t)[0];return `<article class="rv"><figure>${RM?`<img src="img/weekend/${c}-poster.jpg" alt="${n}" loading="lazy">`:`<video data-clip="img/weekend/${c}" data-trip="${i}" muted playsinline preload="none" aria-label="${n}"></video>`}<figcaption>${n}</figcaption></figure><small>${t[1]}</small><h3>${esc(t[0])}</h3><ul>${t[2].map(x=>{const s=DL_CLIPS(t).findIndex(s=>x.includes(s[0]));return `<li${s<0?'':` data-n="${s}"`}>${esc(x)}</li>`;}).join('')}</ul></article>`;}).join('');
+const placeCard=t=>`<article class="trip rv"><div class="top">${t[2][0]==='@'||RM?`<img src="img/${t[2][0]==='@'?t[2].slice(1):t[2]+'-poster.jpg'}" alt="${t[0]}" loading="lazy">`:`<video data-clip="img/${t[2]}" muted loop playsinline preload="none" aria-label="${t[0]}"></video>`}</div><h3>${t[0]}</h3>${t[1]?`<p>${t[1]}</p>`:''}</article>`;
+$('#trips').innerHTML=PLACES.map(placeCard).join('');$('#dTrips').innerHTML=DL_PLACES.map(placeCard).join('');
 /* as a card comes near its still loads, then its clip, so the clip starts at once; with a mouse a clip plays only while the pointer is on its card, on touch screens while in view */
 {const vids=document.querySelectorAll('#trips video,#dTrips video');
 const src=v=>{if(!v.src){v.preload='auto';v.src=v.dataset.clip+'.mp4';}},load=v=>{if(v.poster)return;const p=new Image();p.onload=p.onerror=()=>src(v);p.src=v.poster=v.dataset.clip+'-poster.jpg';},play=v=>{load(v);src(v);v.play().catch(()=>{});};
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);near.unobserve(e.target);}}),{rootMargin:'900px 0px'});
 const view=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on)v.pause();else if(!HOVER)play(v);}));
 vids.forEach(v=>{v.muted=true;near.observe(v);view.observe(v);if(HOVER){const c=v.closest('article');c.addEventListener('pointerenter',()=>play(v));c.addEventListener('pointerleave',()=>v.pause());}});}
-/* a Dalian card plays the clips of its day in turn; pointing at or tapping a place shows its clip */
-$('#dTrips').querySelectorAll('video').forEach(v=>{const cs=DL_CLIPS(DL_TRIPS[v.dataset.trip]),art=v.closest('article');let at=0;
- const show=k=>{if(k===at&&!v.ended){v.play().catch(()=>{});return;}at=k;const [,c,n]=cs[k];v.dataset.clip='img/weekend/'+c;v.poster=v.dataset.clip+'-poster.jpg';v.src=v.dataset.clip+'.mp4';v.setAttribute('aria-label',n);art.querySelector('figcaption').textContent=n;v.play().catch(()=>{});};
- v.addEventListener('ended',()=>show((at+1)%cs.length));
- const pick=e=>{const li=e.target.closest('[data-n]');if(li&&(+li.dataset.n!==at||v.paused))show(+li.dataset.n);};
- art.addEventListener('click',pick);if(HOVER)art.addEventListener('pointerover',pick);});
 /* ================= Dalian page ================= */
 $('#dlTitle').innerHTML=[...'Dalian.'].map((ch,i)=>`<span aria-hidden="true" style="animation-delay:${(0.1+i*0.05).toFixed(2)}s">${ch}</span>`).join('');
 $('#dHl').innerHTML=DL_HL.map(h=>`<div class="rv"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
