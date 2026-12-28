@@ -103,7 +103,7 @@ const showTrack=k=>{const t=tracks[k];$('#tpanel').innerHTML=`<div class="ph"><i
 $('#wk').innerHTML=WEEKS.map((w,i)=>`<article class="wc rv"><img src="img/${w.img[0]}" alt="${w.img[1]}" loading="lazy"><small>Week ${i+1} · ${w.classes}</small><h3>${esc(w.name)}</h3><p>${w.line}</p></article>`).join('');
 const st=STEPS.map((s,i)=>`<div class="st rv"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#steps').innerHTML=st;
-{const a=['bund-night-group','campus-friends','field-coaching','old-street','tie-dye','campus-green','cooking-smiles','tai-chi'],b=['clock-tower','music-ensemble','group-learning','gift-exchange','garden-group','craft-group','keyboard','icebreaker','lobby-group'];
+{const a=['bund-night-group','campus-friends','field-coaching','old-street','tie-dye','brush-guidance','campus-green','cooking-smiles','tai-chi'],b=['clock-tower','music-ensemble','group-learning','gift-exchange','garden-group','craft-group','keyboard','icebreaker','lobby-group'];
  const row=l=>{const h=l.map(n=>`<img src="img/${n}.jpg" alt="" loading="lazy">`).join('');return h+h;};$('#mq1').innerHTML=row(a);$('#mq2').innerHTML=row(b);}
 {const w=$('#words'),hot=['AI.','China.','everywhere.'];w.innerHTML=w.textContent.split(' ').map(x=>`<span${hot.includes(x)?' data-hot':''}>${x}</span>`).join(' ');}
 const wspans=[...$('#words').children];
