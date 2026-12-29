@@ -147,14 +147,14 @@ const pics=[...Object.entries(STAY).flatMap(([c,ps])=>ps.map((p,i)=>[c+i,'stay/'
 $('#cgrid').innerHTML=$('#dCgrid').innerHTML=[...COURSES,'Sports','Music','Art'].map(c=>`<li class="cc rv">${esc(c)}</li>`).join('');
 const player=(v,go,src)=>{ /* poster near the screen, video file only on click, one player at a time */
  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){v.poster=v.dataset.poster;o.disconnect();}},{rootMargin:'900px 0px'}).observe(v);
- const start=()=>{if(src&&!v.src)v.src=src();go.hidden=true;v.play().catch(()=>{go.hidden=false;});};
- go.addEventListener('click',start);v.addEventListener('ended',()=>{go.hidden=false;});
- v.addEventListener('play',()=>{go.hidden=true;[tourv,filmv].forEach(x=>{if(x!==v)x.pause();});});return start;};
+ const cover=on=>{go.hidden=!on;v.controls=!on;};cover(true); /* the browser's own bar stays off while the cover shows */
+ const start=()=>{if(src&&!v.src)v.src=src();cover(false);v.play().catch(()=>cover(true));};
+ go.addEventListener('click',start);v.addEventListener('ended',()=>cover(true));
+ v.addEventListener('play',()=>{cover(false);[tourv,filmv].forEach(x=>{if(x!==v)x.pause();});});return start;};
 const tourv=$('#tourv'),filmv=$('#filmv');
 player(tourv,$('#tourgo'));
-/* phones get the upright cut */
-const playFilm=player(filmv,$('#filmgo'),()=>matchMedia('(max-width:700px)').matches?'img/shanghai-film-v.mp4':'img/shanghai-film.mp4');
-$('#filmHome').addEventListener('click',()=>{setView('shanghai');filmv.parentNode.scrollIntoView({behavior:'instant',block:'center'});playFilm();});
+const playFilm=player(filmv,$('#filmgo'),()=>'img/film.mp4');
+$('#filmHome').addEventListener('click',()=>{filmv.parentNode.scrollIntoView({behavior:'instant',block:'center'});playFilm();});
 
 /* ================= inquiry links: the online form once INQUIRY_URL is set, an email until then ================= */
 const mailHref=p=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('MLGSA 2027 inquiry'+(p?': '+p.label:''))+'&body='+encodeURIComponent(['Hello Maple Leaf Edu-Travel team,','',...(p?['We would like to ask about this summer package for our group:','','Package: '+p.label,'Dates: '+p.dates+' 2027 ('+p.nights+')','Weekend trips: '+tripsFor(p).join(', ')]:['We would like to ask about Summer Academy 2027 for our group.','','Package (1, 2 or 3 weeks) and dates:']),'','School or organization:','Country:','Number of students:','Student ages:','Number of teachers:','Language track (English, Chinese or both):','','Thank you,'].join('\r\n'));
@@ -433,7 +433,7 @@ if(location.hash==='#family')history.replaceState(null,'','#dates'); /* old fami
 const show=v=>{const n=VIEWS.includes(v)&&(INQ_ON||v!=='inquire')?v:'home';document.documentElement.dataset.open=n;
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==n;});
  if(n==='inquire'&&!FORM_ON&&!$('#iqFrame'))$('#v-inquire').innerHTML=`<iframe id="iqFrame" src="${INQUIRY_URL}" title="Inquiry form"></iframe>`;
- if(n!=='shanghai'){tourv.pause();filmv.pause();}
+ if(n!=='shanghai')tourv.pause();if(n!=='home')filmv.pause();
  document.querySelectorAll('.gn nav button').forEach(b=>b.toggleAttribute('aria-current',false));
  const nb=document.querySelector(`.gn nav [data-view="${n}"]`);if(nb)nb.setAttribute('aria-current','page');
  document.title=(TITLES[n]?TITLES[n]+' · Summer Academy 2027':'Summer School in China 2027, Shanghai & Dalian')+' | Maple Leaf Global Summer Academy';
